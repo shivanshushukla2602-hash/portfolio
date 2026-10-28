@@ -460,14 +460,14 @@
       // Cardinal Axis Lines
       const outerR = Math.min(width, height) * 0.46;
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.05)';
+      ctx.strokeStyle = 'rgba(183, 243, 107, 0.08)';
       ctx.beginPath();
       ctx.moveTo(-outerR * 1.18, 0); ctx.lineTo(outerR * 1.18, 0);
       ctx.moveTo(0, -outerR * 1.18); ctx.lineTo(0, outerR * 1.18);
       ctx.stroke();
 
       // Celestial Ring 1 - Outer segmented
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.08)';
+      ctx.strokeStyle = 'rgba(183, 243, 107, 0.16)';
       ctx.setLineDash([5, 15]);
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(10, outerR), time * 0.04, time * 0.04 + Math.PI * 2);
@@ -476,22 +476,23 @@
       // Celestial Ring 2 - Mid fine circle with vernier ticks
       const midR = outerR * 0.74;
       ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(168, 175, 188, 0.12)';
+      ctx.strokeStyle = 'rgba(183, 243, 107, 0.24)';
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(10, midR), 0, Math.PI * 2);
       ctx.stroke();
 
       // Vernier scale ticks along mid ring
       const tickCount = 48;
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.14)';
       ctx.lineWidth = 1;
       for (let t = 0; t < tickCount; t++) {
         const angle = (t / tickCount) * Math.PI * 2 + time * 0.025;
-        const innerLen = (t % 6 === 0) ? 10 : 4;
+        const isMajor = (t % 6 === 0);
+        const innerLen = isMajor ? 10 : 4;
         const x1 = Math.cos(angle) * (midR - innerLen);
         const y1 = Math.sin(angle) * (midR - innerLen);
         const x2 = Math.cos(angle) * midR;
         const y2 = Math.sin(angle) * midR;
+        ctx.strokeStyle = isMajor ? 'rgba(183, 243, 107, 0.65)' : 'rgba(183, 243, 107, 0.28)';
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
@@ -500,7 +501,7 @@
 
       // Celestial Ring 3 - Inner delicate orbit
       const innerR = midR * 0.54;
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.07)';
+      ctx.strokeStyle = 'rgba(183, 243, 107, 0.18)';
       ctx.setLineDash([2, 6]);
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(8, innerR), -time * 0.06, -time * 0.06 + Math.PI * 2);
@@ -535,21 +536,25 @@
           }
         }
 
-        // Draw particle node with subtle bloom
+        // Draw particle node with green bloom
         p.phase += p.pulseSpeed;
         const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase));
-        ctx.fillStyle = `rgba(244, 241, 234, ${currentAlpha.toFixed(3)})`;
+        ctx.save();
+        ctx.fillStyle = `rgba(183, 243, 107, ${currentAlpha.toFixed(3)})`;
+        ctx.shadowColor = 'rgba(183, 243, 107, 0.6)';
+        ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
 
-        // Connect nearby nodes with faint geometric filaments
+        // Connect nearby nodes with green geometric filaments
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (dist < 95) {
-            const lineAlpha = (1 - dist / 95) * 0.16;
-            ctx.strokeStyle = `rgba(244, 241, 234, ${lineAlpha.toFixed(3)})`;
+            const lineAlpha = (1 - dist / 95) * 0.22;
+            ctx.strokeStyle = `rgba(183, 243, 107, ${lineAlpha.toFixed(3)})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -602,25 +607,25 @@
         const pt1 = pointsRibbon1[k];
         const pt2 = pointsRibbon2[k];
         const normK = width > 0 ? pt1.x / width : 0;
-        const tickAlpha = Math.max(0.03, 0.05 + 0.08 * Math.sin(normK * Math.PI + time)).toFixed(3);
-        ctx.strokeStyle = `rgba(244, 241, 234, ${tickAlpha})`;
+        const tickAlpha = Math.max(0.04, 0.06 + 0.12 * Math.sin(normK * Math.PI + time)).toFixed(3);
+        ctx.strokeStyle = `rgba(183, 243, 107, ${tickAlpha})`;
         ctx.beginPath();
         ctx.moveTo(pt1.x, pt1.y);
         ctx.lineTo(pt2.x, pt2.y);
         ctx.stroke();
       }
 
-      // Stroke Ribbon 1 (Warm Ivory Fluid Wave with prominent soft glow)
+      // Stroke Ribbon 1 (Luminous Lime Green Fluid Wave with prominent soft glow)
       ctx.save();
-      ctx.shadowColor = 'rgba(244, 241, 234, 0.35)';
-      ctx.shadowBlur = 14;
-      ctx.lineWidth = 1.8;
+      ctx.shadowColor = 'rgba(183, 243, 107, 0.55)';
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 2.0;
       const grad1 = ctx.createLinearGradient(0, 0, width, 0);
-      grad1.addColorStop(0, 'rgba(244, 241, 234, 0.04)');
-      grad1.addColorStop(0.2, 'rgba(244, 241, 234, 0.28)');
-      grad1.addColorStop(0.5, 'rgba(255, 255, 255, 0.65)');
-      grad1.addColorStop(0.8, 'rgba(244, 241, 234, 0.28)');
-      grad1.addColorStop(1, 'rgba(244, 241, 234, 0.04)');
+      grad1.addColorStop(0, 'rgba(183, 243, 107, 0.05)');
+      grad1.addColorStop(0.25, 'rgba(183, 243, 107, 0.45)');
+      grad1.addColorStop(0.5, 'rgba(183, 243, 107, 0.95)');
+      grad1.addColorStop(0.75, 'rgba(183, 243, 107, 0.45)');
+      grad1.addColorStop(1, 'rgba(183, 243, 107, 0.05)');
       ctx.strokeStyle = grad1;
       ctx.beginPath();
       for (let k = 0; k < pointsRibbon1.length; k++) {
@@ -630,13 +635,17 @@
       ctx.stroke();
       ctx.restore();
 
-      // Stroke Ribbon 2 (Silver Slate Counter-Harmonic)
-      ctx.lineWidth = 1.3;
+      // Stroke Ribbon 2 (Emerald-to-Lime Counter-Harmonic)
+      ctx.save();
+      ctx.shadowColor = 'rgba(16, 185, 129, 0.35)';
+      ctx.shadowBlur = 12;
+      ctx.lineWidth = 1.4;
       const grad2 = ctx.createLinearGradient(0, 0, width, 0);
-      grad2.addColorStop(0, 'rgba(168, 175, 188, 0.03)');
-      grad2.addColorStop(0.25, 'rgba(168, 175, 188, 0.22)');
-      grad2.addColorStop(0.75, 'rgba(168, 175, 188, 0.22)');
-      grad2.addColorStop(1, 'rgba(168, 175, 188, 0.03)');
+      grad2.addColorStop(0, 'rgba(16, 185, 129, 0.04)');
+      grad2.addColorStop(0.25, 'rgba(16, 185, 129, 0.4)');
+      grad2.addColorStop(0.5, 'rgba(183, 243, 107, 0.7)');
+      grad2.addColorStop(0.75, 'rgba(16, 185, 129, 0.4)');
+      grad2.addColorStop(1, 'rgba(16, 185, 129, 0.04)');
       ctx.strokeStyle = grad2;
       ctx.beginPath();
       for (let k = 0; k < pointsRibbon2.length; k++) {
@@ -644,10 +653,11 @@
         else ctx.lineTo(pointsRibbon2[k].x, pointsRibbon2[k].y);
       }
       ctx.stroke();
+      ctx.restore();
 
-      // Ribbon 3: Higher harmonic airy frequency wave (Ethereal upper harmonic)
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.16)';
+      // Ribbon 3: Higher harmonic airy frequency wave (Green airy wave)
+      ctx.lineWidth = 1.0;
+      ctx.strokeStyle = 'rgba(183, 243, 107, 0.3)';
       ctx.beginPath();
       for (let x = -20; x <= width + 20; x += step) {
         const normX = width > 0 ? x / width : 0;
@@ -660,9 +670,9 @@
       }
       ctx.stroke();
 
-      // Ribbon 4: Lower grounding fluid wave
-      ctx.lineWidth = 0.8;
-      ctx.strokeStyle = 'rgba(168, 175, 188, 0.12)';
+      // Ribbon 4: Lower grounding fluid wave (Deep emerald wave)
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
       ctx.beginPath();
       for (let x = -20; x <= width + 20; x += step) {
         const normX = width > 0 ? x / width : 0;
