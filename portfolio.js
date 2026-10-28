@@ -351,6 +351,34 @@
     });
   }
 
+  // 3D Parallax Tilt for Editorial Portrait Stage
+  const tiltCard = document.getElementById('portraitTiltCard');
+  const cutoutImg = document.getElementById('portraitCutoutImg');
+
+  if (tiltCard) {
+    tiltCard.addEventListener('mousemove', (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -9;
+      const rotateY = ((x - centerX) / centerX) * 9;
+
+      tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+      if (cutoutImg) {
+        cutoutImg.style.transform = `translate3d(${(-rotateY * 0.9).toFixed(1)}px, ${(-rotateX * 0.9 - 4).toFixed(1)}px, 15px) scale(1.04)`;
+      }
+    });
+
+    tiltCard.addEventListener('mouseleave', () => {
+      tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      if (cutoutImg) {
+        cutoutImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      }
+    });
+  }
+
   // Header Scroll Effect
   window.addEventListener('scroll', () => {
     if (!header) return;
