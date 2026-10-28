@@ -351,14 +351,361 @@
     });
   }
 
-  // Expansive Hero Visual 3D Multiplane Parallax Tracking
+  // ==========================================================================
+  // BESPOKE CREATIVE MOTION GRAPHICS ENGINE (#heroMotionCanvas)
+  // Generative Harmonic Wave Ribbons, Topological Iso-Contours, Kinetic Particle Field
+  // ==========================================================================
+  function initHeroMotionGraphics() {
+    const canvas = document.getElementById('heroMotionCanvas');
+    const stage = document.getElementById('heroVisualStage');
+    const home = document.getElementById('home');
+    if (!canvas || !stage) return { onMouseMove: () => {}, onMouseLeave: () => {} };
+
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isVisible = true;
+    let animId = null;
+
+    // Mouse interaction state
+    const mouse = {
+      x: -1000,
+      y: -1000,
+      targetX: -1000,
+      targetY: -1000,
+      radius: 170,
+      active: false
+    };
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      initParticles();
+    }
+
+    // Kinetic Particles
+    const PARTICLE_COUNT = 48;
+    let particles = [];
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * (width || 400),
+          y: Math.random() * (height || 500),
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 1.5 + 0.8,
+          alpha: Math.random() * 0.45 + 0.15,
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.02 + Math.random() * 0.02
+        });
+      }
+    }
+
+    // Pause when scrolled out of view for 60fps performance
+    if ('IntersectionObserver' in window && home) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !animId) {
+            lastTime = performance.now();
+            animId = requestAnimationFrame(render);
+          }
+        });
+      }, { threshold: 0.05 });
+      observer.observe(home);
+    }
+
+    let time = 0;
+    let lastTime = performance.now();
+
+    function render(now) {
+      if (!isVisible) {
+        animId = null;
+        return;
+      }
+
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      time += delta * 1.35;
+
+      // Smooth mouse interpolation
+      if (mouse.active) {
+        mouse.x += (mouse.targetX - mouse.x) * 0.12;
+        mouse.y += (mouse.targetY - mouse.y) * 0.12;
+      } else {
+        mouse.x += (-1000 - mouse.x) * 0.1;
+        mouse.y += (-1000 - mouse.y) * 0.1;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width * 0.5;
+      const centerY = height * 0.5;
+
+      // 1. Concentric Celestial Geometry & Harmonic Dial (Art-Directed Architectural Lines)
+      ctx.save();
+      ctx.translate(centerX, centerY * 0.92);
+
+      // Cardinal Axis Lines
+      const outerR = Math.min(width, height) * 0.46;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(244, 241, 234, 0.05)';
+      ctx.beginPath();
+      ctx.moveTo(-outerR * 1.18, 0); ctx.lineTo(outerR * 1.18, 0);
+      ctx.moveTo(0, -outerR * 1.18); ctx.lineTo(0, outerR * 1.18);
+      ctx.stroke();
+
+      // Celestial Ring 1 - Outer segmented
+      ctx.strokeStyle = 'rgba(244, 241, 234, 0.08)';
+      ctx.setLineDash([5, 15]);
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(10, outerR), time * 0.04, time * 0.04 + Math.PI * 2);
+      ctx.stroke();
+
+      // Celestial Ring 2 - Mid fine circle with vernier ticks
+      const midR = outerR * 0.74;
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(168, 175, 188, 0.12)';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(10, midR), 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Vernier scale ticks along mid ring
+      const tickCount = 48;
+      ctx.strokeStyle = 'rgba(244, 241, 234, 0.14)';
+      ctx.lineWidth = 1;
+      for (let t = 0; t < tickCount; t++) {
+        const angle = (t / tickCount) * Math.PI * 2 + time * 0.025;
+        const innerLen = (t % 6 === 0) ? 10 : 4;
+        const x1 = Math.cos(angle) * (midR - innerLen);
+        const y1 = Math.sin(angle) * (midR - innerLen);
+        const x2 = Math.cos(angle) * midR;
+        const y2 = Math.sin(angle) * midR;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      // Celestial Ring 3 - Inner delicate orbit
+      const innerR = midR * 0.54;
+      ctx.strokeStyle = 'rgba(244, 241, 234, 0.07)';
+      ctx.setLineDash([2, 6]);
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(8, innerR), -time * 0.06, -time * 0.06 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.restore();
+
+      // 2. Kinetic Constellation Mesh (Node Drift + Distance Filaments + Magnetic Mouse Deflection)
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        // Harmonic velocity & drift
+        p.x += p.vx + Math.sin(time * 0.5 + p.phase) * 0.25;
+        p.y += p.vy + Math.cos(time * 0.5 + p.phase) * 0.25;
+
+        // Wrap around bounds
+        if (p.x < -20) p.x = width + 20;
+        if (p.x > width + 20) p.x = -20;
+        if (p.y < -20) p.y = height + 20;
+        if (p.y > height + 20) p.y = -20;
+
+        // Mouse elastic repulsion
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius && dist > 1) {
+            const force = (1 - dist / mouse.radius) * 18;
+            p.x += (dx / dist) * force * delta * 8;
+            p.y += (dy / dist) * force * delta * 8;
+          }
+        }
+
+        // Draw particle node with subtle bloom
+        p.phase += p.pulseSpeed;
+        const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase));
+        ctx.fillStyle = `rgba(244, 241, 234, ${currentAlpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Connect nearby nodes with faint geometric filaments
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 95) {
+            const lineAlpha = (1 - dist / 95) * 0.16;
+            ctx.strokeStyle = `rgba(244, 241, 234, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 3. Generative Harmonic Wave Ribbons & Topological Iso-Contours
+      // Upper Crest Ribbon (Shoulder/Collar Level - clearly visible around portrait)
+      const pointsRibbon1 = [];
+      const pointsRibbon2 = [];
+      const step = 7;
+      const baseWaveY1 = height * 0.40;
+      const baseWaveY2 = height * 0.54;
+
+      for (let x = -20; x <= width + 20; x += step) {
+        const normX = width > 0 ? x / width : 0;
+        const wave1 =
+          Math.sin(normX * 5.4 + time * 1.3) * 32 +
+          Math.sin(normX * 11.2 - time * 0.95) * 16 +
+          Math.cos(normX * 2.6 + time * 0.65) * 20;
+
+        const wave2 =
+          Math.sin(normX * 4.8 - time * 1.1 + 1.2) * 28 +
+          Math.cos(normX * 9.6 + time * 0.85) * 14 +
+          Math.sin(normX * 3.4 - time * 0.55) * 22;
+
+        // Localized interactive cursor ripple swell
+        let mouseInfluence = 0;
+        if (mouse.active) {
+          const distToMouseX = Math.abs(x - mouse.x);
+          if (distToMouseX < 200) {
+            const factor = Math.cos((distToMouseX / 200) * (Math.PI / 2));
+            mouseInfluence = factor * Math.sin(time * 3.6) * 28;
+          }
+        }
+
+        const y1 = baseWaveY1 + wave1 + mouseInfluence;
+        const y2 = baseWaveY2 + wave2 - mouseInfluence * 0.55;
+
+        pointsRibbon1.push({ x, y: y1 });
+        pointsRibbon2.push({ x, y: y2 });
+      }
+
+      // Vertical Iso-Contour Ticks between Ribbon 1 and 2 (Generative Neural Wireframe)
+      ctx.lineWidth = 1;
+      for (let k = 0; k < pointsRibbon1.length; k += 3) {
+        const pt1 = pointsRibbon1[k];
+        const pt2 = pointsRibbon2[k];
+        const normK = width > 0 ? pt1.x / width : 0;
+        const tickAlpha = Math.max(0.03, 0.05 + 0.08 * Math.sin(normK * Math.PI + time)).toFixed(3);
+        ctx.strokeStyle = `rgba(244, 241, 234, ${tickAlpha})`;
+        ctx.beginPath();
+        ctx.moveTo(pt1.x, pt1.y);
+        ctx.lineTo(pt2.x, pt2.y);
+        ctx.stroke();
+      }
+
+      // Stroke Ribbon 1 (Warm Ivory Fluid Wave with prominent soft glow)
+      ctx.save();
+      ctx.shadowColor = 'rgba(244, 241, 234, 0.35)';
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 1.8;
+      const grad1 = ctx.createLinearGradient(0, 0, width, 0);
+      grad1.addColorStop(0, 'rgba(244, 241, 234, 0.04)');
+      grad1.addColorStop(0.2, 'rgba(244, 241, 234, 0.28)');
+      grad1.addColorStop(0.5, 'rgba(255, 255, 255, 0.65)');
+      grad1.addColorStop(0.8, 'rgba(244, 241, 234, 0.28)');
+      grad1.addColorStop(1, 'rgba(244, 241, 234, 0.04)');
+      ctx.strokeStyle = grad1;
+      ctx.beginPath();
+      for (let k = 0; k < pointsRibbon1.length; k++) {
+        if (k === 0) ctx.moveTo(pointsRibbon1[k].x, pointsRibbon1[k].y);
+        else ctx.lineTo(pointsRibbon1[k].x, pointsRibbon1[k].y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Stroke Ribbon 2 (Silver Slate Counter-Harmonic)
+      ctx.lineWidth = 1.3;
+      const grad2 = ctx.createLinearGradient(0, 0, width, 0);
+      grad2.addColorStop(0, 'rgba(168, 175, 188, 0.03)');
+      grad2.addColorStop(0.25, 'rgba(168, 175, 188, 0.22)');
+      grad2.addColorStop(0.75, 'rgba(168, 175, 188, 0.22)');
+      grad2.addColorStop(1, 'rgba(168, 175, 188, 0.03)');
+      ctx.strokeStyle = grad2;
+      ctx.beginPath();
+      for (let k = 0; k < pointsRibbon2.length; k++) {
+        if (k === 0) ctx.moveTo(pointsRibbon2[k].x, pointsRibbon2[k].y);
+        else ctx.lineTo(pointsRibbon2[k].x, pointsRibbon2[k].y);
+      }
+      ctx.stroke();
+
+      // Ribbon 3: Higher harmonic airy frequency wave (Ethereal upper harmonic)
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = 'rgba(244, 241, 234, 0.16)';
+      ctx.beginPath();
+      for (let x = -20; x <= width + 20; x += step) {
+        const normX = width > 0 ? x / width : 0;
+        const y3 =
+          baseWaveY1 - 65 +
+          Math.sin(normX * 8.5 - time * 1.6) * 22 +
+          Math.cos(normX * 4.2 + time * 0.95) * 15;
+        if (x === -20) ctx.moveTo(x, y3);
+        else ctx.lineTo(x, y3);
+      }
+      ctx.stroke();
+
+      // Ribbon 4: Lower grounding fluid wave
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(168, 175, 188, 0.12)';
+      ctx.beginPath();
+      for (let x = -20; x <= width + 20; x += step) {
+        const normX = width > 0 ? x / width : 0;
+        const y4 =
+          baseWaveY2 + 75 +
+          Math.sin(normX * 6.0 + time * 1.1) * 24 +
+          Math.cos(normX * 3.5 - time * 0.7) * 16;
+        if (x === -20) ctx.moveTo(x, y4);
+        else ctx.lineTo(x, y4);
+      }
+      ctx.stroke();
+
+      animId = requestAnimationFrame(render);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => resize()).observe(stage);
+    }
+
+    animId = requestAnimationFrame(render);
+
+    return {
+      onMouseMove: (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.targetX = e.clientX - rect.left;
+        mouse.targetY = e.clientY - rect.top;
+        mouse.active = true;
+      },
+      onMouseLeave: () => {
+        mouse.active = false;
+      }
+    };
+  }
+
+  // Initialize Motion Graphics
+  const heroMotion = initHeroMotionGraphics();
+
+  // Expansive Hero Visual 3D Tilt & Parallax Tracking
   const homeSection = document.getElementById('home');
   const portraitRig = document.getElementById('uncontainedPortraitRig');
-  const orbitalRig = document.getElementById('orbitalRig');
   const watermarkText = document.getElementById('heroWatermark');
-  const badgeAlgo = document.getElementById('badgeAlgo');
-  const badgeClones = document.getElementById('badgeClones');
-  const badgeFilm = document.getElementById('badgeFilm');
 
   if (homeSection && portraitRig) {
     homeSection.addEventListener('mousemove', (e) => {
@@ -366,42 +713,24 @@
       const xRatio = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
       const yRatio = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
 
-      // Portrait tilt & shift forward with high depth
-      portraitRig.style.transform = `perspective(1200px) rotateY(${(xRatio * 10).toFixed(2)}deg) rotateX(${(-yRatio * 8).toFixed(2)}deg) translate3d(${(xRatio * 16).toFixed(1)}px, ${(yRatio * 10).toFixed(1)}px, 30px)`;
+      // Clean portrait tilt & depth shift
+      portraitRig.style.transform = `perspective(1200px) rotateY(${(xRatio * 7).toFixed(2)}deg) rotateX(${(-yRatio * 5).toFixed(2)}deg) translate3d(${(xRatio * 12).toFixed(1)}px, ${(yRatio * 8).toFixed(1)}px, 20px)`;
 
-      // Orbital rig counter-motion
-      if (orbitalRig) {
-        orbitalRig.style.transform = `translate(calc(-50% - ${(xRatio * 14).toFixed(1)}px), calc(-50% - ${(yRatio * 10).toFixed(1)}px)) scale(${1 + Math.abs(xRatio) * 0.03})`;
-      }
-
-      // Watermark depth drift
+      // Subtle watermark drift
       if (watermarkText) {
-        watermarkText.style.transform = `translateX(calc(-50% - ${(xRatio * 25).toFixed(1)}px)) translateY(${(-yRatio * 8).toFixed(1)}px)`;
+        watermarkText.style.transform = `translateX(calc(-50% - ${(xRatio * 20).toFixed(1)}px)) translateY(${(-yRatio * 6).toFixed(1)}px)`;
       }
 
-      // Multiplane 3D telemetry floating badges
-      if (badgeAlgo) {
-        badgeAlgo.style.transform = `translate3d(${(xRatio * 22).toFixed(1)}px, ${(yRatio * 16).toFixed(1)}px, 50px)`;
-      }
-      if (badgeClones) {
-        badgeClones.style.transform = `translate3d(${(xRatio * 28).toFixed(1)}px, ${(yRatio * 20).toFixed(1)}px, 60px)`;
-      }
-      if (badgeFilm) {
-        badgeFilm.style.transform = `translate3d(${(xRatio * 18).toFixed(1)}px, ${(yRatio * 14).toFixed(1)}px, 45px)`;
-      }
+      // Motion canvas interactive physics
+      heroMotion.onMouseMove(e);
     });
 
     homeSection.addEventListener('mouseleave', () => {
       portraitRig.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
-      if (orbitalRig) {
-        orbitalRig.style.transform = 'translate(-50%, -50%) scale(1)';
-      }
       if (watermarkText) {
         watermarkText.style.transform = 'translateX(-50%) translateY(0)';
       }
-      if (badgeAlgo) badgeAlgo.style.transform = 'translate(0, 0)';
-      if (badgeClones) badgeClones.style.transform = 'translate(0, 0)';
-      if (badgeFilm) badgeFilm.style.transform = 'translate(0, 0)';
+      heroMotion.onMouseLeave();
     });
   }
 
