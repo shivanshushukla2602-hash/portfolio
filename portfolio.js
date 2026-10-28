@@ -764,6 +764,172 @@
     });
   }, { passive: true });
 
+  // ==========================================================================
+  // ABOUT SECTION: INTERACTIVE DOSSIER WORKBENCH & TERMINAL
+  // ==========================================================================
+  const dossierTabs = document.querySelectorAll('.dossier-tab');
+  const dossierPanels = document.querySelectorAll('.dossier-panel');
+  const terminalInput = document.getElementById('terminalInput');
+  const terminalDynamicOutput = document.getElementById('terminalDynamicOutput');
+  const aboutTerminalBody = document.getElementById('aboutTerminalBody');
+
+  // Tab switching
+  dossierTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const tabTarget = tab.getAttribute('data-tab');
+      if (!tabTarget) return;
+
+      dossierTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      dossierPanels.forEach((panel) => {
+        panel.classList.remove('active');
+      });
+
+      const activePanelId = `panel${tabTarget.charAt(0).toUpperCase() + tabTarget.slice(1)}`;
+      const activePanel = document.getElementById(activePanelId);
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+
+      // If switching to terminal tab, autofocus input
+      if (tabTarget === 'terminal' && terminalInput) {
+        setTimeout(() => terminalInput.focus(), 80);
+      }
+    });
+  });
+
+  // Terminal Execution Engine
+  const TERMINAL_COMMANDS = {
+    help: () => `
+      <div class="terminal-response">
+        <strong>Available Commands:</strong><br>
+        &bull; <code>stats</code> &mdash; Real-time algorithmic & architecture telemetry<br>
+        &bull; <code>projects</code> &mdash; Inspect live compilers & production AI systems<br>
+        &bull; <code>skills</code> &mdash; Core languages, runtime engines & cloud frameworks<br>
+        &bull; <code>philosophy</code> &mdash; First-principles engineering ethos<br>
+        &bull; <code>trajectory</code> &mdash; Engineering evolution from Rewa to Bengaluru<br>
+        &bull; <code>whoami</code> &mdash; Personal bio & contact coordinates<br>
+        &bull; <code>contact</code> &mdash; Open direct email communication<br>
+        &bull; <code>clear</code> &mdash; Clear dynamic console buffer
+      </div>`,
+    stats: () => `
+      <div class="terminal-response">
+        <strong>ENGINEERING TELEMETRY MATRIX [LIVE]:</strong><br>
+        &bull; <strong>300+ DSA Solutions</strong> across Graphs, Trees, Heaps, and Dynamic Programming.<br>
+        &bull; <strong>PyCosmos:</strong> 51 curriculum topics, 10 structured stages, 27 progression levels.<br>
+        &bull; <strong>SevaRecover:</strong> 7-tool autonomous AWS Strands agent pipeline with OpenSearch k-NN hybrid RAG.<br>
+        &bull; <strong>6 Production Platforms</strong> re-engineered with pixel-accurate 60fps architectures.<br>
+        &bull; <strong>0 Layout Thrashing</strong> | Hardware-composited 3D CSS transforms.
+      </div>`,
+    projects: () => `
+      <div class="terminal-response">
+        <strong>PRIMARY ARCHITECTURES:</strong><br>
+        1. <strong>PyCosmos</strong> &mdash; In-Browser CPython 3.12 WebAssembly sandbox with Pyodide & React 19. (<a href="https://pycosmos.vercel.app" target="_blank" style="color:#10B981;text-decoration:underline;">pycosmos.vercel.app</a>)<br>
+        2. <strong>SevaRecover</strong> &mdash; AWS AI welfare rejection engine with Claude 3.5 Sonnet & 22+ Indian languages. (<a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" style="color:#10B981;text-decoration:underline;">GitHub Repository</a>)<br>
+        3. <strong>YouTube Studio Platform</strong> &mdash; Streaming architecture with YouTube Data API v3.<br>
+        4. <strong>Flipkart Commerce Interface</strong> &mdash; Production grid layout & dynamic cart states.<br>
+        5. <strong>Starbucks Reward Ecosystem</strong> &mdash; Luxury card transitions & tiers.<br>
+        6. <strong>MX Player Streaming UI</strong> &mdash; Dark mode streaming layout & responsive controls.
+      </div>`,
+    skills: () => `
+      <div class="terminal-response">
+        <strong>TECHNICAL STACK & COMPETENCIES:</strong><br>
+        &bull; <strong>Languages:</strong> C, Python (CPython 3.12), JavaScript (ESNext), TypeScript, HTML5/CSS3.<br>
+        &bull; <strong>AI & Cloud:</strong> AWS Bedrock, AWS Strands Agents, Amazon OpenSearch k-NN Vector Search, Hybrid RAG, Claude 3.5 Sonnet.<br>
+        &bull; <strong>Web Runtimes:</strong> WebAssembly (Pyodide), React 19, Framer Motion, Vanilla Modern CSS, Responsive 3D Canvas.
+      </div>`,
+    philosophy: () => `
+      <div class="terminal-response">
+        <em>"Intuition isn't formed on slides—it is forged by building software from raw components. Dissect the machine, respect human cognition, and engineer with uncompromised intent."</em>
+      </div>`,
+    trajectory: () => `
+      <div class="terminal-response">
+        <strong>EVOLUTIONARY TRAJECTORY:</strong><br>
+        &bull; <strong>Rewa, MP:</strong> Foundational curiosity, computer hardware teardowns, low-level C pointers.<br>
+        &bull; <strong>Bengaluru:</strong> CS & AI/ML specialization, rigorous LeetCode discipline, production web engineering.<br>
+        &bull; <strong>Open Source:</strong> Architected PyCosmos client-side compiler.<br>
+        &bull; <strong>Production AI:</strong> Built SevaRecover autonomous agent pipeline for AWS Build-It.
+      </div>`,
+    whoami: () => `
+      <div class="terminal-response">
+        <strong>Shivanshu Shukla</strong> &mdash; Systems Thinker, Algorithmic Engineer, and Creative Developer based in Bengaluru, India.<br>
+        Focus: Applied AI Systems, WebAssembly Compilers, Algorithmic Rigor.<br>
+        Status: Open for engineering opportunities & high-impact technical collaborations.
+      </div>`,
+    contact: () => {
+      setTimeout(() => {
+        window.location.href = 'mailto:shivanshushukla2602@gmail.com?subject=Portfolio%20Inquiry';
+      }, 500);
+      return `
+        <div class="terminal-response">
+          Initiating direct mail connection to <strong>shivanshushukla2602@gmail.com</strong>...<br>
+          GitHub: <a href="https://github.com/shivanshushukla2602-hash" target="_blank" style="color:#10B981;text-decoration:underline;">github.com/shivanshushukla2602-hash</a><br>
+          LinkedIn: <a href="https://linkedin.com/in/shivanshushukla2602" target="_blank" style="color:#10B981;text-decoration:underline;">linkedin.com/in/shivanshushukla2602</a>
+        </div>`;
+    },
+    clear: () => '__CLEAR__'
+  };
+
+  window.runTerminalCommand = function (rawCmd) {
+    if (!terminalDynamicOutput) return;
+    const cmd = (rawCmd || '').trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === 'clear') {
+      terminalDynamicOutput.innerHTML = '';
+      if (aboutTerminalBody) aboutTerminalBody.scrollTop = 0;
+      return;
+    }
+
+    const commandEntry = document.createElement('div');
+    commandEntry.className = 'terminal-line';
+    commandEntry.innerHTML = `<span class="term-prompt">shivanshu@dev:~$</span> <span class="term-cmd">${escapeHtml(cmd)}</span>`;
+    terminalDynamicOutput.appendChild(commandEntry);
+
+    const handler = TERMINAL_COMMANDS[cmd];
+    const outputContainer = document.createElement('div');
+    if (handler) {
+      outputContainer.innerHTML = handler();
+    } else {
+      outputContainer.innerHTML = `
+        <div class="terminal-response" style="border-left-color: #EF4444;">
+          <span style="color:#EF4444;">zsh: command not found: ${escapeHtml(cmd)}</span>. Type <code>help</code> for available commands.
+        </div>`;
+    }
+    terminalDynamicOutput.appendChild(outputContainer);
+
+    if (aboutTerminalBody) {
+      aboutTerminalBody.scrollTop = aboutTerminalBody.scrollHeight;
+    }
+  };
+
+  if (terminalInput) {
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = terminalInput.value;
+        window.runTerminalCommand(val);
+        terminalInput.value = '';
+      }
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+
   // Contact Form Submission (Real mailto compose with prompt feedback)
   window.handleContactSubmit = function (e) {
     e.preventDefault();
