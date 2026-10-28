@@ -326,6 +326,16 @@ section#home {
   letter-spacing: 0.02em;
 }
 
+.pill-radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime);
+  animation: pulseBlink 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+
 .hero-title {
   font-family: var(--font-heading);
   font-size: clamp(2.7rem, 5.2vw, 4.4rem);
@@ -363,11 +373,12 @@ section#home {
 }
 
 .hero-description {
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   color: var(--text-secondary);
-  line-height: 1.75;
-  max-width: 560px;
+  line-height: 1.82;
+  max-width: 580px;
   font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .hero-description strong {
@@ -449,6 +460,12 @@ section#home {
 
 .meta-segment i {
   color: var(--accent-lime);
+}
+
+.meta-sub {
+  color: var(--text-muted);
+  opacity: 0.75;
+  font-size: 0.88em;
 }
 
 /* ==========================================================================
