@@ -351,31 +351,57 @@
     });
   }
 
-  // 3D Parallax Tilt for Editorial Portrait Stage
-  const tiltCard = document.getElementById('portraitTiltCard');
-  const cutoutImg = document.getElementById('portraitCutoutImg');
+  // Expansive Hero Visual 3D Multiplane Parallax Tracking
+  const homeSection = document.getElementById('home');
+  const portraitRig = document.getElementById('uncontainedPortraitRig');
+  const orbitalRig = document.getElementById('orbitalRig');
+  const watermarkText = document.getElementById('heroWatermark');
+  const badgeAlgo = document.getElementById('badgeAlgo');
+  const badgeClones = document.getElementById('badgeClones');
+  const badgeFilm = document.getElementById('badgeFilm');
 
-  if (tiltCard) {
-    tiltCard.addEventListener('mousemove', (e) => {
-      const rect = tiltCard.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -9;
-      const rotateY = ((x - centerX) / centerX) * 9;
+  if (homeSection && portraitRig) {
+    homeSection.addEventListener('mousemove', (e) => {
+      const rect = homeSection.getBoundingClientRect();
+      const xRatio = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+      const yRatio = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
 
-      tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
-      if (cutoutImg) {
-        cutoutImg.style.transform = `translate3d(${(-rotateY * 0.9).toFixed(1)}px, ${(-rotateX * 0.9 - 4).toFixed(1)}px, 15px) scale(1.04)`;
+      // Portrait tilt & shift forward with high depth
+      portraitRig.style.transform = `perspective(1200px) rotateY(${(xRatio * 10).toFixed(2)}deg) rotateX(${(-yRatio * 8).toFixed(2)}deg) translate3d(${(xRatio * 16).toFixed(1)}px, ${(yRatio * 10).toFixed(1)}px, 30px)`;
+
+      // Orbital rig counter-motion
+      if (orbitalRig) {
+        orbitalRig.style.transform = `translate(calc(-50% - ${(xRatio * 14).toFixed(1)}px), calc(-50% - ${(yRatio * 10).toFixed(1)}px)) scale(${1 + Math.abs(xRatio) * 0.03})`;
+      }
+
+      // Watermark depth drift
+      if (watermarkText) {
+        watermarkText.style.transform = `translateX(calc(-50% - ${(xRatio * 25).toFixed(1)}px)) translateY(${(-yRatio * 8).toFixed(1)}px)`;
+      }
+
+      // Multiplane 3D telemetry floating badges
+      if (badgeAlgo) {
+        badgeAlgo.style.transform = `translate3d(${(xRatio * 22).toFixed(1)}px, ${(yRatio * 16).toFixed(1)}px, 50px)`;
+      }
+      if (badgeClones) {
+        badgeClones.style.transform = `translate3d(${(xRatio * 28).toFixed(1)}px, ${(yRatio * 20).toFixed(1)}px, 60px)`;
+      }
+      if (badgeFilm) {
+        badgeFilm.style.transform = `translate3d(${(xRatio * 18).toFixed(1)}px, ${(yRatio * 14).toFixed(1)}px, 45px)`;
       }
     });
 
-    tiltCard.addEventListener('mouseleave', () => {
-      tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      if (cutoutImg) {
-        cutoutImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    homeSection.addEventListener('mouseleave', () => {
+      portraitRig.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
+      if (orbitalRig) {
+        orbitalRig.style.transform = 'translate(-50%, -50%) scale(1)';
       }
+      if (watermarkText) {
+        watermarkText.style.transform = 'translateX(-50%) translateY(0)';
+      }
+      if (badgeAlgo) badgeAlgo.style.transform = 'translate(0, 0)';
+      if (badgeClones) badgeClones.style.transform = 'translate(0, 0)';
+      if (badgeFilm) badgeFilm.style.transform = 'translate(0, 0)';
     });
   }
 

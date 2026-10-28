@@ -299,9 +299,9 @@ section#home {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 4.5rem;
+  gap: 3rem;
   width: 100%;
 }
 
@@ -469,229 +469,302 @@ section#home {
 }
 
 /* ==========================================================================
-   UNIQUE EDITORIAL PORTRAIT STAGE
-   Transparent Cutout, Viewfinder Architecture, Atmospheric Aura
+   EXPANSIVE UNCONTAINED HERO VISUAL STAGE
+   Unboxed High-Res Silhouette, Cosmic/Radar Atmosphere, 3D Telemetry Chips
    ========================================================================== */
-.hero-visual {
+.hero-visual-expansive {
   position: relative;
+  width: 100%;
+  height: 640px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 1200px;
-}
-
-.editorial-portrait-stage {
-  position: relative;
-  width: min(100%, 390px);
-  height: 480px;
-  border-radius: 36px;
-  background: radial-gradient(120% 120% at 50% 15%, rgba(255, 255, 255, 0.04) 0%, rgba(23, 25, 29, 0.75) 100%);
-  border: 1px solid var(--border-medium);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
   align-items: flex-end;
+  justify-content: center;
+  perspective: 1400px;
   transform-style: preserve-3d;
-  transition: transform 0.4s var(--ease-spring), border-color 0.3s ease, box-shadow 0.4s ease;
+  overflow: visible;
 }
 
-.editorial-portrait-stage:hover {
-  border-color: rgba(183, 243, 107, 0.4);
-  box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(183, 243, 107, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-/* Atmospheric Glow & Radar Rings */
-.portrait-aura-glow {
+/* Ghost Watermark Typography in Deep Background */
+.hero-watermark-text {
   position: absolute;
-  width: 290px;
-  height: 290px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(183, 243, 107, 0.22) 0%, rgba(183, 243, 107, 0.06) 50%, transparent 75%);
-  filter: blur(40px);
-  top: 36%;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 8.8vw, 8.8rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.04);
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Atmospheric Orbital & Radar Rig Behind Silhouette */
+.orbital-animation-rig {
+  position: absolute;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: 530px;
+  height: 530px;
   pointer-events: none;
-  animation: auraBreathe 6s ease-in-out infinite;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes auraBreathe {
+.orbital-glow-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(183, 243, 107, 0.24) 0%, rgba(183, 243, 107, 0.08) 42%, rgba(23, 25, 29, 0) 72%);
+  filter: blur(52px);
+  animation: auraPulseGrand 8s ease-in-out infinite;
+}
+
+@keyframes auraPulseGrand {
   0%, 100% {
-    opacity: 0.7;
     transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.75;
   }
   50% {
+    transform: translate(-50%, -50%) scale(1.12);
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.08);
   }
 }
 
-.portrait-halo-ring {
+.orbital-radar-beam {
   position: absolute;
-  top: 40%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 72%, rgba(183, 243, 107, 0.12) 100%);
+  animation: radarSweep 14s linear infinite;
   pointer-events: none;
+  mask-image: radial-gradient(circle, black 65%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, black 65%, transparent 72%);
 }
 
-.halo-ring-1 {
-  width: 320px;
-  height: 320px;
-  border: 1px dashed rgba(183, 243, 107, 0.22);
-  animation: ringSpin 35s linear infinite;
-}
-
-.halo-ring-2 {
-  width: 230px;
-  height: 230px;
-  border: 1px solid rgba(244, 241, 234, 0.08);
-  animation: ringSpinRev 45s linear infinite;
-}
-
-@keyframes ringSpin {
+@keyframes radarSweep {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@keyframes ringSpinRev {
+.orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.orbital-ring.ring-outer {
+  width: 510px;
+  height: 510px;
+  border: 1px dashed rgba(183, 243, 107, 0.22);
+  animation: ringRotateClockwise 48s linear infinite;
+}
+
+.orbital-ring.ring-mid {
+  width: 370px;
+  height: 370px;
+  border: 1px solid rgba(244, 241, 234, 0.08);
+  border-top-color: rgba(183, 243, 107, 0.45);
+  border-bottom-color: rgba(183, 243, 107, 0.25);
+  animation: ringRotateCounter 38s linear infinite;
+}
+
+.orbital-ring.ring-inner {
+  width: 230px;
+  height: 230px;
+  border: 1px dashed rgba(183, 243, 107, 0.16);
+  animation: ringRotateClockwise 28s linear infinite;
+}
+
+@keyframes ringRotateClockwise {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ringRotateCounter {
   from { transform: translate(-50%, -50%) rotate(360deg); }
   to { transform: translate(-50%, -50%) rotate(0deg); }
 }
 
-/* Film Viewfinder Brackets & Metadata */
-.viewfinder-frame {
+.orbital-axis-crosshair {
   position: absolute;
-  inset: 0;
+  background: rgba(183, 243, 107, 0.12);
+}
+
+.orbital-axis-crosshair.x-axis {
+  top: 50%;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+}
+
+.orbital-axis-crosshair.y-axis {
+  left: 50%;
+  top: 4%;
+  bottom: 4%;
+  width: 1px;
+}
+
+.orbital-coordinates {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* Uncontained Standing Portrait Rig */
+.uncontained-portrait-rig {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: portraitLevitate 7s ease-in-out infinite;
   pointer-events: none;
+}
+
+@keyframes portraitLevitate {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.uncontained-portrait-img {
+  width: auto;
+  height: 96%;
+  max-height: 630px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 35px rgba(183, 243, 107, 0.18));
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 76%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 76%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.hero-visual-expansive:hover .uncontained-portrait-img {
+  filter: drop-shadow(0 30px 65px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 50px rgba(183, 243, 107, 0.34));
+}
+
+/* Floating 3D Telemetry Badges */
+.hero-telemetry-badge {
+  position: absolute;
   z-index: 10;
-}
-
-.vf-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: rgba(183, 243, 107, 0.65);
-}
-
-.vf-tl {
-  top: 18px;
-  left: 18px;
-  border-top: 1.5px solid;
-  border-left: 1.5px solid;
-}
-
-.vf-tr {
-  top: 18px;
-  right: 18px;
-  border-top: 1.5px solid;
-  border-right: 1.5px solid;
-}
-
-.vf-bl {
-  bottom: 18px;
-  left: 18px;
-  border-bottom: 1.5px solid;
-  border-left: 1.5px solid;
-}
-
-.vf-br {
-  bottom: 18px;
-  right: 18px;
-  border-bottom: 1.5px solid;
-  border-right: 1.5px solid;
-}
-
-.vf-meta-top {
-  position: absolute;
-  top: 18px;
-  left: 36px;
-  right: 36px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  gap: 0.75rem;
+  padding: 0.75rem 1.15rem;
+  background: rgba(23, 25, 29, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-medium);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  cursor: default;
+  user-select: none;
 }
 
-.vf-meta-bottom {
-  position: absolute;
-  bottom: 18px;
-  left: 36px;
-  right: 36px;
+.hero-telemetry-badge:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--accent-lime);
+  box-shadow: 0 20px 42px -8px rgba(0, 0, 0, 0.85), 0 0 26px rgba(183, 243, 107, 0.25);
+}
+
+.badge-top-left {
+  top: 14%;
+  left: 0;
+  animation: badgeFloat1 6s ease-in-out infinite;
+}
+
+.badge-top-right {
+  top: 22%;
+  right: -2%;
+  animation: badgeFloat2 6.5s ease-in-out infinite 1.2s;
+}
+
+.badge-bottom-right {
+  bottom: 16%;
+  right: 2%;
+  animation: badgeFloat3 7s ease-in-out infinite 2.4s;
+}
+
+@keyframes badgeFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, -12px); }
+}
+
+@keyframes badgeFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -14px); }
+}
+
+@keyframes badgeFloat3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, 9px); }
+}
+
+.telemetry-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--border-accent);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: center;
+  color: var(--accent-lime);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.telemetry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.telemetry-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.vf-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.vf-tag-highlight {
   color: var(--accent-lime);
   font-weight: 600;
 }
 
-.vf-tag-pulse {
+.telemetry-val {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-lime);
-  box-shadow: 0 0 8px var(--accent-lime);
-  animation: pulseBlink 1.6s ease-in-out infinite;
-}
-
-@keyframes pulseBlink {
-  0%, 100% { opacity: 0.4; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); }
-}
-
-/* Portrait Cutout with Organic Bottom Dissolve */
-.portrait-cutout-wrapper {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 94%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.portrait-cutout-img {
-  width: auto;
-  height: 98%;
-  max-height: 460px;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 25px rgba(183, 243, 107, 0.14));
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 0%, black 72%, rgba(0, 0, 0, 0.4) 88%, transparent 100%);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
-}
-
-.editorial-portrait-stage:hover .portrait-cutout-img {
-  transform: scale(1.03) translateY(-6px);
-  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 35px rgba(183, 243, 107, 0.28));
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2151,40 +2224,6 @@ section#contacts {
   opacity: 1;
 }
 
-/* Responsive */
-@media (max-width: 1080px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 3rem;
-  }
-  .hero-content {
-    align-items: center;
-  }
-  .hero-pill, .hero-description, .hero-cta-group, .hero-meta-bar {
-    margin: 0 auto;
-    justify-content: center;
-  }
-  .about-story-grid {
-    grid-template-columns: 1fr;
-  }
-  .beyond-grid {
-    grid-template-columns: 1fr;
-  }
-  .skills-taxonomy-grid {
-    grid-template-columns: 1fr;
-  }
-  .achievements-grid {
-    grid-template-columns: 1fr;
-  }
-  .contact-layout {
-    grid-template-columns: 1fr;
-  }
-  .scene-3d-wrapper {
-    height: 640px;
-    perspective: 1300px;
-  }
-}
 
 /* Mobile Navigation Toggle & Drawer */
 .mobile-menu-toggle {
@@ -2326,11 +2365,12 @@ section#contacts {
 }
 
 /* Responsive */
+/* Responsive */
 @media (max-width: 1080px) {
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 3rem;
+    gap: 3.5rem;
   }
   .hero-content {
     align-items: center;
@@ -2338,6 +2378,33 @@ section#contacts {
   .hero-pill, .hero-description, .hero-cta-group, .hero-meta-bar {
     margin: 0 auto;
     justify-content: center;
+  }
+  .hero-visual-expansive {
+    height: 540px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .hero-watermark-text {
+    font-size: 5.5rem;
+    top: 10%;
+  }
+  .orbital-animation-rig {
+    width: 440px;
+    height: 440px;
+  }
+  .orbital-ring.ring-outer {
+    width: 420px;
+    height: 420px;
+  }
+  .orbital-ring.ring-mid {
+    width: 300px;
+    height: 300px;
+  }
+  .badge-top-left {
+    left: -2%;
+  }
+  .badge-top-right {
+    right: -2%;
   }
   .about-story-grid {
     grid-template-columns: 1fr;
@@ -2369,6 +2436,43 @@ section#contacts {
   }
   .nav-status {
     display: none;
+  }
+  .hero-visual-expansive {
+    height: 460px;
+    max-width: 380px;
+  }
+  .hero-watermark-text {
+    font-size: 3.6rem;
+    top: 6%;
+  }
+  .orbital-animation-rig {
+    width: 340px;
+    height: 340px;
+  }
+  .orbital-ring.ring-outer {
+    width: 330px;
+    height: 330px;
+  }
+  .orbital-ring.ring-mid {
+    width: 240px;
+    height: 240px;
+  }
+  .hero-telemetry-badge {
+    padding: 0.5rem 0.8rem;
+    border-radius: 12px;
+    transform: scale(0.85);
+  }
+  .badge-top-left {
+    top: 6%;
+    left: -5%;
+  }
+  .badge-top-right {
+    top: 18%;
+    right: -5%;
+  }
+  .badge-bottom-right {
+    bottom: 10%;
+    right: -2%;
   }
   .scene-3d-wrapper {
     height: 560px;
