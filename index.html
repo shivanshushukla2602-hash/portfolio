@@ -3,184 +3,1080 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivanshu Shukla</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    
+    <title>Shivanshu Shukla | Computer Science & AI/ML Undergraduate</title>
+    <meta name="description" content="Personal portfolio of Shivanshu Shukla — Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at PW Institute of Innovation, Bengaluru. Featuring 3D rotating web clones, engineering craft, and creative projects.">
+    <meta name="keywords" content="Shivanshu Shukla, PW Institute of Innovation, PW IOI, Computer Science, AI ML, Frontend Developer, Web Clones, Flipkart Clone, Netflix Clone, YouTube Clone">
+    <meta name="author" content="Shivanshu Shukla">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
 
-    <header>
-        <h2 class="name" style="font-family:fantasy;margin-top:0.4em;color:rgb(242, 106, 128);font-weight:bold">Shiv&Shu.</h2>
-        <nav>
-            <ul>
-                <li>
-                    <a href="#home">Home</a>
-                </li>
-                <li>
-                    <a href="#me">About Me</a>
-                </li>
-                <li>
-                    <a href="#projects">Projects</a>
-                </li>
-                <li>
-                    <a href="#skills">Skills</a>
-                </li>
-                <li>
-                    <a href="#contacts">Contact</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="home">
-                <div class="left">
-                    <h1 style="font-size:3em;font-family: Georgia, 'Times New Roman', Times, serif;font-weight:bold"><span style="font-size:1.8em;font-family: Georgia, 'Times New Roman', Times, serif">Hello, i'm </span><br><span style="color:rgb(242, 106, 128);font-size:2.1em;font-family: Georgia, 'Times New Roman', Times, serif">Shivanshu</span></h1>
-                    <p>
-                        <span style="font-size:1.8em;color:gray;margin-left:0.1em">Learning Today. Leading Tomorrow.</span>
-                    </p>   
-                    <a href="#me">
-                        <button class="btn btn-primary border rounded-4 p-2 fw-bold button" style="color:white;background-color:rgb(242, 106, 128);border:1px solid beige">Explore Me</button> 
-                    </a>
+    <!-- Ambient Visual Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-glow ambient-glow-1"></div>
+        <div class="ambient-glow ambient-glow-2"></div>
+    </div>
+    <div class="cursor-spotlight" aria-hidden="true"></div>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="#home" class="brand-link" id="brandLogo" aria-label="Shivanshu Shukla Home">
+                <span class="brand-logo">SHIVANSHU<span class="brand-dot"></span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#me">About</a></li>
+                    <li><a href="#projects">Projects <span style="font-size:0.7em; background:var(--accent-lime-dim); color:var(--accent-lime); padding:2px 6px; border-radius:8px; margin-left:3px; font-weight:600;">3D</span></a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#beyond">Beyond Code</a></li>
+                    <li><a href="#contacts">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-status">
+                    <span class="status-indicator"></span>
+                    <span>PW IOI · AI & ML</span>
                 </div>
-                <div class="right">
-                    <figure>
-                       <a href="#me">
-                        <img src="https://media.licdn.com/dms/image/v2/D4D03AQFrvJpLDsHrHQ/profile-displayphoto-crop_800_800/B4DZuUWWSiH0AI-/0/1767720449227?e=1769644800&v=beta&t=3kAB_Uv8-7DNrYhIdxqSGBayCGcpRoFZQ_mpO0KjHcc" class="me">
-                       </a>
-                       <figcaption></figcaption>
-                    </figure>
-                </div>
-        </section>
-        <h2 class="about">About Me</h2>
-        <section id="me">
-                <div class="grid">
-                    <img  class="myphoto" src="https://media.licdn.com/dms/image/v2/D4D03AQFw-yR1RYx5oQ/profile-displayphoto-scale_400_400/B4DZuUU5JMIkAo-/0/1767720066349?e=1769040000&v=beta&t=VD2XpaEk-AlviI38H0oo7D66Zn0Wh1XCkuVmbLe6WYw">
-                    <p class="my">I’m Shivanshu Shukla, born and raised in Rewa, Madhya Pradesh, where my curiosity for learning first took shape. I’m currently pursuing my bachelor’s degree in Computer Science with a specialization in AI & ML at PW IOI, Bengaluru. When I’m not exploring the world of algorithms and data, you’ll find me immersed in films of all genres, enjoying the thrill of playing or watching cricket, or expressing myself through singing—my greatest creative escape. I believe the blend of technology, creativity, and curiosity is what drives innovation, and I’m excited to keep learning, building, and growing along the way.</p>
-                </div>
-                <div class="card">
-                    <p class="content box1">
-                   <span>I see design as problem-solving at it's core.</span><br>
-                </p>
-                <p class="content"><span>I design with intention, focus on real user</span><br>
-                    <span>behaviour, and keep iterating until it feels right.</span>
-                </p>
-                <p class="content">
-                    <span>Web development is more than a profession to me,</span><br>
-                    <span>it is a therapeutic and fulfilling practice.</span>
-                </p>
-                </div>
-        </section>
-        <section class="text">
-            <p class="style1">
-                <span style="font-size:7em">building</span>
-            </p>
-            <p class="style2">
-                <span style="font-size:7em">myself.</span>
-            </p>
-        </section>
-        <section id="projects">
-            <div class="projects row1">
-                <div class="cards">
-                <div class="card-header">
-                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7393929597441982464-9ei-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI">
-                        <img  class="flipkart" src="assets/images/flipkart-landing-page.png">
-                    </a>
-                </div>
-                <div class="card-body">
-                    <h6 class="p1">Flipkart Clone</h6>
-                </div>
-            </div>
-            <div class="cards card-2">
-                <div class="card-header">
-                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7398709706980069376-05Gr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI">
-                        <img  class="flipkart" src="assets/images/MX Player-landing-page.png">
-                    </a>
-                </div>
-                <div class="card-body">
-                    <h6 class="p1">Amazon MX Player Clone</h6>
-                </div>
-            </div>
-            <div class="cards">
-                <div class="card-header">
-                    <a href="../OSW_01/index.html">
-                        <img  class="flipkart" src="assets/images/enjoy-landing-page.png">
-                    </a>
-                </div>
-                <div class="card-body">
-                    <h6 class="p1">Enjoy Algorithms Clone</h6>
-                </div>
-            </div>
-            </div>
-            <h1 class="project-heading">Projects</h1>
-            <div class="projects row2">
-            <div class="cards card-4">
-                <a href="starbucks-clone.html" target="_blank" style="text-decoration: none; color: inherit;">
-                    <div class="card-header">
-                        <img  class="flipkart" src="assets/images/starbucks-landing-page.png">
-                    </div>
-                    <div class="card-body">
-                        <h6 class="p1">Starbucks Clone</h6>
-                    </div>
+                <a href="#contacts" class="nav-contact-btn" id="navContactBtn">
+                    <span>Get in Touch</span>
+                    <i class="bi bi-arrow-up-right"></i>
                 </a>
+                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <i class="bi bi-list" id="mobileMenuIcon"></i>
+                </button>
             </div>
-            <div class="cards card-5">
-                <div class="card-header">
-                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_this-is-my-first-website-clone-while-building-activity-7376317515846627328-sKkQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI">
-                        <img  class="flipkart" src="assets/images/netflix-landing-page.png">
-                    </a>
-                </div>
-                <div class="card-body">
-                    <h6 class="p1">Netflix Clone</h6>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+        <div class="mobile-nav-inner">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-nav-link active"><span>01</span> Home</a></li>
+                <li><a href="#me" class="mobile-nav-link"><span>02</span> About</a></li>
+                <li><a href="#projects" class="mobile-nav-link"><span>03</span> Projects (3D Orbit)</a></li>
+                <li><a href="#skills" class="mobile-nav-link"><span>04</span> Technical Skills</a></li>
+                <li><a href="#beyond" class="mobile-nav-link"><span>05</span> Beyond Code</a></li>
+                <li><a href="#contacts" class="mobile-nav-link"><span>06</span> Contact</a></li>
+            </ul>
+            <div class="mobile-nav-footer">
+                <a href="mailto:shivanshushukla2602@gmail.com" class="mobile-email-btn">
+                    <i class="bi bi-envelope-fill"></i> shivanshushukla2602@gmail.com
+                </a>
+                <div class="mobile-socials">
+                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i> GitHub</a>
+                    <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i> LinkedIn</a>
                 </div>
             </div>
-            <div class="cards card-6">
-                <div class="card-header">
-                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitin-html-css-activity-7393266148072636417-fGpQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI">
-                        <img  class="flipkart" src="assets/images/yt-landing-page.png">
-                    </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-pill">
+                        <i class="bi bi-terminal-split"></i>
+                        <span>Computer Science Student · AI & ML</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="tagline-lead">Curious by nature. Building with code.</span>
+                        <span class="name-highlight">Shivanshu Shukla</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        I'm Shivanshu, a Computer Science student specializing in <strong>Artificial Intelligence & Machine Learning</strong> at <strong>PW Institute of Innovation, Bengaluru</strong>. I enjoy solving algorithmic problems, engineering web interfaces, and turning what I learn into software that actually works.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn-primary-action" id="heroExploreProjectsBtn">
+                            <span>Explore My Work</span>
+                            <i class="bi bi-arrow-down-right"></i>
+                        </a>
+                        <a href="#contacts" class="btn-secondary-action" id="heroContactBtn">
+                            <span>Get in Touch</span>
+                        </a>
+                        <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" id="heroGithubBtn" title="GitHub Profile">
+                            <i class="bi bi-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" id="heroLinkedinBtn" title="LinkedIn Profile">
+                            <i class="bi bi-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta-bar">
+                        <div class="meta-segment">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>Bengaluru, Karnataka</span>
+                        </div>
+                        <div class="meta-segment">
+                            <i class="bi bi-house-door-fill"></i>
+                            <span>Hometown: Rewa, MP</span>
+                        </div>
+                        <div class="meta-segment">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            <span>PW IOI</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <h6 class="p1">YT Clone</h6>
+
+                <!-- Verified Portrait Card -->
+                <div class="hero-visual">
+                    <div class="portrait-frame-card">
+                        <div class="portrait-image-inner">
+                            <img src="assets/images/shivanshu-portrait.png" 
+                                 alt="Shivanshu Shukla — Computer Science Undergraduate at PW IOI Bengaluru" 
+                                 loading="eager">
+                        </div>
+                        <div class="portrait-caption-tag">
+                            <span class="caption-location">
+                                <i class="bi bi-record-circle" style="color:var(--accent-lime); font-size: 0.65rem;"></i>
+                                PW Institute of Innovation
+                            </span>
+                            <span class="caption-badge">AI & ML Focus</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
             </div>
         </section>
+
+        <!-- About Me Section -->
+        <section id="me">
+            <div class="section-heading-block">
+                <span class="section-label">A LITTLE ABOUT ME</span>
+                <h2 class="section-headline">Learning by Building, Growing through Code</h2>
+                <p class="section-subtext">From early curiosity in Rewa to undergraduate engineering in Bengaluru's technology center.</p>
+            </div>
+
+            <div class="about-story-grid">
+                <!-- Narrative Card -->
+                <div class="story-narrative-card">
+                    <p class="narrative-paragraph">
+                        I grew up in <strong>Rewa, Madhya Pradesh</strong>, where my curiosity for understanding how things work first took shape. I moved to <strong>Bengaluru</strong> to pursue my Bachelor's degree in Computer Science with a specialization in <strong>Artificial Intelligence and Machine Learning at PW Institute of Innovation</strong>.
+                    </p>
+                    <p class="narrative-paragraph">
+                        My development journey began with programming fundamentals in C and gradually expanded into web engineering, object-oriented programming, relational databases, and data structures & algorithms. I learn best by building tangible things: interactive website clones, application interfaces, and algorithmic problem-solving.
+                    </p>
+                    <p class="narrative-paragraph">
+                        Web development is especially fulfilling to me because it combines structured logic, creativity, and the ability to turn a theoretical concept into something people can touch and interact with. I am actively learning, experimenting, and refining my engineering craft every single day.
+                    </p>
+
+                    <div class="narrative-pillars">
+                        <div class="pillar-item">
+                            <i class="bi bi-code-square pillar-icon"></i>
+                            <span class="pillar-title">Intentional Code</span>
+                            <span class="pillar-desc">Writing semantic markup, clean CSS, and maintainable logic with genuine attention to detail.</span>
+                        </div>
+                        <div class="pillar-item">
+                            <i class="bi bi-diagram-3 pillar-icon"></i>
+                            <span class="pillar-title">Algorithmic Base</span>
+                            <span class="pillar-desc">Grounded in data structures, recursion, dynamic programming, and complexity awareness.</span>
+                        </div>
+                        <div class="pillar-item">
+                            <i class="bi bi-cpu pillar-icon"></i>
+                            <span class="pillar-title">AI & ML Focus</span>
+                            <span class="pillar-desc">Studying machine learning foundations, algorithms, and intelligent software integration.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar: Currently Exploring -->
+                <div class="about-sidebar-column">
+                    <div class="exploring-card">
+                        <h3 class="exploring-card-title">
+                            <i class="bi bi-compass"></i>
+                            <span>Currently Exploring</span>
+                        </h3>
+                        <div class="exploring-list">
+                            <div class="exploring-row">
+                                <span class="exploring-tag">Active</span>
+                                <div class="exploring-info">
+                                    <strong>Python & Machine Learning</strong>
+                                    <p>Deepening mathematical intuition, algorithms, and data modeling.</p>
+                                </div>
+                            </div>
+                            <div class="exploring-row">
+                                <span class="exploring-tag">Active</span>
+                                <div class="exploring-info">
+                                    <strong>Advanced DSA & Heaps/Graphs</strong>
+                                    <p>Continuous problem-solving across LeetCode and competitive platforms.</p>
+                                </div>
+                            </div>
+                            <div class="exploring-row">
+                                <span class="exploring-tag">Active</span>
+                                <div class="exploring-info">
+                                    <strong>Interactive 3D Web & Motion</strong>
+                                    <p>Perspective transforms, physics-driven carousels, and responsive viewports.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects: 3D Revolving Axis Carousel + Live Clones -->
+        <section id="projects">
+            <div class="projects-container">
+                <div class="section-heading-block">
+                    <span class="section-label">FEATURED PROJECTS</span>
+                    <h2 class="section-headline">Interactive 3D Project Axis</h2>
+                    <p class="section-subtext">Curated website clones and frontend architectures revolving in 3D around the central axis. Test the exact live implementations inside real viewports, not static screenshots.</p>
+                </div>
+
+                <!-- Controls Bar -->
+                <div class="carousel-controls-bar">
+                    <div class="view-mode-tabs">
+                        <button class="view-tab active" id="tab3D" aria-label="3D Orbital Axis View">
+                            <i class="bi bi-box"></i>
+                            <span>3D Axis Orbit</span>
+                        </button>
+                        <button class="view-tab" id="tabGrid" aria-label="Curated Grid View">
+                            <i class="bi bi-grid-3x3-gap"></i>
+                            <span>Curated Grid</span>
+                        </button>
+                    </div>
+
+                    <div class="orbit-controls">
+                        <button class="ctrl-btn" id="prevOrbitBtn" title="Rotate Left" aria-label="Rotate Left">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="ctrl-btn active-play" id="playPauseBtn" title="Play or Pause Rotation" aria-label="Play or Pause Rotation">
+                            <i class="bi bi-pause-fill" id="playPauseIcon"></i>
+                        </button>
+                        <button class="ctrl-btn" id="nextOrbitBtn" title="Rotate Right" aria-label="Rotate Right">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="orbit-hint">
+                        <i class="bi bi-arrows-expand"></i>
+                        <span>Drag / touch to rotate around axis</span>
+                    </div>
+                </div>
+
+                <!-- 3D Orbital Scene -->
+                <div class="scene-3d-wrapper" id="sceneWrapper">
+                    <!-- 3D Carousel Rig with Central Axis Core & 6 Clones -->
+                    <div class="carousel-3d-rig" id="carouselRig">
+                        <!-- Central Axis Hub -->
+                        <div class="central-axis-core" id="centralAxisCore" aria-hidden="true">
+                            <div class="axis-vertical-beam"></div>
+                            <div class="axis-orbital-ring ring-outer"></div>
+                            <div class="axis-orbital-ring ring-inner"></div>
+                            <div class="axis-monolith-box">
+                                <div class="axis-monolith-text">Projects</div>
+                                <div class="axis-subtext">Orbital Axis</div>
+                            </div>
+                        </div>
+
+                        <!-- Project 1: YouTube Clone -->
+                        <article class="card-3d-item" data-index="0" id="cardYoutube">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>youtube.com/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/youtube.html" title="YouTube Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/yt-landing-page.png" alt="YouTube Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone', 'https://shivanshu.dev/clones/youtube.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitin-html-css-activity-7393266148072636417-fGpQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-linkedin"></i>
+                                        <span>LinkedIn Post</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>YouTube Clone</h3>
+                                    <p>Playable Embeds & Sidebar Feed</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · Embeds</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 2: Flipkart Clone -->
+                        <article class="card-3d-item" data-index="1" id="cardFlipkart">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>flipkart.com/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/flipkart.html" title="Flipkart Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/flipkart-landing-page.png" alt="Flipkart Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone', 'https://shivanshu.dev/clones/flipkart.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7393929597441982464-9ei-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-linkedin"></i>
+                                        <span>LinkedIn Post</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>Flipkart Clone</h3>
+                                    <p>E-Commerce Store & Deals Grid</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · Flexbox</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 3: Starbucks UI Clone -->
+                        <article class="card-3d-item" data-index="2" id="cardStarbucks">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>starbucks.com/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/starbucks.html" title="Starbucks Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/starbucks-landing-page.png" alt="Starbucks Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Clone', 'https://shivanshu.dev/clones/starbucks.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>Starbucks UI Clone</h3>
+                                    <p>Brand Web Experience & Menu</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · Grid</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 4: Amazon MX Player Clone -->
+                        <article class="card-3d-item" data-index="3" id="cardMxPlayer">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>mxplayer.in/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/mxplayer.html" title="Amazon MX Player Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/MX Player-landing-page.png" alt="Amazon MX Player Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone', 'https://shivanshu.dev/clones/mxplayer.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7398709706980069376-05Gr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-linkedin"></i>
+                                        <span>LinkedIn Post</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>Amazon MX Player Clone</h3>
+                                    <p>Streaming Hub & Movie Trays</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · Media</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 5: Enjoy Algorithms Clone -->
+                        <article class="card-3d-item" data-index="4" id="cardEnjoyAlgo">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>enjoyalgorithms.com/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/enjoy-algorithms.html" title="Enjoy Algorithms Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/enjoy-landing-page.png" alt="Enjoy Algorithms Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/enjoy-algorithms.html', 'Enjoy Algorithms Clone', 'https://shivanshu.dev/clones/enjoy-algorithms.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/enjoy-algorithms.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>Enjoy Algorithms Clone</h3>
+                                    <p>EdTech CS Roadmap & Topics</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · SVG</span>
+                            </div>
+                        </article>
+
+                        <!-- Project 6: Netflix Clone -->
+                        <article class="card-3d-item" data-index="5" id="cardNetflix">
+                            <div class="browser-chrome">
+                                <div class="browser-dots">
+                                    <span class="dot close"></span>
+                                    <span class="dot min"></span>
+                                    <span class="dot max"></span>
+                                </div>
+                                <div class="browser-url-bar">
+                                    <i class="bi bi-lock-fill"></i>
+                                    <span>netflix.com/clone</span>
+                                </div>
+                                <div class="browser-live-badge">
+                                    <span class="live-dot-pulse"></span>
+                                    <span>EXACT CLONE</span>
+                                </div>
+                            </div>
+
+                            <div class="browser-viewport">
+                                <div class="live-clone-iframe-wrapper">
+                                    <iframe class="live-clone-iframe" src="clones/netflix.html" title="Netflix Clone Live Preview" loading="lazy"></iframe>
+                                </div>
+                                <img src="assets/images/netflix-landing-page.png" alt="Netflix Preview" class="clone-fallback-poster">
+
+                                <div class="card-hover-overlay">
+                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/netflix.html', 'Netflix Clone', 'https://shivanshu.dev/clones/netflix.html')">
+                                        <i class="bi bi-display"></i>
+                                        <span>Test Live Clone</span>
+                                    </button>
+                                    <a href="clones/netflix.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                        <span>Open Fullscreen Tab</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_this-is-my-first-website-clone-while-building-activity-7376317515846627328-sKkQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
+                                        <i class="bi bi-linkedin"></i>
+                                        <span>LinkedIn Post</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-info-footer">
+                                <div class="card-title-group">
+                                    <h3>Netflix Clone</h3>
+                                    <p>Cinematic Hero & Membership</p>
+                                </div>
+                                <span class="card-tech-tag">HTML5 · CSS3 · Dark UI</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Orbit Pagination Dots -->
+                <div class="orbit-quick-nav">
+                    <button class="quick-dot active" title="YouTube Clone" aria-label="Jump to YouTube Clone"></button>
+                    <button class="quick-dot" title="Flipkart Clone" aria-label="Jump to Flipkart Clone"></button>
+                    <button class="quick-dot" title="Starbucks Clone" aria-label="Jump to Starbucks Clone"></button>
+                    <button class="quick-dot" title="Amazon MX Player Clone" aria-label="Jump to MX Player Clone"></button>
+                    <button class="quick-dot" title="Enjoy Algorithms Clone" aria-label="Jump to Enjoy Algorithms Clone"></button>
+                    <button class="quick-dot" title="Netflix Clone" aria-label="Jump to Netflix Clone"></button>
+                </div>
+
+                <!-- Alternative Curated Grid View -->
+                <div class="projects-grid-view" id="projectsGridView">
+                    <!-- Project 1 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>youtube.com/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/youtube.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="YouTube Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">YouTube Clone</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">Video Platform & Embeds</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone')">Open Clone</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>flipkart.com/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/flipkart.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Flipkart Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Flipkart Clone</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">E-Commerce Storefront</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone')">Open Clone</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>starbucks.com/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/starbucks.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Starbucks Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Starbucks UI Clone</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">Coffeehouse Experience</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Clone')">Open Clone</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>mxplayer.in/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/mxplayer.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Amazon MX Player Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Amazon MX Player</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">Media & Streaming Hub</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone')">Open Clone</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>enjoyalgorithms.com/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/enjoy-algorithms.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Enjoy Algorithms Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Enjoy Algorithms</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">CS EdTech Platform</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/enjoy-algorithms.html', 'Enjoy Algorithms Clone')">Open Clone</button>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 Grid -->
+                    <div class="story-narrative-card" style="padding: 1.4rem;">
+                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
+                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
+                            <div class="browser-url-bar"><span>netflix.com/clone</span></div>
+                        </div>
+                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
+                            <iframe src="clones/netflix.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Netflix Clone"></iframe>
+                        </div>
+                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Netflix Clone</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-muted);">Cinema & Streaming UX</p>
+                            </div>
+                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/netflix.html', 'Netflix Clone')">Open Clone</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
         <section id="skills">
-            <h2 style="margin-top:5em">Skills</h2>
-            <div class="skill">
-                    <ul class="technical">
-                        <h3>Technical Skills</h3>
-                        <li>HTML – Creating well-structured and semantic web pages</li>
-                        <li>CSS – Styling, layouts, and responsive design</li>
-                        <li>Bootstrap – Building responsive and mobile-friendly interfaces quickly</li>
-                        <li>Decent understanding of C Programming</li>
-                    </ul>
-                    <ul class="soft">
-                        <h3>Soft Skills</h3>
-                        <li>Good in communication skills</li>
-                        <li>Great in Collaborating with team</li>
-                    </ul>
+            <div class="section-heading-block">
+                <span class="section-label">TECHNICAL COMPETENCIES</span>
+                <h2 class="section-headline">Skills & Problem-Solving Arsenal</h2>
+                <p class="section-subtext">Organized taxonomically by domain, representing technologies and concepts studied and practiced through hands-on development.</p>
+            </div>
+
+            <div class="skills-taxonomy-grid">
+                <!-- Group 1: Programming Languages -->
+                <div class="skill-category-box">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Programming</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token active-focus"><i class="bi bi-c-circle"></i> C Language</span>
+                        <span class="skill-token"><i class="bi bi-filetype-cpp"></i> C++</span>
+                        <span class="skill-token"><i class="bi bi-filetype-java"></i> Java</span>
+                        <span class="skill-token active-focus"><i class="bi bi-filetype-py"></i> Python</span>
+                        <span class="skill-token"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Group 2: Frontend Engineering -->
+                <div class="skill-category-box">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-window-fullscreen"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Frontend</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token"><i class="bi bi-filetype-html"></i> HTML5 Semantic</span>
+                        <span class="skill-token"><i class="bi bi-filetype-css"></i> CSS3 & Flex/Grid</span>
+                        <span class="skill-token"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+                        <span class="skill-token"><i class="bi bi-cursor"></i> DOM Manipulation</span>
+                        <span class="skill-token"><i class="bi bi-lightning-charge"></i> Browser Events</span>
+                        <span class="skill-token"><i class="bi bi-phone"></i> Responsive Design</span>
+                    </div>
+                </div>
+
+                <!-- Group 3: Databases & Backend Concepts -->
+                <div class="skill-category-box">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Databases & Backend</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token"><i class="bi bi-server"></i> MySQL</span>
+                        <span class="skill-token"><i class="bi bi-table"></i> Relational SQL</span>
+                        <span class="skill-token"><i class="bi bi-link-45deg"></i> JDBC Basics</span>
+                        <span class="skill-token"><i class="bi bi-layers"></i> Hibernate Basics</span>
+                        <span class="skill-token"><i class="bi bi-arrow-repeat"></i> CRUD Operations</span>
+                    </div>
+                </div>
+
+                <!-- Group 4: Computer Science Fundamentals -->
+                <div class="skill-category-box">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Computer Science</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token"><i class="bi bi-tree"></i> Trees & Heaps</span>
+                        <span class="skill-token"><i class="bi bi-box"></i> OOP Concepts</span>
+                        <span class="skill-token"><i class="bi bi-arrow-return-right"></i> Recursion</span>
+                        <span class="skill-token"><i class="bi bi-graph-up"></i> Greedy Algorithms</span>
+                        <span class="skill-token"><i class="bi bi-arrow-left-right"></i> Backtracking</span>
+                        <span class="skill-token"><i class="bi bi-grid-3x3"></i> Matrix Operations</span>
+                    </div>
+                </div>
+
+                <!-- Group 5: Tools & Workflow -->
+                <div class="skill-category-box">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Tools & Workflow</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token"><i class="bi bi-git"></i> Git Version Control</span>
+                        <span class="skill-token"><i class="bi bi-github"></i> GitHub Repos</span>
+                        <span class="skill-token"><i class="bi bi-code-square"></i> Visual Studio Code</span>
+                        <span class="skill-token"><i class="bi bi-terminal"></i> Terminal / CLI</span>
+                    </div>
+                </div>
+
+                <!-- Group 6: Currently Learning -->
+                <div class="skill-category-box" style="border-color: var(--border-accent);">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <h3 class="skill-cat-title">Active Learning Focus</h3>
+                    </div>
+                    <div class="skills-token-cloud">
+                        <span class="skill-token active-focus"><i class="bi bi-robot"></i> AI & ML Foundations</span>
+                        <span class="skill-token active-focus"><i class="bi bi-filetype-py"></i> Python for Data Science</span>
+                        <span class="skill-token"><i class="bi bi-calculator"></i> Applied Linear Algebra</span>
+                        <span class="skill-token"><i class="bi bi-magic"></i> Creative Web Animation</span>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <!-- Coding Practice & Verified Achievements -->
+        <section id="practice">
+            <div class="section-heading-block">
+                <span class="section-label">CODING MILESTONES</span>
+                <h2 class="section-headline">Problem-Solving & Coding Practice</h2>
+                <p class="section-subtext">Consistent algorithmic practice and programming challenges completed across competitive platforms.</p>
+            </div>
+
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <span class="achievement-metric">300+</span>
+                    <h3 class="achievement-title">Problems Solved Across Platforms</h3>
+                    <p class="achievement-desc">Self-reported coding problems deconstructed and solved across competitive programming and algorithm practice platforms.</p>
+                    <div class="achievement-platforms">
+                        <span class="platform-pill">LeetCode</span>
+                        <span class="platform-pill">Codeforces</span>
+                        <span class="platform-pill">GeeksforGeeks</span>
+                        <span class="platform-pill">HackerRank</span>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <span class="achievement-metric">90+</span>
+                    <h3 class="achievement-title">C Programming Challenges</h3>
+                    <p class="achievement-desc">Fundamental programming and memory manipulation questions solved on HackerRank during initial undergraduate studies.</p>
+                    <div class="achievement-platforms">
+                        <span class="platform-pill">HackerRank</span>
+                        <span class="platform-pill">C Fundamentals</span>
+                        <span class="platform-pill">Pointers & Arrays</span>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <span class="achievement-metric">6+</span>
+                    <h3 class="achievement-title">Production Web Clones</h3>
+                    <p class="achievement-desc">Complete frontend systems engineered from scratch replicating leading digital platforms with pixel-accurate layout fidelity.</p>
+                    <div class="achievement-platforms">
+                        <span class="platform-pill">YouTube</span>
+                        <span class="platform-pill">Flipkart</span>
+                        <span class="platform-pill">Netflix</span>
+                        <span class="platform-pill">Starbucks</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beyond the Code -->
+        <section id="beyond">
+            <div class="section-heading-block">
+                <span class="section-label">BEYOND THE CODE</span>
+                <h2 class="section-headline">Creative Expression & Passions</h2>
+                <p class="section-subtext">The creative pursuits, visual storytelling, and activities that inspire how I think, build, and solve problems.</p>
+            </div>
+
+            <div class="beyond-grid">
+                <!-- Short Film Card -->
+                <div class="film-spotlight-card">
+                    <div>
+                        <div class="film-header">
+                            <span class="film-badge"><i class="bi bi-award-fill"></i> 2nd Place Competition</span>
+                            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">Short Film Project</span>
+                        </div>
+                        <h3 class="film-title">"48 Hours Offline"</h3>
+                        <p class="film-text">
+                            Explored filmmaking and visual pacing in a short-film competition where my project achieved second place. Shot entirely on an <strong>iPhone 8</strong>, focusing on intentional camera movement, lighting, natural b-roll, and narrative rhythm edited in <strong>CapCut and VN Editor</strong>.
+                        </p>
+                    </div>
+                    <div class="film-tags">
+                        <span class="platform-pill"><i class="bi bi-camera-video"></i> iPhone 8 Cinematography</span>
+                        <span class="platform-pill"><i class="bi bi-film"></i> Storyboarding & Pacing</span>
+                        <span class="platform-pill"><i class="bi bi-scissors"></i> CapCut & VN Editor</span>
+                    </div>
+                </div>
+
+                <!-- Hobbies List -->
+                <div class="creative-hobbies-card">
+                    <div class="hobby-item-card">
+                        <div class="hobby-icon">
+                            <i class="bi bi-mic"></i>
+                        </div>
+                        <div class="hobby-content">
+                            <h4>Singing & Music</h4>
+                            <p>My greatest creative escape. Vocal expression brings balance and mental clarity away from screens.</p>
+                        </div>
+                    </div>
+
+                    <div class="hobby-item-card">
+                        <div class="hobby-icon">
+                            <i class="bi bi-dribbble"></i>
+                        </div>
+                        <div class="hobby-content">
+                            <h4>Cricket Enthusiast</h4>
+                            <p>Playing and watching with keen analytical interest in match tactics, pressure situations, and momentum shifts.</p>
+                        </div>
+                    </div>
+
+                    <div class="hobby-item-card">
+                        <div class="hobby-icon">
+                            <i class="bi bi-film"></i>
+                        </div>
+                        <div class="hobby-content">
+                            <h4>Cinema & Screenplay</h4>
+                            <p>Passionate about films across diverse genres, dissecting direction, cinematography, and storytelling structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <div class="section-heading-block">
+                <span class="section-label">ACADEMIC JOURNEY</span>
+                <h2 class="section-headline">Formal Education</h2>
+            </div>
+
+            <div class="education-card">
+                <div class="education-primary">
+                    <div class="education-logo-badge">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <div>
+                        <h3 class="edu-degree">B.Tech in Computer Science</h3>
+                        <div class="edu-institution">PW Institute of Innovation, Bengaluru</div>
+                        <div class="edu-location">Bengaluru, Karnataka, India</div>
+                    </div>
+                </div>
+                <div class="edu-spec-badge">
+                    <span>Specialization: Artificial Intelligence & Machine Learning</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
         <section id="contacts">
-            <div>
-                <h2 style="font-size:4.5em">Let's get in touch.</h2>
-            <p style="color:gray;font-size:1.5em">Got a design challenge, collaboration idea, or just want to say hi? Let’s chat!</p>
+            <div class="contact-layout">
+                <div>
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2 class="contact-headline">Have an idea? Let's build something.</h2>
+                    <p class="contact-body-text">
+                        Whether you want to discuss a collaborative project, internship opportunities, algorithmic problem solving, or simply say hello—feel free to drop me a note.
+                    </p>
+
+                    <div class="contact-direct-box">
+                        <!-- Email -->
+                        <div class="direct-row">
+                            <div class="direct-left">
+                                <div class="direct-icon">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="direct-label">Direct Email</span>
+                                    <div><a href="mailto:shivanshushukla2602@gmail.com" class="direct-val">shivanshushukla2602@gmail.com</a></div>
+                                </div>
+                            </div>
+                            <button class="btn-copy-code" onclick="copyEmail('shivanshushukla2602@gmail.com')" title="Copy Email">
+                                <i class="bi bi-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <!-- Current Location -->
+                        <div class="direct-row">
+                            <div class="direct-left">
+                                <div class="direct-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+                                <div>
+                                    <span class="direct-label">Location</span>
+                                    <div class="direct-val">Bengaluru, Karnataka · Rewa, MP</div>
+                                </div>
+                            </div>
+                            <span class="caption-badge">Open to Connect</span>
+                        </div>
+                    </div>
+
+                    <div class="social-pills-row">
+                        <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="social-pill" id="footerLinkedin">
+                            <i class="bi bi-linkedin"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="social-pill" id="footerGithub">
+                            <i class="bi bi-github"></i>
+                            <span>GitHub Repositories</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Message Form -->
+                <div class="contact-form-card">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="senderName" class="form-label">Your Name</label>
+                            <input type="text" id="senderName" class="form-input" placeholder="e.g. Alex Morgan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderEmail" class="form-label">Your Email</label>
+                            <input type="email" id="senderEmail" class="form-input" placeholder="alex@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageBody" class="form-label">Message</label>
+                            <textarea id="messageBody" class="form-textarea" placeholder="Hello Shivanshu, let's discuss..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit-btn" id="contactSubmitBtn">
+                            <span>Send Message</span>
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="email">
-                <span style="font-size:1.2em;color:black"><b>Email</b> - shivanshushukla2602@gmail.com</span><br>
-                <span style="font-size:1.2em;color:black"><b>Contact</b> - 9238407081</span>
-                <div class="icons">
-                <a class="app" href="https://www.linkedin.com/in/shivanshu-shukla-09a373377?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bcg2rYVOcTvSJnMWUknYPmA%3D%3D"><span class="bi bi-linkedin logo"></span></a>
-                <a class="app" href="https://github.com/shivanshushukla2602-hash"><span class="bi bi-github logo m-3"></span></a>
-            <a class="app" href=""><span class="bi bi-instagram logo m-3"></span></a>
-            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> Shivanshu Shukla. Learning, building, and getting better every day.</p>
+                <a href="#home" class="back-to-top-btn" id="backToTopBtn">
+                    <span>Back to Top</span>
+                    <i class="bi bi-arrow-up"></i>
+                </a>
             </div>
         </section>
     </main>
+
+    <!-- Interactive Live Clone Modal -->
+    <div class="clone-modal-backdrop" id="cloneModal" role="dialog" aria-modal="true" aria-label="Interactive Clone Preview">
+        <div class="clone-modal-window">
+            <div class="modal-header-bar">
+                <div class="modal-dots-group">
+                    <button class="modal-dot-btn close" id="modalCloseBtn" title="Close Modal (Esc)"></button>
+                    <button class="modal-dot-btn min" title="Minimize" onclick="closeCloneModal()"></button>
+                    <button class="modal-dot-btn max" title="Fullscreen" onclick="window.open(document.getElementById('modalIframe').src, '_blank')"></button>
+                </div>
+
+                <div class="modal-url-display">
+                    <span id="modalUrlText">https://shivanshu.dev/clones/youtube.html</span>
+                    <i class="bi bi-shield-check" style="color: var(--accent-lime);"></i>
+                </div>
+
+                <div class="modal-tools-group">
+                    <div class="modal-device-toggle" aria-label="Device Viewport Switcher">
+                        <button class="device-btn active" data-width="100%" title="Desktop View"><i class="bi bi-display"></i></button>
+                        <button class="device-btn" data-width="1280px" title="Laptop 1280px"><i class="bi bi-laptop"></i></button>
+                        <button class="device-btn" data-width="768px" title="Tablet 768px"><i class="bi bi-tablet"></i></button>
+                        <button class="device-btn" data-width="390px" title="Mobile 390px"><i class="bi bi-phone"></i></button>
+                    </div>
+
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn" id="modalExternalBtn" title="Open in New Tab">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span>New Tab</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="modal-iframe-container">
+                <iframe class="modal-interactive-iframe" id="modalIframe" src="about:blank" title="Live Interactive Clone"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <!-- Engine Scripts -->
+    <script src="./portfolio.js"></script>
 </body>
 </html>
