@@ -18,7 +18,6 @@
     radius: 500,
     rotationSpeed: 0.18, // degrees per frame
     activeCardIndex: 0,
-    viewMode: '3d', // '3d' | 'grid'
   };
 
   // DOM Elements
@@ -31,9 +30,6 @@
   const playPauseIcon = document.getElementById('playPauseIcon');
   const prevBtn = document.getElementById('prevOrbitBtn');
   const nextBtn = document.getElementById('nextOrbitBtn');
-  const tab3D = document.getElementById('tab3D');
-  const tabGrid = document.getElementById('tabGrid');
-  const gridView = document.getElementById('projectsGridView');
   const spotlight = document.querySelector('.cursor-spotlight');
   const header = document.querySelector('header.site-header');
 
@@ -122,15 +118,13 @@
   // Animation Loop (60fps requestAnimationFrame)
   let animationFrameId;
   function animate() {
-    if (state.viewMode === '3d') {
-      if (state.isRotating && !state.isDragging) {
-        state.currentAngle = (state.currentAngle + state.rotationSpeed) % 360;
-        positionCards(state.currentAngle);
-      } else if (!state.isDragging && Math.abs(state.targetAngle - state.currentAngle) > 0.05) {
-        // Smooth lerp to target angle when snapping or clicking buttons
-        state.currentAngle += (state.targetAngle - state.currentAngle) * 0.08;
-        positionCards(state.currentAngle);
-      }
+    if (state.isRotating && !state.isDragging) {
+      state.currentAngle = (state.currentAngle + state.rotationSpeed) % 360;
+      positionCards(state.currentAngle);
+    } else if (!state.isDragging && Math.abs(state.targetAngle - state.currentAngle) > 0.05) {
+      // Smooth lerp to target angle when snapping or clicking buttons
+      state.currentAngle += (state.targetAngle - state.currentAngle) * 0.08;
+      positionCards(state.currentAngle);
     }
     animationFrameId = requestAnimationFrame(animate);
   }
@@ -160,6 +154,9 @@
     window.addEventListener('mouseup', () => {
       if (state.isDragging) {
         state.isDragging = false;
+        // Resume smooth rotation when dragging ends
+        state.isRotating = true;
+        updatePlayPauseUI(true);
       }
     });
 
@@ -183,21 +180,8 @@
 
     window.addEventListener('touchend', () => {
       state.isDragging = false;
-    });
-
-    // Pause on hover
-    sceneWrapper.addEventListener('mouseenter', () => {
-      if (state.isRotating) {
-        state.isRotating = false;
-        updatePlayPauseUI(false);
-      }
-    });
-
-    sceneWrapper.addEventListener('mouseleave', () => {
-      if (!state.isDragging) {
-        state.isRotating = true;
-        updatePlayPauseUI(true);
-      }
+      state.isRotating = true;
+      updatePlayPauseUI(true);
     });
   }
 
@@ -249,25 +233,40 @@
     });
   });
 
-  // View Mode Switcher (3D Orbit vs. Grid)
-  if (tab3D && tabGrid && gridView && sceneWrapper) {
-    tab3D.addEventListener('click', () => {
-      state.viewMode = '3d';
-      tab3D.classList.add('active');
-      tabGrid.classList.remove('active');
-      sceneWrapper.classList.remove('hidden');
-      gridView.classList.remove('active');
-      positionCards(state.currentAngle);
+  // In-Frame Live Interaction Handlers
+  window.togglePlayInFrame = function (btn) {
+    const card = btn.closest('.card-3d-item');
+    if (!card) return;
+
+    // Deselect any other active card
+    document.querySelectorAll('.card-3d-item.is-interactive').forEach((c) => {
+      if (c !== card) c.classList.remove('is-interactive');
     });
 
-    tabGrid.addEventListener('click', () => {
-      state.viewMode = 'grid';
-      tabGrid.classList.add('active');
-      tab3D.classList.remove('active');
-      sceneWrapper.classList.add('hidden');
-      gridView.classList.add('active');
-    });
-  }
+    const isNowActive = card.classList.toggle('is-interactive');
+    if (isNowActive) {
+      // Pause rotation while the user plays directly with the frame
+      state.isRotating = false;
+      updatePlayPauseUI(false);
+      // Bring active card directly to center front
+      const cardIndex = parseInt(card.getAttribute('data-index'), 10);
+      if (!isNaN(cardIndex)) {
+        state.targetAngle = -cardIndex * STEP_ANGLE;
+      }
+    } else {
+      state.isRotating = true;
+      updatePlayPauseUI(true);
+    }
+  };
+
+  window.exitPlayInFrame = function (btn) {
+    const card = btn.closest('.card-3d-item');
+    if (card) {
+      card.classList.remove('is-interactive');
+    }
+    state.isRotating = true;
+    updatePlayPauseUI(true);
+  };
 
   // Clone Interactive Modal
   window.openCloneModal = function (clonePath, cloneTitle, urlDisplay) {

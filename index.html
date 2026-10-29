@@ -456,15 +456,9 @@
 
                 <!-- Controls Bar -->
                 <div class="carousel-controls-bar">
-                    <div class="view-mode-tabs">
-                        <button class="view-tab active" id="tab3D" aria-label="3D Orbital Axis View">
-                            <i class="bi bi-box"></i>
-                            <span>3D Axis Orbit</span>
-                        </button>
-                        <button class="view-tab" id="tabGrid" aria-label="Curated Grid View">
-                            <i class="bi bi-grid-3x3-gap"></i>
-                            <span>Curated Grid</span>
-                        </button>
+                    <div class="orbit-status-indicator">
+                        <span class="status-live-pulse"></span>
+                        <span class="status-text">3D Orbit · 6 Live Systems</span>
                     </div>
 
                     <div class="orbit-controls">
@@ -481,7 +475,7 @@
 
                     <div class="orbit-hint">
                         <i class="bi bi-arrows-expand"></i>
-                        <span>Drag / touch to rotate around axis</span>
+                        <span>Drag / touch to scrub orbit manually</span>
                     </div>
                 </div>
 
@@ -508,10 +502,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>youtube.com/clone</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>EXACT CLONE</span>
@@ -524,19 +519,20 @@
                                 </div>
                                 <img src="assets/images/yt-landing-page.png" alt="YouTube Preview" class="clone-fallback-poster">
 
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone', 'https://shivanshu.dev/clones/youtube.html')">
-                                        <i class="bi bi-display"></i>
-                                        <span>Test Live Clone</span>
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with YouTube Clone inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                        <span>Open Fullscreen Tab</span>
-                                    </a>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitin-html-css-activity-7393266148072636417-fGpQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-linkedin"></i>
-                                        <span>LinkedIn Post</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone', 'https://shivanshu.dev/clones/youtube.html')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -545,7 +541,12 @@
                                     <h3>YouTube Clone</h3>
                                     <p>Playable Embeds & Sidebar Feed</p>
                                 </div>
-                                <span class="card-tech-tag">HTML5 · CSS3 · Embeds</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">HTML5 · CSS3 · Embeds</span>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitin-html-css-activity-7393266148072636417-fGpQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
+                                        <i class="bi bi-linkedin"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
@@ -557,10 +558,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>flipkart.com/clone</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>EXACT CLONE</span>
@@ -573,19 +575,20 @@
                                 </div>
                                 <img src="assets/images/flipkart-landing-page.png" alt="Flipkart Preview" class="clone-fallback-poster">
 
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone', 'https://shivanshu.dev/clones/flipkart.html')">
-                                        <i class="bi bi-display"></i>
-                                        <span>Test Live Clone</span>
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Flipkart Clone inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                        <span>Open Fullscreen Tab</span>
-                                    </a>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7393929597441982464-9ei-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-linkedin"></i>
-                                        <span>LinkedIn Post</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone', 'https://shivanshu.dev/clones/flipkart.html')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -594,7 +597,12 @@
                                     <h3>Flipkart Clone</h3>
                                     <p>E-Commerce Store & Deals Grid</p>
                                 </div>
-                                <span class="card-tech-tag">HTML5 · CSS3 · Flexbox</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">HTML5 · CSS3 · Flexbox</span>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7393929597441982464-9ei-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
+                                        <i class="bi bi-linkedin"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
@@ -606,10 +614,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>starbucks.com/clone</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>EXACT CLONE</span>
@@ -622,15 +631,20 @@
                                 </div>
                                 <img src="assets/images/starbucks-landing-page.png" alt="Starbucks Preview" class="clone-fallback-poster">
 
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Clone', 'https://shivanshu.dev/clones/starbucks.html')">
-                                        <i class="bi bi-display"></i>
-                                        <span>Test Live Clone</span>
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Starbucks Clone inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                        <span>Open Fullscreen Tab</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Clone', 'https://shivanshu.dev/clones/starbucks.html')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -639,7 +653,12 @@
                                     <h3>Starbucks UI Clone</h3>
                                     <p>Brand Web Experience & Menu</p>
                                 </div>
-                                <span class="card-tech-tag">HTML5 · CSS3 · Grid</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">HTML5 · CSS3 · Grid</span>
+                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="Open Starbucks Clone" aria-label="Open Starbucks Clone">
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
@@ -651,10 +670,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>mxplayer.in/clone</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>EXACT CLONE</span>
@@ -667,19 +687,20 @@
                                 </div>
                                 <img src="assets/images/MX Player-landing-page.png" alt="Amazon MX Player Preview" class="clone-fallback-poster">
 
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone', 'https://shivanshu.dev/clones/mxplayer.html')">
-                                        <i class="bi bi-display"></i>
-                                        <span>Test Live Clone</span>
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Amazon MX Player Clone inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                        <span>Open Fullscreen Tab</span>
-                                    </a>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7398709706980069376-05Gr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-linkedin"></i>
-                                        <span>LinkedIn Post</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone', 'https://shivanshu.dev/clones/mxplayer.html')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -688,7 +709,12 @@
                                     <h3>Amazon MX Player Clone</h3>
                                     <p>Streaming Hub & Movie Trays</p>
                                 </div>
-                                <span class="card-tech-tag">HTML5 · CSS3 · Media</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">HTML5 · CSS3 · Media</span>
+                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7398709706980069376-05Gr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
+                                        <i class="bi bi-linkedin"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
@@ -700,10 +726,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="https://pycosmos.vercel.app" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>pycosmos.vercel.app</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>LIVE WASM PLATFORM</span>
@@ -714,19 +741,21 @@
                                 <div class="live-clone-iframe-wrapper">
                                     <iframe class="live-clone-iframe" src="clones/pycosmos.html" title="PyCosmos Live Preview" loading="lazy"></iframe>
                                 </div>
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('https://pycosmos.vercel.app', 'PyCosmos — In-Browser Python WASM Platform', 'https://pycosmos.vercel.app')">
-                                        <i class="bi bi-play-circle-fill"></i>
-                                        <span>Test Live Platform</span>
+
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with PyCosmos platform inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="https://pycosmos.vercel.app" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                        <span>Launch App</span>
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash/PyCosmos" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-github"></i>
-                                        <span>GitHub Repo</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('https://pycosmos.vercel.app', 'PyCosmos — In-Browser Python WASM Platform', 'https://pycosmos.vercel.app')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -735,7 +764,12 @@
                                     <h3>PyCosmos</h3>
                                     <p>CPython 3.12 WASM Sandbox & Roadmap</p>
                                 </div>
-                                <span class="card-tech-tag">React 19 · Pyodide WASM · Framer Motion</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">React 19 · Pyodide WASM · Framer Motion</span>
+                                    <a href="https://github.com/shivanshushukla2602-hash/PyCosmos" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="GitHub Repository" aria-label="GitHub Repository">
+                                        <i class="bi bi-github"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
@@ -747,10 +781,11 @@
                                     <span class="dot min"></span>
                                     <span class="dot max"></span>
                                 </div>
-                                <div class="browser-url-bar">
+                                <a href="clones/sevarecover.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
                                     <i class="bi bi-lock-fill"></i>
                                     <span>sevarecover.ai/pipeline</span>
-                                </div>
+                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
+                                </a>
                                 <div class="browser-live-badge">
                                     <span class="live-dot-pulse"></span>
                                     <span>AWS AI ENGINE</span>
@@ -761,15 +796,21 @@
                                 <div class="live-clone-iframe-wrapper">
                                     <iframe class="live-clone-iframe" src="clones/sevarecover.html" title="SevaRecover Live Preview" loading="lazy"></iframe>
                                 </div>
-                                <div class="card-hover-overlay">
-                                    <button class="overlay-btn-primary" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover — AI Welfare Rejection Recovery Engine', 'https://github.com/shivanshushukla2602-hash/SevaRecover')">
-                                        <i class="bi bi-cpu-fill"></i>
-                                        <span>Test Live Engine</span>
+
+                                <div class="card-action-dock">
+                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with SevaRecover engine inside this frame">
+                                        <i class="bi bi-play-fill"></i>
+                                        <span>Play in Frame</span>
                                     </button>
-                                    <a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer" class="overlay-btn-secondary">
-                                        <i class="bi bi-github"></i>
-                                        <span>GitHub Repo</span>
-                                    </a>
+                                    <button class="dock-btn-device" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover — AI Welfare Rejection Recovery Engine', 'https://github.com/shivanshushukla2602-hash/SevaRecover')" title="Test on mobile, tablet, and desktop viewports">
+                                        <i class="bi bi-phone"></i>
+                                        <span>Device View ↗</span>
+                                    </button>
+                                </div>
+
+                                <div class="in-frame-active-banner">
+                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
+                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
                                 </div>
                             </div>
 
@@ -778,7 +819,12 @@
                                     <h3>SevaRecover</h3>
                                     <p>AI Welfare Rejection Recovery Pipeline</p>
                                 </div>
-                                <span class="card-tech-tag">FastAPI · Strands Agents · OpenSearch RAG</span>
+                                <div class="card-footer-meta">
+                                    <span class="card-tech-tag">FastAPI · Strands Agents · OpenSearch RAG</span>
+                                    <a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="GitHub Repository" aria-label="GitHub Repository">
+                                        <i class="bi bi-github"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>
                     </div>
@@ -792,117 +838,6 @@
                     <button class="quick-dot" title="Amazon MX Player Clone" aria-label="Jump to MX Player Clone"></button>
                     <button class="quick-dot" title="PyCosmos Platform" aria-label="Jump to PyCosmos"></button>
                     <button class="quick-dot" title="SevaRecover AI Engine" aria-label="Jump to SevaRecover"></button>
-                </div>
-
-                <!-- Alternative Curated Grid View -->
-                <div class="projects-grid-view" id="projectsGridView">
-                    <!-- Project 1 Grid -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>youtube.com/clone</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/youtube.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="YouTube Clone"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">YouTube Clone</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">Video Platform & Embeds</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone')">Open Clone</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 Grid -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>flipkart.com/clone</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/flipkart.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Flipkart Clone"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Flipkart Clone</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">E-Commerce Storefront</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone')">Open Clone</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 Grid -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>starbucks.com/clone</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/starbucks.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="PW Skills Clone"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">PW Skills UI</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">EdTech Platform</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/starbucks.html', 'PW Skills Clone')">Open Clone</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 Grid -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>mxplayer.in/clone</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/mxplayer.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="Amazon MX Player Clone"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Amazon MX Player</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">Media & Streaming Hub</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone')">Open Clone</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 5 Grid: PyCosmos -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>pycosmos.vercel.app</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/pycosmos.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="PyCosmos Live Platform"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">PyCosmos</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">CPython 3.12 WASM Sandbox</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('https://pycosmos.vercel.app', 'PyCosmos — In-Browser Python WASM Platform')">Open App</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 Grid: SevaRecover -->
-                    <div class="story-narrative-card" style="padding: 1.4rem;">
-                        <div class="browser-chrome" style="border-radius: 12px 12px 0 0;">
-                            <div class="browser-dots"><span class="dot close"></span><span class="dot min"></span><span class="dot max"></span></div>
-                            <div class="browser-url-bar"><span>sevarecover.ai/pipeline</span></div>
-                        </div>
-                        <div style="height: 230px; position: relative; overflow: hidden; background: #000;">
-                            <iframe src="clones/sevarecover.html" style="width: 1280px; height: 800px; transform: scale(0.28); transform-origin: top left; pointer-events: none; border:none;" title="SevaRecover AI Engine"></iframe>
-                        </div>
-                        <div style="padding: 1rem 0 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 style="font-size: 1.1rem; color: var(--text-primary);">SevaRecover</h3>
-                                <p style="font-size: 0.82rem; color: var(--text-muted);">AWS Strands AI Agent Engine</p>
-                            </div>
-                            <button class="btn-primary-action" style="padding: 0.4rem 0.95rem; font-size: 0.8rem;" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover — AI Rejection Recovery Engine')">Open Engine</button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
