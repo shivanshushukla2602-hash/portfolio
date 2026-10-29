@@ -460,14 +460,14 @@
       // Cardinal Axis Lines
       const outerR = Math.min(width, height) * 0.46;
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(183, 243, 107, 0.08)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.08)';
       ctx.beginPath();
       ctx.moveTo(-outerR * 1.18, 0); ctx.lineTo(outerR * 1.18, 0);
       ctx.moveTo(0, -outerR * 1.18); ctx.lineTo(0, outerR * 1.18);
       ctx.stroke();
 
       // Celestial Ring 1 - Outer segmented
-      ctx.strokeStyle = 'rgba(183, 243, 107, 0.16)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.16)';
       ctx.setLineDash([5, 15]);
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(10, outerR), time * 0.04, time * 0.04 + Math.PI * 2);
@@ -476,7 +476,7 @@
       // Celestial Ring 2 - Mid fine circle with vernier ticks
       const midR = outerR * 0.74;
       ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(183, 243, 107, 0.24)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.24)';
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(10, midR), 0, Math.PI * 2);
       ctx.stroke();
@@ -492,7 +492,7 @@
         const y1 = Math.sin(angle) * (midR - innerLen);
         const x2 = Math.cos(angle) * midR;
         const y2 = Math.sin(angle) * midR;
-        ctx.strokeStyle = isMajor ? 'rgba(183, 243, 107, 0.65)' : 'rgba(183, 243, 107, 0.28)';
+        ctx.strokeStyle = isMajor ? 'rgba(17, 17, 17, 0.46)' : 'rgba(17, 17, 17, 0.2)';
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
@@ -501,7 +501,7 @@
 
       // Celestial Ring 3 - Inner delicate orbit
       const innerR = midR * 0.54;
-      ctx.strokeStyle = 'rgba(183, 243, 107, 0.18)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.16)';
       ctx.setLineDash([2, 6]);
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(8, innerR), -time * 0.06, -time * 0.06 + Math.PI * 2);
@@ -536,25 +536,25 @@
           }
         }
 
-        // Draw particle node with green bloom
+        // Draw a restrained monochrome particle node
         p.phase += p.pulseSpeed;
         const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase));
         ctx.save();
-        ctx.fillStyle = `rgba(183, 243, 107, ${currentAlpha.toFixed(3)})`;
-        ctx.shadowColor = 'rgba(183, 243, 107, 0.6)';
-        ctx.shadowBlur = 8;
+        ctx.fillStyle = `rgba(17, 17, 17, ${(currentAlpha * 0.55).toFixed(3)})`;
+        ctx.shadowColor = 'rgba(17, 17, 17, 0.2)';
+        ctx.shadowBlur = 4;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // Connect nearby nodes with green geometric filaments
+        // Connect nearby nodes with fine graphite filaments
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (dist < 95) {
             const lineAlpha = (1 - dist / 95) * 0.22;
-            ctx.strokeStyle = `rgba(183, 243, 107, ${lineAlpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(17, 17, 17, ${(lineAlpha * 0.7).toFixed(3)})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -608,24 +608,24 @@
         const pt2 = pointsRibbon2[k];
         const normK = width > 0 ? pt1.x / width : 0;
         const tickAlpha = Math.max(0.04, 0.06 + 0.12 * Math.sin(normK * Math.PI + time)).toFixed(3);
-        ctx.strokeStyle = `rgba(183, 243, 107, ${tickAlpha})`;
+        ctx.strokeStyle = `rgba(17, 17, 17, ${tickAlpha})`;
         ctx.beginPath();
         ctx.moveTo(pt1.x, pt1.y);
         ctx.lineTo(pt2.x, pt2.y);
         ctx.stroke();
       }
 
-      // Stroke Ribbon 1 (Luminous Lime Green Fluid Wave with prominent soft glow)
+      // Stroke Ribbon 1 (restrained graphite fluid wave)
       ctx.save();
-      ctx.shadowColor = 'rgba(183, 243, 107, 0.55)';
-      ctx.shadowBlur = 18;
-      ctx.lineWidth = 2.0;
+      ctx.shadowColor = 'rgba(17, 17, 17, 0.16)';
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 1.35;
       const grad1 = ctx.createLinearGradient(0, 0, width, 0);
-      grad1.addColorStop(0, 'rgba(183, 243, 107, 0.05)');
-      grad1.addColorStop(0.25, 'rgba(183, 243, 107, 0.45)');
-      grad1.addColorStop(0.5, 'rgba(183, 243, 107, 0.95)');
-      grad1.addColorStop(0.75, 'rgba(183, 243, 107, 0.45)');
-      grad1.addColorStop(1, 'rgba(183, 243, 107, 0.05)');
+      grad1.addColorStop(0, 'rgba(17, 17, 17, 0.02)');
+      grad1.addColorStop(0.25, 'rgba(17, 17, 17, 0.18)');
+      grad1.addColorStop(0.5, 'rgba(17, 17, 17, 0.42)');
+      grad1.addColorStop(0.75, 'rgba(17, 17, 17, 0.18)');
+      grad1.addColorStop(1, 'rgba(17, 17, 17, 0.02)');
       ctx.strokeStyle = grad1;
       ctx.beginPath();
       for (let k = 0; k < pointsRibbon1.length; k++) {
@@ -635,17 +635,17 @@
       ctx.stroke();
       ctx.restore();
 
-      // Stroke Ribbon 2 (Emerald-to-Lime Counter-Harmonic)
+      // Stroke Ribbon 2 (subtle counter-harmonic)
       ctx.save();
-      ctx.shadowColor = 'rgba(16, 185, 129, 0.35)';
-      ctx.shadowBlur = 12;
-      ctx.lineWidth = 1.4;
+      ctx.shadowColor = 'rgba(17, 17, 17, 0.12)';
+      ctx.shadowBlur = 6;
+      ctx.lineWidth = 1;
       const grad2 = ctx.createLinearGradient(0, 0, width, 0);
-      grad2.addColorStop(0, 'rgba(16, 185, 129, 0.04)');
-      grad2.addColorStop(0.25, 'rgba(16, 185, 129, 0.4)');
-      grad2.addColorStop(0.5, 'rgba(183, 243, 107, 0.7)');
-      grad2.addColorStop(0.75, 'rgba(16, 185, 129, 0.4)');
-      grad2.addColorStop(1, 'rgba(16, 185, 129, 0.04)');
+      grad2.addColorStop(0, 'rgba(17, 17, 17, 0.01)');
+      grad2.addColorStop(0.25, 'rgba(17, 17, 17, 0.12)');
+      grad2.addColorStop(0.5, 'rgba(17, 17, 17, 0.26)');
+      grad2.addColorStop(0.75, 'rgba(17, 17, 17, 0.12)');
+      grad2.addColorStop(1, 'rgba(17, 17, 17, 0.01)');
       ctx.strokeStyle = grad2;
       ctx.beginPath();
       for (let k = 0; k < pointsRibbon2.length; k++) {
@@ -655,9 +655,9 @@
       ctx.stroke();
       ctx.restore();
 
-      // Ribbon 3: Higher harmonic airy frequency wave (Green airy wave)
+      // Ribbon 3: Higher harmonic airy frequency wave
       ctx.lineWidth = 1.0;
-      ctx.strokeStyle = 'rgba(183, 243, 107, 0.3)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.16)';
       ctx.beginPath();
       for (let x = -20; x <= width + 20; x += step) {
         const normX = width > 0 ? x / width : 0;
@@ -670,9 +670,9 @@
       }
       ctx.stroke();
 
-      // Ribbon 4: Lower grounding fluid wave (Deep emerald wave)
+      // Ribbon 4: Lower grounding fluid wave
       ctx.lineWidth = 0.9;
-      ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.13)';
       ctx.beginPath();
       for (let x = -20; x <= width + 20; x += step) {
         const normX = width > 0 ? x / width : 0;
@@ -822,7 +822,7 @@
         &bull; <code>projects</code> &mdash; Inspect live compilers & production AI systems<br>
         &bull; <code>skills</code> &mdash; Core languages, runtime engines & cloud frameworks<br>
         &bull; <code>philosophy</code> &mdash; First-principles engineering ethos<br>
-        &bull; <code>trajectory</code> &mdash; Engineering evolution from Rewa to Bengaluru<br>
+        &bull; <code>trajectory</code> &mdash; Engineering growth and project work<br>
         &bull; <code>whoami</code> &mdash; Personal bio & contact coordinates<br>
         &bull; <code>contact</code> &mdash; Open direct email communication<br>
         &bull; <code>clear</code> &mdash; Clear dynamic console buffer
@@ -860,7 +860,7 @@
     trajectory: () => `
       <div class="terminal-response">
         <strong>EVOLUTIONARY TRAJECTORY:</strong><br>
-        &bull; <strong>Rewa, MP:</strong> Foundational curiosity, computer hardware teardowns, low-level C pointers.<br>
+        &bull; <strong>Foundations:</strong> Curiosity about computer hardware, low-level C pointers, and how software works beneath the surface.<br>
         &bull; <strong>Bengaluru:</strong> CS & AI/ML specialization, rigorous LeetCode discipline, production web engineering.<br>
         &bull; <strong>Open Source:</strong> Architected PyCosmos client-side compiler.<br>
         &bull; <strong>Production AI:</strong> Built SevaRecover autonomous agent pipeline for AWS Build-It.
