@@ -364,28 +364,39 @@
                     <p class="section-subtext">Curated website clones and frontend architectures revolving in 3D around the central axis. Test the exact live implementations inside real viewports, not static screenshots.</p>
                 </div>
 
-                <!-- Controls Bar -->
+                <!-- Controls Bar: Architecture Orbital Matrix Controller -->
                 <div class="carousel-controls-bar">
-                    <div class="orbit-status-indicator">
-                        <span class="status-live-pulse"></span>
-                        <span class="status-text">3D Orbit · 6 Live Systems</span>
+                    <div class="orbit-system-telemetry">
+                        <span class="telemetry-radar-dot"></span>
+                        <span class="telemetry-title">MATRIX VIEWPORT</span>
+                        <span class="telemetry-divider">//</span>
+                        <span class="telemetry-node-tag" id="activeSystemBadge">01 : YOUTUBE CLONE</span>
                     </div>
 
-                    <div class="orbit-controls">
-                        <button class="ctrl-btn" id="prevOrbitBtn" title="Rotate Left" aria-label="Rotate Left">
+                    <div class="orbit-controls-dock">
+                        <button class="orbit-nav-btn" id="prevOrbitBtn" title="Previous System" aria-label="Previous System">
                             <i class="bi bi-chevron-left"></i>
                         </button>
-                        <button class="ctrl-btn active-play" id="playPauseBtn" title="Play or Pause Rotation" aria-label="Play or Pause Rotation">
+                        
+                        <div class="orbit-step-counter">
+                            <span class="step-num active" id="activeStepDisplay">01</span>
+                            <span class="step-sep">/</span>
+                            <span class="step-total">06</span>
+                        </div>
+
+                        <button class="orbit-nav-btn active-play" id="playPauseBtn" title="Toggle 3D Orbit Rotation" aria-label="Toggle 3D Orbit Rotation">
                             <i class="bi bi-pause-fill" id="playPauseIcon"></i>
                         </button>
-                        <button class="ctrl-btn" id="nextOrbitBtn" title="Rotate Right" aria-label="Rotate Right">
+
+                        <button class="orbit-nav-btn" id="nextOrbitBtn" title="Next System" aria-label="Next System">
                             <i class="bi bi-chevron-right"></i>
                         </button>
                     </div>
 
-                    <div class="orbit-hint">
-                        <i class="bi bi-arrows-expand"></i>
-                        <span>Drag / touch to scrub orbit manually</span>
+                    <div class="orbit-spatial-badge" title="Drag anywhere in canvas to scrub orbit">
+                        <span class="spatial-icon-pulse"><i class="bi bi-compass"></i></span>
+                        <span class="spatial-label">360° SPATIAL RADIAL</span>
+                        <span class="spatial-angle-readout" id="orbitAngleDisplay">000°</span>
                     </div>
                 </div>
 
@@ -651,6 +662,7 @@
                                 <div class="live-clone-iframe-wrapper">
                                     <iframe class="live-clone-iframe" src="clones/pycosmos.html" title="PyCosmos Live Preview" loading="lazy"></iframe>
                                 </div>
+                                <img src="assets/images/pycosmos-landing-page.png" alt="PyCosmos Preview" class="clone-fallback-poster">
 
                                 <div class="card-action-dock">
                                     <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with PyCosmos platform inside this frame">
@@ -706,6 +718,7 @@
                                 <div class="live-clone-iframe-wrapper">
                                     <iframe class="live-clone-iframe" src="clones/sevarecover.html" title="SevaRecover Live Preview" loading="lazy"></iframe>
                                 </div>
+                                <img src="assets/images/sevarecover-landing-page.png" alt="SevaRecover Preview" class="clone-fallback-poster">
 
                                 <div class="card-action-dock">
                                     <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with SevaRecover engine inside this frame">

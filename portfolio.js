@@ -30,8 +30,20 @@
   const playPauseIcon = document.getElementById('playPauseIcon');
   const prevBtn = document.getElementById('prevOrbitBtn');
   const nextBtn = document.getElementById('nextOrbitBtn');
+  const activeBadge = document.getElementById('activeSystemBadge');
+  const activeStep = document.getElementById('activeStepDisplay');
+  const angleDisplay = document.getElementById('orbitAngleDisplay');
   const spotlight = document.querySelector('.cursor-spotlight');
   const header = document.querySelector('header.site-header');
+
+  const projectMeta = [
+    { num: '01', name: 'YOUTUBE CLONE' },
+    { num: '02', name: 'FLIPKART CLONE' },
+    { num: '03', name: 'STARBUCKS UI' },
+    { num: '04', name: 'AMAZON MX PLAYER' },
+    { num: '05', name: 'PYCOSMOS WASM' },
+    { num: '06', name: 'SEVARECOVER AI' }
+  ];
 
   // Modal Elements
   const modalBackdrop = document.getElementById('cloneModal');
@@ -60,6 +72,24 @@
     positionCards(state.currentAngle);
   }
 
+  // Calculate shortest angular delta to center cardIndex dead-center
+  function snapToCard(cardIndex) {
+    const targetBase = -cardIndex * STEP_ANGLE;
+    // Normalized shortest angular difference in range [-180, 180]
+    const delta = (((targetBase - state.currentAngle) % 360 + 540) % 360) - 180;
+    state.targetAngle = state.currentAngle + delta;
+  }
+
+  // Real-time telemetry badge & counter updates
+  function updateTelemetry(index, rotAngle) {
+    if (activeBadge && projectMeta[index]) {
+      activeBadge.textContent = `${projectMeta[index].num} : ${projectMeta[index].name}`;
+    }
+    if (activeStep && projectMeta[index]) {
+      activeStep.textContent = projectMeta[index].num;
+    }
+  }
+
   // Position cards in 3D space around the central axis
   function positionCards(rotAngle) {
     if (!rig) return;
@@ -67,6 +97,13 @@
     if (axisCore) {
       axisCore.style.transform = `translate(-50%, -50%) rotateY(${-rotAngle}deg) translateZ(0)`;
     }
+
+    if (angleDisplay) {
+      const normalizedDeg = Math.round(((rotAngle % 360) + 360) % 360);
+      angleDisplay.textContent = `${normalizedDeg.toString().padStart(3, '0')}°`;
+    }
+
+    const interactiveCard = document.querySelector('.card-3d-item.is-interactive');
 
     cards.forEach((card, idx) => {
       // Calculate angular position of this card
@@ -80,27 +117,42 @@
       // Calculate depth from screen (cosine of angle) to handle visual layering & opacity
       const cosVal = Math.cos(rad);
 
-      // Distinct handling for front hemisphere vs rear hemisphere
-      if (cosVal >= 0) {
-        // Front hemisphere: in front of the central axis core (zIndex > 10)
-        const depthFactor = cosVal; // 0 to 1
-        card.style.opacity = (0.7 + depthFactor * 0.3).toFixed(2);
-        card.style.zIndex = 20 + Math.round(depthFactor * 50);
-        card.style.pointerEvents = 'auto';
-        card.style.filter = 'none';
+      if (interactiveCard) {
+        if (card === interactiveCard) {
+          card.style.opacity = '1';
+          card.style.zIndex = '500';
+          card.style.pointerEvents = 'auto';
+          card.style.filter = 'none';
+        } else {
+          card.style.opacity = '0.15';
+          card.style.zIndex = '5';
+          card.style.pointerEvents = 'none';
+          card.style.filter = 'blur(2px) grayscale(0.5)';
+        }
       } else {
-        // Rear hemisphere: behind the central axis core (zIndex < 10)
-        const depthFactor = (cosVal + 1) / 2; // 0 to 0.5
-        card.style.opacity = (0.18 + depthFactor * 0.3).toFixed(2);
-        card.style.zIndex = Math.max(1, Math.round(depthFactor * 8));
-        card.style.pointerEvents = 'none';
-        card.style.filter = 'blur(1.2px) brightness(0.6)';
+        // Distinct handling for front hemisphere vs rear hemisphere
+        if (cosVal >= 0) {
+          // Front hemisphere: in front of the central axis core (zIndex > 10)
+          const depthFactor = cosVal; // 0 to 1
+          card.style.opacity = (0.7 + depthFactor * 0.3).toFixed(2);
+          card.style.zIndex = 20 + Math.round(depthFactor * 50);
+          card.style.pointerEvents = depthFactor > 0.5 ? 'auto' : 'none';
+          card.style.filter = 'none';
+        } else {
+          // Rear hemisphere: behind the central axis core (zIndex < 10)
+          const depthFactor = (cosVal + 1) / 2; // 0 to 0.5
+          card.style.opacity = (0.18 + depthFactor * 0.3).toFixed(2);
+          card.style.zIndex = Math.max(1, Math.round(depthFactor * 8));
+          card.style.pointerEvents = 'none';
+          card.style.filter = 'blur(1.2px) brightness(0.6)';
+        }
       }
 
       // Check which card is closest to the front (cosVal closest to 1)
       if (cosVal > 0.88) {
         state.activeCardIndex = idx;
         updateActiveDot(idx);
+        updateTelemetry(idx, rotAngle);
       }
     });
   }
@@ -133,7 +185,8 @@
   if (sceneWrapper) {
     // Mouse events
     sceneWrapper.addEventListener('mousedown', (e) => {
-      // Ignore if clicking on an interactive button inside card
+      // Ignore if clicking on an interactive button or card in active frame
+      if (document.querySelector('.card-3d-item.is-interactive')) return;
       if (e.target.closest('button') || e.target.closest('a')) return;
       state.isDragging = true;
       state.startX = e.clientX;
@@ -162,6 +215,7 @@
 
     // Touch events for mobile
     sceneWrapper.addEventListener('touchstart', (e) => {
+      if (document.querySelector('.card-3d-item.is-interactive')) return;
       if (e.target.closest('button') || e.target.closest('a')) return;
       state.isDragging = true;
       state.startX = e.touches[0].clientX;
@@ -206,7 +260,7 @@
     });
   }
 
-  // Next / Previous Buttons
+  // Next / Previous Buttons with step snapping
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       state.isRotating = false;
@@ -228,8 +282,7 @@
     dot.addEventListener('click', () => {
       state.isRotating = false;
       updatePlayPauseUI(false);
-      // Bring selected card to front (angle = -index * STEP_ANGLE)
-      state.targetAngle = -index * STEP_ANGLE;
+      snapToCard(index);
     });
   });
 
@@ -237,6 +290,8 @@
   window.togglePlayInFrame = function (btn) {
     const card = btn.closest('.card-3d-item');
     if (!card) return;
+
+    const cardIndex = parseInt(card.getAttribute('data-index'), 10);
 
     // Deselect any other active card
     document.querySelectorAll('.card-3d-item.is-interactive').forEach((c) => {
@@ -248,15 +303,16 @@
       // Pause rotation while the user plays directly with the frame
       state.isRotating = false;
       updatePlayPauseUI(false);
-      // Bring active card directly to center front
-      const cardIndex = parseInt(card.getAttribute('data-index'), 10);
+
+      // Bring active card directly to center front using shortest angular delta
       if (!isNaN(cardIndex)) {
-        state.targetAngle = -cardIndex * STEP_ANGLE;
+        snapToCard(cardIndex);
       }
     } else {
       state.isRotating = true;
       updatePlayPauseUI(true);
     }
+    positionCards(state.currentAngle);
   };
 
   window.exitPlayInFrame = function (btn) {
@@ -266,7 +322,19 @@
     }
     state.isRotating = true;
     updatePlayPauseUI(true);
+    positionCards(state.currentAngle);
   };
+
+  // Exit in-frame mode if user clicks anywhere outside the active card
+  document.addEventListener('click', (e) => {
+    const activeCard = document.querySelector('.card-3d-item.is-interactive');
+    if (activeCard && !activeCard.contains(e.target) && !e.target.closest('.card-action-dock')) {
+      activeCard.classList.remove('is-interactive');
+      state.isRotating = true;
+      updatePlayPauseUI(true);
+      positionCards(state.currentAngle);
+    }
+  });
 
   // Clone Interactive Modal
   window.openCloneModal = function (clonePath, cloneTitle, urlDisplay) {
