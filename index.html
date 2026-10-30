@@ -3,1084 +3,646 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivanshu Shukla | Frontend Developer</title>
-    <meta name="description" content="Personal portfolio of Shivanshu Shukla, a frontend developer in Bengaluru. Explore polished web experiences, creative projects, and 3D web clones.">
-    <meta name="keywords" content="Shivanshu Shukla, Frontend Developer, Web Developer, Bengaluru, Web Clones, YouTube Clone, Flipkart, JavaScript, HTML, CSS">
+    <title>Shivanshu Shukla | Frontend Engineer & Systems Builder</title>
+    <meta name="description" content="Portfolio of Shivanshu Shukla, a Frontend Developer and Systems Builder in Bengaluru, India. Architecting high-performance web systems, WebAssembly runtimes, and polished digital experiences.">
+    <meta name="keywords" content="Shivanshu Shukla, Frontend Developer, Web Developer, Bengaluru, Software Engineer, WebAssembly, React, TypeScript, Interactive 3D">
     <meta name="author" content="Shivanshu Shukla">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="./styles.css?v=hero-editorial-2">
+    <link rel="stylesheet" href="./styles.css?v=editorial-lovable-v1">
 </head>
 <body>
 
-    <!-- Ambient Visual Background -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="ambient-grid"></div>
-        <div class="ambient-glow ambient-glow-1"></div>
-        <div class="ambient-glow ambient-glow-2"></div>
-    </div>
-    <div class="cursor-spotlight" aria-hidden="true"></div>
+    <!-- Subtle Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- Header Navigation -->
-    <header class="site-header">
-        <div class="nav-container">
-            <a href="#home" class="brand-link" id="brandLogo" aria-label="Shivanshu Shukla Home">
-                <span class="brand-logo">SHIVANSHU<span class="brand-dot"></span></span>
-            </a>
-
-            <nav class="main-nav" aria-label="Main Navigation">
-                <ul>
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#me">About</a></li>
-                    <li><a href="#projects">Projects <span style="font-size:0.7em; background:var(--accent-lime-dim); color:var(--accent-lime); padding:2px 6px; border-radius:8px; margin-left:3px; font-weight:600;">3D</span></a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#contacts">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <div class="nav-status">
-                    <span class="status-indicator"></span>
-                    <span>Available for Opportunities</span>
-                </div>
-                <a href="#contacts" class="nav-contact-btn" id="navContactBtn">
-                    <span>Get in Touch</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </a>
-                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-                    <i class="bi bi-list" id="mobileMenuIcon"></i>
-                </button>
+    <!-- Fixed Mobile Header -->
+    <div class="fixed-mobile-header">
+        <div class="mobile-nav-toggle-wrap">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">Menu</button>
+            <div class="mobile-dropdown-menu hidden" id="mobileDropdownMenu">
+                <button class="nav-anchor-btn" onclick="scrollToSection('about')">About</button>
+                <button class="nav-anchor-btn" onclick="scrollToSection('skills')">Skills</button>
+                <button class="nav-anchor-btn" onclick="scrollToSection('work')">Work</button>
+                <button class="nav-anchor-btn" onclick="scrollToSection('education')">Education</button>
+                <button class="nav-anchor-btn" onclick="scrollToSection('writing')">Writing</button>
+                <button class="nav-anchor-btn" onclick="scrollToSection('contact')">Contact</button>
             </div>
         </div>
-    </header>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-        <div class="mobile-nav-inner">
-            <ul class="mobile-nav-links">
-                <li><a href="#home" class="mobile-nav-link active"><span>01</span> Home</a></li>
-                <li><a href="#me" class="mobile-nav-link"><span>02</span> About</a></li>
-                <li><a href="#projects" class="mobile-nav-link"><span>03</span> Projects (3D Orbit)</a></li>
-                <li><a href="#skills" class="mobile-nav-link"><span>04</span> Technical Skills</a></li>
-                <li><a href="#education" class="mobile-nav-link"><span>05</span> Formal Education</a></li>
-                <li><a href="#contacts" class="mobile-nav-link"><span>06</span> Contact</a></li>
-            </ul>
-            <div class="mobile-nav-footer">
-                <a href="mailto:shivanshushukla2602@gmail.com" class="mobile-email-btn">
-                    <i class="bi bi-envelope-fill"></i> shivanshushukla2602@gmail.com
-                </a>
-                <div class="mobile-socials">
-                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i> GitHub</a>
-                    <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i> LinkedIn</a>
-                </div>
-            </div>
+        <div class="mobile-external-links">
+            <a href="mailto:shivanshushukla2602@gmail.com" class="nav-text-link">Mail</a>
+            <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="nav-text-link">GitHub</a>
+            <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="nav-text-link">LinkedIn</a>
         </div>
     </div>
 
+    <!-- Fixed Desktop Header (Top-Right) -->
+    <div class="fixed-top-header">
+        <div class="header-links-row">
+            <a href="mailto:shivanshushukla2602@gmail.com" class="nav-text-link">Mail</a>
+            <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="nav-text-link">GitHub</a>
+            <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="nav-text-link">LinkedIn</a>
+        </div>
+    </div>
+
+    <!-- Fixed Desktop Sticky Vertical Navigation (Bottom-Right) -->
+    <nav class="fixed-vertical-nav" aria-label="Section Navigation">
+        <div class="vertical-nav-inner">
+            <button class="nav-anchor-btn" data-target="about" onclick="scrollToSection('about')">About</button>
+            <button class="nav-anchor-btn" data-target="skills" onclick="scrollToSection('skills')">Skills</button>
+            <button class="nav-anchor-btn" data-target="work" onclick="scrollToSection('work')">Work</button>
+            <button class="nav-anchor-btn" data-target="education" onclick="scrollToSection('education')">Education</button>
+            <button class="nav-anchor-btn" data-target="writing" onclick="scrollToSection('writing')">Writing</button>
+            <button class="nav-anchor-btn" data-target="contact" onclick="scrollToSection('contact')">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
     <main>
         <!-- Hero Section -->
-        <section id="home">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <h1 class="hero-title">
-                        <span class="name-highlight">Shivanshu Shukla</span>
+        <section id="hero">
+            <div class="hero-bg-container">
+                <img src="./assets/images/shivanshu-hero-editorial.jpg" alt="Shivanshu Shukla - Frontend Architect & Systems Builder" class="hero-editorial-img">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content-wrapper">
+                <div class="hero-text-box">
+                    <h1 class="hero-title-stack">
+                        <span class="hero-title-line">SHIVANSHU</span>
+                        <span class="hero-title-line">SHUKLA</span>
+                        <span class="hero-title-line">DEVELOPER</span>
                     </h1>
-
-                    <p class="hero-quote-text">
-                        I’m a <strong>frontend developer</strong> who turns ideas into fast, polished web experiences. I enjoy building interfaces that feel clear, useful, and memorable.
+                    <p class="hero-bio-copy">
+                        Frontend engineer and systems builder in Bengaluru, architecting client-side performance, WebAssembly execution environments, and high-fidelity interactive user experiences.
                     </p>
-
-                    <div class="hero-cta-group">
-                        <a href="#projects" class="btn-primary-action" id="heroExploreProjectsBtn">
-                            <span>View projects</span>
-                            <i class="bi bi-arrow-down-right"></i>
-                        </a>
-                        <a href="#contacts" class="btn-secondary-action" id="heroContactBtn">
-                            <span>Let’s connect</span>
-                        </a>
-                        <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="hero-social-action" id="heroGithubBtn" aria-label="GitHub profile" title="GitHub Profile">
-                            <i class="bi bi-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="hero-social-action" id="heroLinkedinBtn" aria-label="LinkedIn profile" title="LinkedIn Profile">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
-                    </div>
-
-                    <div class="hero-meta-bar">
-                        <div class="meta-segment">
-                            <i class="bi bi-geo-alt"></i>
-                            <span>Bengaluru, India</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Expansive Uncontained Hero Visual Stage -->
-                <div class="hero-visual-expansive" id="heroVisualStage">
-                    <!-- Deep Background Watermark / Ghost Typography -->
-                    <div class="hero-watermark-text" id="heroWatermark" aria-hidden="true">SHIVANSHU</div>
-
-                    <!-- Ambient Subtle Atmosphere Glow -->
-                    <div class="hero-ambient-glow" aria-hidden="true"></div>
-
-                    <!-- Bespoke Generative Motion Graphics Canvas -->
-                    <canvas class="hero-motion-canvas" id="heroMotionCanvas" aria-hidden="true"></canvas>
-
-                    <!-- Uncontained Floating Silhouette Portrait -->
-                    <div class="uncontained-portrait-rig" id="uncontainedPortraitRig">
-                        <img src="assets/images/shivanshu-hero-v2.png"
-                             alt="Shivanshu Shukla — Frontend Developer"
-                             class="uncontained-portrait-img"
-                             id="uncontainedPortraitImg"
-                             loading="eager">
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Me: Systems & Architecture Profile -->
-        <section id="me">
-            <div class="section-heading-block">
-                <span class="section-label">SYSTEMS & ARCHITECTURE PROFILE</span>
-                <h2 class="section-headline">Engineering Systems with Intent, Rigor & Speed.</h2>
-                <p class="section-subtext">Frontend engineer and systems builder in Bengaluru, architecting client-side WebAssembly runtimes, applied AI pipelines, and pixel-accurate 60fps web experiences.</p>
-            </div>
+        <!-- About Section -->
+        <section id="about" class="section-padding bg-pitch">
+            <div class="max-w-7xl">
+                <!-- Section Meta Label -->
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">About Shivanshu</span>
+                    <div class="section-label-line"></div>
+                </div>
 
-            <!-- Bento Engineering Canvas -->
-            <div class="about-bento-canvas">
-                <!-- Row 1: Hero Profile & Interactive Engine Spec -->
-                <div class="bento-hero-profile-card">
-                    <div class="profile-narrative-col">
-                        <div class="profile-badge-row">
-                            <span class="profile-status-pill">
-                                <span class="profile-status-dot"></span>
-                                <span>FRONTEND ARCHITECT & SYSTEMS BUILDER</span>
-                            </span>
-                            <span class="profile-location-pill">
-                                <i class="bi bi-geo-alt-fill"></i> Bengaluru, India
-                            </span>
+                <!-- Block 1: 2-Column Grid (Image Left, Narrative Right) -->
+                <div class="editorial-grid-2col reveal-fade-up">
+                    <div>
+                        <div class="editorial-img-wrap">
+                            <img src="./assets/images/editorial-workspace-1.jpg" alt="Engineering Studio & Architecture Desk" class="editorial-img">
                         </div>
-                        <h3 class="profile-lead-title">
-                            Deconstructing Complex Systems from Low-Level Fundamentals to Modern Web Realities.
-                        </h3>
-                        <p class="profile-lead-desc">
-                            Technical intuition isn’t built on shallow abstractions—it is forged by disassembling raw software mechanisms. From low-level memory mechanics and pointer arithmetic in C to client-side WebAssembly runtimes, I engineer software designed for deterministic execution, 60fps GPU compositing, and zero layout thrashing.
+                        <p class="editorial-caption">BENGALURU / INDIA — SYSTEMS & PERFORMANCE</p>
+                    </div>
+                    <div class="grid-content-centered">
+                        <p class="editorial-p-large">
+                            Dedicated to building deterministic, high-performance web runtimes and complex client-side applications. With a solid foundation in computer science and client-side engineering, Shivanshu focuses on bridging computational efficiency with fluid, responsive user interfaces.
                         </p>
-                        <div class="profile-pillars-chips">
-                            <span class="tech-chip"><i class="bi bi-cpu"></i> WebAssembly (WASM)</span>
-                            <span class="tech-chip"><i class="bi bi-layers-half"></i> 60 FPS Compositing</span>
-                            <span class="tech-chip"><i class="bi bi-diagram-3"></i> k-NN Vector RAG</span>
-                            <span class="tech-chip"><i class="bi bi-code-square"></i> First-Principles C</span>
-                            <span class="tech-chip"><i class="bi bi-lightning-charge"></i> React 19 Ecosystem</span>
-                        </div>
-                    </div>
-
-                    <div class="profile-spec-col">
-                        <div class="code-terminal-spec">
-                            <div class="spec-chrome">
-                                <div class="spec-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <span class="spec-title">architect.config.ts</span>
-                                <span class="spec-lang-badge">TS</span>
-                            </div>
-                            <pre class="spec-code-block"><code><span class="kw">interface</span> <span class="type">SystemsProfile</span> {
-  <span class="prop">engineer</span>: <span class="str">"Shivanshu Shukla"</span>;
-  <span class="prop">domain</span>: <span class="str">"Frontend Architecture & Systems"</span>;
-  <span class="prop">location</span>: <span class="str">"Bengaluru, Karnataka"</span>;
-  
-  <span class="prop">runtimes</span>: [
-    <span class="str">"WebAssembly (Pyodide CPython 3.12)"</span>,
-    <span class="str">"React 19 & Framer Motion"</span>,
-    <span class="str">"FastAPI & AWS Strands"</span>
-  ];
-  
-  <span class="prop">standards</span>: {
-    <span class="prop">frameBudget</span>: <span class="str">"16.6ms (60 FPS Composited)"</span>;
-    <span class="prop">layoutThrashing</span>: <span class="num">0</span>;
-    <span class="prop">firstPrinciples</span>: <span class="bool">true</span>;
-  };
-}</code></pre>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Row 2: Three Core Engineering Pillars -->
-                <div class="bento-pillars-triad">
-                    <!-- Pillar 1 -->
-                    <div class="pillar-card">
-                        <div class="pillar-card-icon">
-                            <i class="bi bi-layers-half"></i>
-                        </div>
-                        <div class="pillar-card-content">
-                            <span class="pillar-idx">01 // FRONTEND ENGINE</span>
-                            <h4 class="pillar-title">Render Tree & Compositing Rigor</h4>
-                            <p class="pillar-text">
-                                Deep control over paint cycles, layout boundaries, and GPU layer promotion. Engineering zero layout thrashing interfaces that respect human cognitive bandwidth with fluid 60fps micro-interactions.
-                            </p>
-                            <div class="pillar-tags">
-                                <span>CSS Grid/Flex</span>
-                                <span>DOM Lifecycle</span>
-                                <span>Sub-ms Latency</span>
-                                <span>GPU Layers</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pillar 2 -->
-                    <div class="pillar-card highlight-card">
-                        <div class="pillar-card-icon">
-                            <i class="bi bi-cpu"></i>
-                        </div>
-                        <div class="pillar-card-content">
-                            <span class="pillar-idx">02 // SYSTEMS & WASM</span>
-                            <h4 class="pillar-title">Client-Side WebAssembly Compilers</h4>
-                            <p class="pillar-text">
-                                Built PyCosmos: executing full CPython 3.12 directly inside user browsers via WebAssembly and Pyodide. Zero server execution cost, instant local sandboxing, and interactive execution traces.
-                            </p>
-                            <div class="pillar-tags">
-                                <span>WebAssembly</span>
-                                <span>Pyodide</span>
-                                <span>WASM Sandboxes</span>
-                                <span>C Fundamentals</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pillar 3 -->
-                    <div class="pillar-card">
-                        <div class="pillar-card-icon">
-                            <i class="bi bi-diagram-3"></i>
-                        </div>
-                        <div class="pillar-card-content">
-                            <span class="pillar-idx">03 // APPLIED AI</span>
-                            <h4 class="pillar-title">Autonomous Agents & Vector Retrieval</h4>
-                            <p class="pillar-text">
-                                Engineered SevaRecover: an autonomous 7-tool agent pipeline orchestrating Amazon OpenSearch k-NN hybrid vector retrieval and Claude 3.5 Sonnet to synthesize actionable redressal for citizen welfare scheme rejections.
-                            </p>
-                            <div class="pillar-tags">
-                                <span>AWS Strands</span>
-                                <span>OpenSearch k-NN</span>
-                                <span>Hybrid RAG</span>
-                                <span>Claude 3.5</span>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Block 2: Iconic Large Display Pull Quote -->
+                <div class="quote-display-block reveal-fade-up">
+                    <h2 class="quote-heading">
+                        "ARCHITECTING PRODUCTION-GRADE<br>
+                        <span class="quote-highlight">HIGH PERFORMANCE SYSTEMS</span><br>
+                        AND CLIENT RUNTIMES AT SCALE."
+                    </h2>
+                    <p class="quote-sublabel">
+                        CORE ENGINEERING PHILOSOPHY<br>
+                        SYSTEM ARCHITECTURE & UI ENGINES
+                    </p>
                 </div>
 
-                <!-- Row 3: Flagship Technical Systems & Production Deployments -->
-                <div class="bento-deployments-deck">
-                    <div class="deck-header">
-                        <div class="deck-header-left">
-                            <span class="deck-badge"><i class="bi bi-hdd-network"></i> ACTIVE PRODUCTION DEPLOYMENTS</span>
-                            <h4 class="deck-title">Flagship Architectures Built & Deployed</h4>
-                        </div>
-                        <span class="deck-status"><span class="live-dot-pulse"></span> Systems Operational</span>
-                    </div>
-
-                    <div class="deployments-grid-duo">
-                        <!-- Deployment 1: PyCosmos -->
-                        <div class="deployment-showcase-box">
-                            <div class="dep-box-top">
-                                <div class="dep-icon-wrap">
-                                    <i class="bi bi-asterisk"></i>
-                                </div>
-                                <div class="dep-title-wrap">
-                                    <h5>PyCosmos Platform</h5>
-                                    <span>Client-Side CPython 3.12 WASM Sandbox</span>
-                                </div>
-                                <a href="https://pycosmos.vercel.app" target="_blank" rel="noopener noreferrer" class="dep-ext-link" title="Visit PyCosmos Platform">
-                                    <span>Live App</span>
-                                    <i class="bi bi-box-arrow-up-right"></i>
-                                </a>
-                            </div>
-                            <p class="dep-box-desc">
-                                Interactive Python execution platform running entirely inside client browser memory using Pyodide WebAssembly. Features multi-stage roadmaps, live code evaluation, and zero server infrastructure reliance.
-                            </p>
-                            <div class="dep-box-footer">
-                                <div class="dep-stack-chips">
-                                    <span class="stack-chip">React 19</span>
-                                    <span class="stack-chip">Pyodide WASM</span>
-                                    <span class="stack-chip">Framer Motion</span>
-                                    <span class="stack-chip">Tailwind / Vite</span>
-                                </div>
-                                <a href="https://github.com/shivanshushukla2602-hash/PyCosmos" target="_blank" rel="noopener noreferrer" class="dep-gh-link" title="PyCosmos GitHub">
-                                    <i class="bi bi-github"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Deployment 2: SevaRecover -->
-                        <div class="deployment-showcase-box">
-                            <div class="dep-box-top">
-                                <div class="dep-icon-wrap">
-                                    <i class="bi bi-shield-check"></i>
-                                </div>
-                                <div class="dep-title-wrap">
-                                    <h5>SevaRecover Engine</h5>
-                                    <span>AWS Strands AI Agent & OpenSearch k-NN RAG</span>
-                                </div>
-                                <a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer" class="dep-ext-link" title="Visit SevaRecover Repository">
-                                    <span>Repo</span>
-                                    <i class="bi bi-box-arrow-up-right"></i>
-                                </a>
-                            </div>
-                            <p class="dep-box-desc">
-                                Autonomous 7-tool AI agent system built for the AWS Build-It Hackathon. Resolves Indian welfare scheme rejection notices by parsing land surveys and certificates via vector semantic search and multi-lingual synthesis.
-                            </p>
-                            <div class="dep-box-footer">
-                                <div class="dep-stack-chips">
-                                    <span class="stack-chip">FastAPI</span>
-                                    <span class="stack-chip">AWS Strands Agents</span>
-                                    <span class="stack-chip">OpenSearch k-NN</span>
-                                    <span class="stack-chip">Claude 3.5</span>
-                                </div>
-                                <a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer" class="dep-gh-link" title="SevaRecover GitHub">
-                                    <i class="bi bi-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Projects: 3D Revolving Axis Carousel + Live Clones -->
-        <section id="projects">
-            <div class="projects-container">
-                <div class="section-heading-block">
-                    <span class="section-label">FEATURED PROJECTS</span>
-                    <h2 class="section-headline">Interactive 3D Project Axis</h2>
-                    <p class="section-subtext">Curated website clones and frontend architectures revolving in 3D around the central axis. Test the exact live implementations inside real viewports, not static screenshots.</p>
-                </div>
-
-                <!-- Controls Bar: Architecture Orbital Matrix Controller -->
-                <div class="carousel-controls-bar">
-                    <div class="orbit-system-telemetry">
-                        <span class="telemetry-radar-dot"></span>
-                        <span class="telemetry-title">MATRIX VIEWPORT</span>
-                        <span class="telemetry-divider">//</span>
-                        <span class="telemetry-node-tag" id="activeSystemBadge">01 : YOUTUBE CLONE</span>
-                    </div>
-
-                    <div class="orbit-controls-dock">
-                        <button class="orbit-nav-btn" id="prevOrbitBtn" title="Previous System" aria-label="Previous System">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-                        
-                        <div class="orbit-step-counter">
-                            <span class="step-num active" id="activeStepDisplay">01</span>
-                            <span class="step-sep">/</span>
-                            <span class="step-total">06</span>
-                        </div>
-
-                        <button class="orbit-nav-btn active-play" id="playPauseBtn" title="Toggle 3D Orbit Rotation" aria-label="Toggle 3D Orbit Rotation">
-                            <i class="bi bi-pause-fill" id="playPauseIcon"></i>
-                        </button>
-
-                        <button class="orbit-nav-btn" id="nextOrbitBtn" title="Next System" aria-label="Next System">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <div class="orbit-spatial-badge" title="Drag anywhere in canvas to scrub orbit">
-                        <span class="spatial-icon-pulse"><i class="bi bi-compass"></i></span>
-                        <span class="spatial-label">360° SPATIAL RADIAL</span>
-                        <span class="spatial-angle-readout" id="orbitAngleDisplay">000°</span>
-                    </div>
-                </div>
-
-                <!-- 3D Orbital Scene -->
-                <div class="scene-3d-wrapper" id="sceneWrapper">
-                    <!-- 3D Carousel Rig with Central Axis Core & 6 Clones -->
-                    <div class="carousel-3d-rig" id="carouselRig">
-                        <!-- Central Axis Hub -->
-                        <div class="central-axis-core" id="centralAxisCore" aria-hidden="true">
-                            <div class="axis-vertical-beam"></div>
-                            <div class="axis-orbital-ring ring-outer"></div>
-                            <div class="axis-orbital-ring ring-inner"></div>
-                            <div class="axis-monolith-box">
-                                <div class="axis-monolith-text">Projects</div>
-                                <div class="axis-subtext">Orbital Axis</div>
-                            </div>
-                        </div>
-
-                        <!-- Project 1: YouTube Clone -->
-                        <article class="card-3d-item" data-index="0" id="cardYoutube">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>youtube.com/clone</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>EXACT CLONE</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/youtube.html" title="YouTube Clone Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/yt-landing-page.png" alt="YouTube Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with YouTube Clone inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('clones/youtube.html', 'YouTube Clone', 'https://shivanshu.dev/clones/youtube.html')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>YouTube Clone</h3>
-                                    <p>Playable Embeds & Sidebar Feed</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">HTML5 · CSS3 · Embeds</span>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitin-html-css-activity-7393266148072636417-fGpQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
-                                        <i class="bi bi-linkedin"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 2: Flipkart Clone -->
-                        <article class="card-3d-item" data-index="1" id="cardFlipkart">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>flipkart.com/clone</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>EXACT CLONE</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/flipkart.html" title="Flipkart Clone Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/flipkart-landing-page.png" alt="Flipkart Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Flipkart Clone inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('clones/flipkart.html', 'Flipkart Clone', 'https://shivanshu.dev/clones/flipkart.html')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>Flipkart Clone</h3>
-                                    <p>E-Commerce Store & Deals Grid</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">HTML5 · CSS3 · Flexbox</span>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7393929597441982464-9ei-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
-                                        <i class="bi bi-linkedin"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 3: Starbucks UI Clone -->
-                        <article class="card-3d-item" data-index="2" id="cardStarbucks">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>starbucks.com/clone</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>EXACT CLONE</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/starbucks.html" title="Starbucks Clone Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/starbucks-landing-page.png" alt="Starbucks Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Starbucks Clone inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Clone', 'https://shivanshu.dev/clones/starbucks.html')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>Starbucks UI Clone</h3>
-                                    <p>Brand Web Experience & Menu</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">HTML5 · CSS3 · Grid</span>
-                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="Open Starbucks Clone" aria-label="Open Starbucks Clone">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 4: Amazon MX Player Clone -->
-                        <article class="card-3d-item" data-index="3" id="cardMxPlayer">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>mxplayer.in/clone</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>EXACT CLONE</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/mxplayer.html" title="Amazon MX Player Clone Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/MX Player-landing-page.png" alt="Amazon MX Player Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with Amazon MX Player Clone inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Clone', 'https://shivanshu.dev/clones/mxplayer.html')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>Amazon MX Player Clone</h3>
-                                    <p>Streaming Hub & Movie Trays</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">HTML5 · CSS3 · Media</span>
-                                    <a href="https://www.linkedin.com/posts/shivanshu-shukla-09a373377_nitinmanjunath-html-css-activity-7398709706980069376-05Gr?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF0i37YBnrYP_eZ3la1YeoOOtRzyOsvKlcI" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="View LinkedIn Post" aria-label="LinkedIn Post">
-                                        <i class="bi bi-linkedin"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 5: PyCosmos (WASM Compiler & Interactive Roadmap) -->
-                        <article class="card-3d-item" data-index="4" id="cardPyCosmos">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="https://pycosmos.vercel.app" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>pycosmos.vercel.app</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>LIVE WASM PLATFORM</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/pycosmos.html" title="PyCosmos Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/pycosmos-landing-page.png" alt="PyCosmos Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with PyCosmos platform inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('https://pycosmos.vercel.app', 'PyCosmos — In-Browser Python WASM Platform', 'https://pycosmos.vercel.app')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>PyCosmos</h3>
-                                    <p>CPython 3.12 WASM Sandbox & Roadmap</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">React 19 · Pyodide WASM · Framer Motion</span>
-                                    <a href="https://github.com/shivanshushukla2602-hash/PyCosmos" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="GitHub Repository" aria-label="GitHub Repository">
-                                        <i class="bi bi-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 6: SevaRecover (AI Rejection Recovery Engine) -->
-                        <article class="card-3d-item" data-index="5" id="cardSevaRecover">
-                            <div class="browser-chrome">
-                                <div class="browser-dots">
-                                    <span class="dot close"></span>
-                                    <span class="dot min"></span>
-                                    <span class="dot max"></span>
-                                </div>
-                                <a href="clones/sevarecover.html" target="_blank" rel="noopener noreferrer" class="browser-url-bar" title="Open in new tab">
-                                    <i class="bi bi-lock-fill"></i>
-                                    <span>sevarecover.ai/pipeline</span>
-                                    <i class="bi bi-box-arrow-up-right url-ext-icon"></i>
-                                </a>
-                                <div class="browser-live-badge">
-                                    <span class="live-dot-pulse"></span>
-                                    <span>AWS AI ENGINE</span>
-                                </div>
-                            </div>
-
-                            <div class="browser-viewport">
-                                <div class="live-clone-iframe-wrapper">
-                                    <iframe class="live-clone-iframe" src="clones/sevarecover.html" title="SevaRecover Live Preview" loading="lazy"></iframe>
-                                </div>
-                                <img src="assets/images/sevarecover-landing-page.png" alt="SevaRecover Preview" class="clone-fallback-poster">
-
-                                <div class="card-action-dock">
-                                    <button class="dock-btn-play" onclick="togglePlayInFrame(this)" title="Interact directly with SevaRecover engine inside this frame">
-                                        <i class="bi bi-play-fill"></i>
-                                        <span>Play in Frame</span>
-                                    </button>
-                                    <button class="dock-btn-device" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover — AI Welfare Rejection Recovery Engine', 'https://github.com/shivanshushukla2602-hash/SevaRecover')" title="Test on mobile, tablet, and desktop viewports">
-                                        <i class="bi bi-phone"></i>
-                                        <span>Device View ↗</span>
-                                    </button>
-                                </div>
-
-                                <div class="in-frame-active-banner">
-                                    <span><i class="bi bi-cursor-fill"></i> In-Frame Active</span>
-                                    <button class="btn-exit-frame" onclick="exitPlayInFrame(this)" title="Exit In-Frame Play">Exit <i class="bi bi-x"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="card-info-footer">
-                                <div class="card-title-group">
-                                    <h3>SevaRecover</h3>
-                                    <p>AI Welfare Rejection Recovery Pipeline</p>
-                                </div>
-                                <div class="card-footer-meta">
-                                    <span class="card-tech-tag">FastAPI · Strands Agents · OpenSearch RAG</span>
-                                    <a href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="GitHub Repository" aria-label="GitHub Repository">
-                                        <i class="bi bi-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Orbit Pagination Dots -->
-                <div class="orbit-quick-nav">
-                    <button class="quick-dot active" title="YouTube Clone" aria-label="Jump to YouTube Clone"></button>
-                    <button class="quick-dot" title="Flipkart Clone" aria-label="Jump to Flipkart Clone"></button>
-                    <button class="quick-dot" title="Starbucks Clone" aria-label="Jump to Starbucks Clone"></button>
-                    <button class="quick-dot" title="Amazon MX Player Clone" aria-label="Jump to MX Player Clone"></button>
-                    <button class="quick-dot" title="PyCosmos Platform" aria-label="Jump to PyCosmos"></button>
-                    <button class="quick-dot" title="SevaRecover AI Engine" aria-label="Jump to SevaRecover"></button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Skills Section -->
-        <section id="skills">
-            <div class="section-heading-block">
-                <span class="section-label">TECHNICAL COMPETENCIES</span>
-                <h2 class="section-headline">Skills & Problem-Solving Arsenal</h2>
-                <p class="section-subtext">Organized taxonomically by domain, representing technologies and concepts studied and practiced through hands-on development.</p>
-            </div>
-
-            <div class="skills-taxonomy-grid">
-                <!-- Group 1: Programming Languages -->
-                <div class="skill-category-box">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-code-slash"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Programming</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token active-focus"><i class="bi bi-c-circle"></i> C Language</span>
-                        <span class="skill-token"><i class="bi bi-filetype-cpp"></i> C++</span>
-                        <span class="skill-token"><i class="bi bi-filetype-java"></i> Java</span>
-                        <span class="skill-token active-focus"><i class="bi bi-filetype-py"></i> Python</span>
-                        <span class="skill-token"><i class="bi bi-filetype-js"></i> JavaScript</span>
-                    </div>
-                </div>
-
-                <!-- Group 2: Frontend Engineering -->
-                <div class="skill-category-box">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-window-fullscreen"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Frontend</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token"><i class="bi bi-filetype-html"></i> HTML5 Semantic</span>
-                        <span class="skill-token"><i class="bi bi-filetype-css"></i> CSS3 & Flex/Grid</span>
-                        <span class="skill-token"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
-                        <span class="skill-token"><i class="bi bi-cursor"></i> DOM Manipulation</span>
-                        <span class="skill-token"><i class="bi bi-lightning-charge"></i> Browser Events</span>
-                        <span class="skill-token"><i class="bi bi-phone"></i> Responsive Design</span>
-                    </div>
-                </div>
-
-                <!-- Group 3: Databases & Backend Concepts -->
-                <div class="skill-category-box">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-database"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Databases & Backend</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token"><i class="bi bi-server"></i> MySQL</span>
-                        <span class="skill-token"><i class="bi bi-table"></i> Relational SQL</span>
-                        <span class="skill-token"><i class="bi bi-link-45deg"></i> JDBC Basics</span>
-                        <span class="skill-token"><i class="bi bi-layers"></i> Hibernate Basics</span>
-                        <span class="skill-token"><i class="bi bi-arrow-repeat"></i> CRUD Operations</span>
-                    </div>
-                </div>
-
-                <!-- Group 4: Computer Science Fundamentals -->
-                <div class="skill-category-box">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-diagram-3"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Computer Science</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token"><i class="bi bi-tree"></i> Trees & Heaps</span>
-                        <span class="skill-token"><i class="bi bi-box"></i> OOP Concepts</span>
-                        <span class="skill-token"><i class="bi bi-arrow-return-right"></i> Recursion</span>
-                        <span class="skill-token"><i class="bi bi-graph-up"></i> Greedy Algorithms</span>
-                        <span class="skill-token"><i class="bi bi-arrow-left-right"></i> Backtracking</span>
-                        <span class="skill-token"><i class="bi bi-grid-3x3"></i> Matrix Operations</span>
-                    </div>
-                </div>
-
-                <!-- Group 5: Tools & Workflow -->
-                <div class="skill-category-box">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-tools"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Tools & Workflow</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token"><i class="bi bi-git"></i> Git Version Control</span>
-                        <span class="skill-token"><i class="bi bi-github"></i> GitHub Repos</span>
-                        <span class="skill-token"><i class="bi bi-code-square"></i> Visual Studio Code</span>
-                        <span class="skill-token"><i class="bi bi-terminal"></i> Terminal / CLI</span>
-                    </div>
-                </div>
-
-                <!-- Group 6: Currently Learning -->
-                <div class="skill-category-box" style="border-color: var(--border-accent);">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">
-                            <i class="bi bi-cpu"></i>
-                        </div>
-                        <h3 class="skill-cat-title">Active Learning Focus</h3>
-                    </div>
-                    <div class="skills-token-cloud">
-                        <span class="skill-token active-focus"><i class="bi bi-robot"></i> AI & ML Foundations</span>
-                        <span class="skill-token active-focus"><i class="bi bi-filetype-py"></i> Python for Data Science</span>
-                        <span class="skill-token"><i class="bi bi-calculator"></i> Applied Linear Algebra</span>
-                        <span class="skill-token"><i class="bi bi-magic"></i> Creative Web Animation</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Coding Practice & Verified Achievements -->
-        <section id="practice">
-            <div class="section-heading-block">
-                <span class="section-label">CODING MILESTONES</span>
-                <h2 class="section-headline">Problem-Solving & Coding Practice</h2>
-                <p class="section-subtext">Consistent algorithmic practice and programming challenges completed across competitive platforms.</p>
-            </div>
-
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <span class="achievement-metric">300+</span>
-                    <h3 class="achievement-title">Problems Solved Across Platforms</h3>
-                    <p class="achievement-desc">Self-reported coding problems deconstructed and solved across competitive programming and algorithm practice platforms.</p>
-                    <div class="achievement-platforms">
-                        <span class="platform-pill">LeetCode</span>
-                        <span class="platform-pill">Codeforces</span>
-                        <span class="platform-pill">GeeksforGeeks</span>
-                        <span class="platform-pill">HackerRank</span>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <span class="achievement-metric">90+</span>
-                    <h3 class="achievement-title">C Programming Challenges</h3>
-                    <p class="achievement-desc">Fundamental programming and memory manipulation questions solved on HackerRank during initial undergraduate studies.</p>
-                    <div class="achievement-platforms">
-                        <span class="platform-pill">HackerRank</span>
-                        <span class="platform-pill">C Fundamentals</span>
-                        <span class="platform-pill">Pointers & Arrays</span>
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <span class="achievement-metric">6+</span>
-                    <h3 class="achievement-title">Production Systems & Platforms</h3>
-                    <p class="achievement-desc">Engineered client-side WebAssembly compilers, autonomous AWS AI agent pipelines, and pixel-accurate digital platforms.</p>
-                    <div class="achievement-platforms">
-                        <span class="platform-pill">PyCosmos</span>
-                        <span class="platform-pill">SevaRecover</span>
-                        <span class="platform-pill">YouTube</span>
-                        <span class="platform-pill">Flipkart</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- Education Section -->
-        <section id="education">
-            <div class="section-heading-block">
-                <span class="section-label">ACADEMIC JOURNEY</span>
-                <h2 class="section-headline">Formal Education</h2>
-            </div>
-
-            <div class="education-card">
-                <div class="education-primary">
-                    <div class="education-logo-badge">
-                        <i class="bi bi-mortarboard"></i>
+                <!-- Block 3: 2-Column Grid Reversed (Narrative Left, Image Right) -->
+                <div class="editorial-grid-2col reveal-fade-up">
+                    <div class="grid-content-centered editorial-text-right">
+                        <p class="editorial-p-large">
+                            From executing isolated client-side Python kernels via WebAssembly to reverse-engineering commercial streaming platforms and enterprise e-commerce checkouts, every line of code is measured for sub-millisecond execution, minimal memory overhead, and seamless accessibility.
+                        </p>
                     </div>
                     <div>
-                        <h3 class="edu-degree">B.Tech in Computer Science</h3>
-                        <div class="edu-institution">PW Institute of Innovation, Bengaluru</div>
-                        <div class="edu-location">Bengaluru, Karnataka, India</div>
+                        <div class="editorial-img-wrap">
+                            <img src="./assets/images/editorial-tech-1.jpg" alt="Runtime Code Systems Architecture" class="editorial-img">
+                        </div>
+                        <p class="editorial-caption">FULL-STACK WEB & RUNTIME ARCHITECTURES</p>
                     </div>
                 </div>
-                <div class="edu-spec-badge">
-                    <span>Specialization: Artificial Intelligence & Machine Learning</span>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-padding bg-subtle">
+            <div class="max-w-7xl">
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">Expertise</span>
+                    <div class="section-label-line"></div>
+                </div>
+
+                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">SKILLS</h2>
+
+                <div class="skills-grid reveal-fade-up">
+                    <div class="skill-row">
+                        <span class="skill-title">Frontend Engineering & Architecture</span>
+                        <span class="skill-tag-micro">React 19 / TS / Next.js</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Web Performance & Runtime Profiling</span>
+                        <span class="skill-tag-micro">Core Web Vitals / 60FPS</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">WebAssembly & In-Browser Execution</span>
+                        <span class="skill-tag-micro">Pyodide / Web Workers</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Interactive 3D & Graphics Engineering</span>
+                        <span class="skill-tag-micro">Three.js / Canvas 2D</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Full-Stack Systems & Network Pipelines</span>
+                        <span class="skill-tag-micro">Node.js / REST / WebSockets</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Reactive State Machines & Data Architecture</span>
+                        <span class="skill-tag-micro">Redux / Zustand / Streams</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Modern Tooling & Production Toolchains</span>
+                        <span class="skill-tag-micro">Vite / Rollup / Git CI</span>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-title">Browser Engine Internals & DOM Pipelines</span>
+                        <span class="skill-tag-micro">Event Loop / Compositing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work / Projects Section -->
+        <section id="work" class="section-padding bg-pitch">
+            <div class="max-w-7xl">
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">Career & Builds</span>
+                    <div class="section-label-line"></div>
+                </div>
+
+                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">
+                    WORK &amp;<br>PROJECTS
+                </h2>
+
+                <div class="work-articles-list">
+                    <!-- Project 01: YouTube High-Fidelity Client -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">YouTube High-Fidelity Client</h3>
+                                <p class="work-project-company">Custom HTML5 Video Engine &amp; Infinite Feed Architecture</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/youtube.html', 'YouTube High-Fidelity Client', 'https://shivanshu.dev/clones/youtube')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2024 — LIVE ENGINE</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    Production-grade recreation of YouTube's streaming platform. Implements custom HTML5 playback controls, memory-optimized infinite scroll virtualization, real-time channel search querying, and adaptive responsive grid layouts.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">JavaScript ES6+</span>
+                                    <span class="skill-pill">HTML5 Video API</span>
+                                    <span class="skill-pill">Virtual Scrolling</span>
+                                    <span class="skill-pill">CSS Grid</span>
+                                    <span class="skill-pill">Responsive Design</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/yt-landing-page.png" alt="YouTube Client Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+
+                    <!-- Project 02: Flipkart E-Commerce Platform -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">Flipkart E-Commerce Ecosystem</h3>
+                                <p class="work-project-company">High-Throughput E-Commerce Platform &amp; Cart State Machine</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/flipkart.html', 'Flipkart E-Commerce Ecosystem', 'https://shivanshu.dev/clones/flipkart')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2024 — PRODUCTION</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    Comprehensive e-commerce platform delivering dynamic multi-facet filtering, product search ranking, localized currency calculations, persistent localStorage shopping cart state machines, and a streamlined multi-stage checkout simulator.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">State Machines</span>
+                                    <span class="skill-pill">Facet Filtering</span>
+                                    <span class="skill-pill">LocalStorage</span>
+                                    <span class="skill-pill">Performance</span>
+                                    <span class="skill-pill">BEM CSS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/flipkart-landing-page.png" alt="Flipkart Ecosystem Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+
+                    <!-- Project 03: Starbucks Reserve Experience -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">Starbucks Reserve Experience</h3>
+                                <p class="work-project-company">Artisanal Beverage Customizer &amp; Digital Menu Visualizer</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Reserve Experience', 'https://shivanshu.dev/clones/starbucks')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2024 — INTERACTIVE</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    High-touch artisanal ordering experience for Starbucks Reserve. Engineered interactive size/flavor customizations with live nutritional and pricing updates, kinetic micro-interactions, and a sleek cart drawer transition system.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">Micro-Animations</span>
+                                    <span class="skill-pill">UI Engineering</span>
+                                    <span class="skill-pill">Modular JS</span>
+                                    <span class="skill-pill">Accessibility</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/starbucks-landing-page.png" alt="Starbucks Experience Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+
+                    <!-- Project 04: Amazon MX Player Platform -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">Amazon MX Player Platform</h3>
+                                <p class="work-project-company">VOD Streaming Engine &amp; Touch-Friendly Media Shelf</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Platform', 'https://shivanshu.dev/clones/mxplayer')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2024 — STREAMING</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    OTT streaming platform frontend replicating MX Player's media catalogs. Featuring hardware-accelerated carousel interactions, responsive video stream overlays, categorized genre navigation, and zero-jank frame rendering.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">Media Streaming</span>
+                                    <span class="skill-pill">Touch Gestures</span>
+                                    <span class="skill-pill">Hardware Acceleration</span>
+                                    <span class="skill-pill">HTML5 Video</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/MX Player-landing-page.png" alt="MX Player Platform Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+
+                    <!-- Project 05: PyCosmos - In-Browser Python IDE -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">PyCosmos — In-Browser Python IDE</h3>
+                                <p class="work-project-company">WebAssembly Python Compiler &amp; Virtual Execution Sandbox</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/pycosmos.html', 'PyCosmos WebAssembly IDE', 'https://shivanshu.dev/clones/pycosmos')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/pycosmos.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2025 — WEBASSEMBLY</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    Zero-server in-browser development environment compiling and running Python code directly inside browser threads via WebAssembly (Pyodide). Incorporates virtual file systems, real-time stdout/stderr capture, and syntax highlighting.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">WebAssembly (WASM)</span>
+                                    <span class="skill-pill">Pyodide</span>
+                                    <span class="skill-pill">Web Workers</span>
+                                    <span class="skill-pill">Monaco Engine</span>
+                                    <span class="skill-pill">Virtual FS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/pycosmos-landing-page.png" alt="PyCosmos IDE Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+
+                    <!-- Project 06: SevaRecover Disaster Relief Engine -->
+                    <article class="work-article-row reveal-fade-up">
+                        <div class="work-grid-12">
+                            <div class="work-col-meta">
+                                <h3 class="work-project-title">SevaRecover — Crisis Relief Engine</h3>
+                                <p class="work-project-company">Humanitarian Logistics &amp; Real-Time Resource Coordination</p>
+                                <div class="project-actions-dock">
+                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover Crisis Relief Engine', 'https://shivanshu.dev/clones/sevarecover')">
+                                        <i class="bi bi-play-fill"></i> Play In Frame
+                                    </button>
+                                    <a href="clones/sevarecover.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
+                                        <i class="bi bi-github"></i> Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-col-period">
+                                <p class="work-period-text">2025 — RELIEF PLATFORM</p>
+                            </div>
+                            <div class="work-col-details">
+                                <p class="work-project-desc">
+                                    Disaster response coordination system featuring geospatial resource mapping, automated supply-demand allocation, verified volunteer mobilization alerts, and offline-first data caching for low-connectivity relief zones.
+                                </p>
+                                <div class="skill-pills-wrap">
+                                    <span class="skill-pill">Leaflet GIS</span>
+                                    <span class="skill-pill">Geolocation APIs</span>
+                                    <span class="skill-pill">Event-Driven Arch</span>
+                                    <span class="skill-pill">Service Workers</span>
+                                    <span class="skill-pill">PWA</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-preview-wrap">
+                            <img src="./assets/images/sevarecover-landing-page.png" alt="SevaRecover Platform Screenshot" class="project-preview-img">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section-padding bg-subtle">
+            <div class="max-w-7xl">
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">Background</span>
+                    <div class="section-label-line"></div>
+                </div>
+
+                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">EDUCATION</h2>
+
+                <div class="education-items-space">
+                    <!-- Education Item 1 -->
+                    <div class="editorial-grid-2col reveal-fade-up">
+                        <div>
+                            <div class="editorial-img-wrap">
+                                <img src="./assets/images/editorial-campus-1.jpg" alt="CMRIT Engineering Campus" class="editorial-img">
+                            </div>
+                            <p class="editorial-caption">CMRIT — BENGALURU / INDIA</p>
+                        </div>
+                        <div class="grid-content-centered">
+                            <div>
+                                <h3 class="edu-title">Bachelor of Technology — Computer Science &amp; Engineering</h3>
+                                <p class="edu-desc">
+                                    CMR Institute of Technology / Visvesvaraya Technological University (VTU), Bengaluru. Rigorous curriculum covering Algorithms, Data Structures, Operating Systems, Computer Architecture, Database Management Systems, and Advanced Web Engineering. Focus on high-throughput client computing and performance.
+                                </p>
+                                <p class="edu-period">2022 — 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Item 2 -->
+                    <div class="editorial-grid-2col reveal-fade-up">
+                        <div class="grid-content-centered">
+                            <div>
+                                <h3 class="edu-title">Higher Secondary &amp; Computing Foundations</h3>
+                                <p class="edu-desc">
+                                    Central Board of Secondary Education (CBSE). Focused academic preparation in Mathematics, Physics, and Foundational Computer Science. Built early expertise in algorithms, computational logic, and procedural programming.
+                                </p>
+                                <p class="edu-period">2020 — 2022</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="editorial-img-wrap">
+                                <img src="./assets/images/editorial-lab-1.jpg" alt="Computer Architecture & Science Lab" class="editorial-img">
+                            </div>
+                            <p class="editorial-caption">FOUNDATIONAL SCIENCES &amp; COMPUTATION</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Writing Section -->
+        <section id="writing" class="section-padding bg-pitch">
+            <div class="max-w-7xl">
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">Systems Essays &amp; Notes</span>
+                    <div class="section-label-line"></div>
+                </div>
+
+                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">WRITING</h2>
+
+                <div class="reveal-fade-up">
+                    <a href="#work" class="writing-row">
+                        <div class="writing-flex">
+                            <div>
+                                <h3 class="writing-title">Architecting In-Browser Python Runtimes using WebAssembly</h3>
+                                <p class="writing-meta">Systems Engineering &amp; Client Virtualization</p>
+                            </div>
+                            <span class="writing-year">2025</span>
+                        </div>
+                    </a>
+
+                    <a href="#work" class="writing-row">
+                        <div class="writing-flex">
+                            <div>
+                                <h3 class="writing-title">Optimizing Next-Gen Client Applications for 60fps Smoothness</h3>
+                                <p class="writing-meta">Critical Rendering Path &amp; Compositor Threads</p>
+                            </div>
+                            <span class="writing-year">2024</span>
+                        </div>
+                    </a>
+
+                    <a href="#work" class="writing-row">
+                        <div class="writing-flex">
+                            <div>
+                                <h3 class="writing-title">State Isolation Patterns in Scalable Component Trees</h3>
+                                <p class="writing-meta">Reactive Architectures &amp; Predictable State Machines</p>
+                            </div>
+                            <span class="writing-year">2024</span>
+                        </div>
+                    </a>
+
+                    <a href="#work" class="writing-row">
+                        <div class="writing-flex">
+                            <div>
+                                <h3 class="writing-title">From DOM to Frame: A Primer on Browser Compositing</h3>
+                                <p class="writing-meta">Render Tree Construction, Paint Layers &amp; Memory</p>
+                            </div>
+                            <span class="writing-year">2023</span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contacts">
-            <div class="contact-layout">
-                <div class="contact-intro">
-                    <span class="section-label">GET IN TOUCH</span>
-                    <h2 class="contact-headline">Let’s work together.</h2>
-                    <p class="contact-body-text">
-                        Have a project, opportunity, or idea in mind? Send me a message and I’ll get back to you as soon as I can.
+        <section id="contact" class="section-padding bg-subtle">
+            <div class="max-w-7xl">
+                <div class="section-label-wrapper reveal-fade-up">
+                    <span class="section-label">Contact</span>
+                    <div class="section-label-line"></div>
+                </div>
+
+                <h2 class="font-display text-hero reveal-fade-up" style="margin-bottom: 2rem;">
+                    GET IN TOUCH
+                </h2>
+
+                <div class="contact-divider-line reveal-fade-up"></div>
+
+                <div class="contact-quote-block reveal-fade-up">
+                    <h3 class="contact-hero-quote">
+                        AVAILABLE FOR HIGH-IMPACT<br>
+                        FRONTEND ROLES &amp;<br>
+                        SYSTEMS ENGINEERING
+                    </h3>
+                    <p class="quote-sublabel">
+                        BASED IN BENGALURU, INDIA • OPEN TO GLOBAL OPPORTUNITIES
                     </p>
-
-                    <div class="contact-direct-box">
-                        <!-- Email -->
-                        <div class="direct-row">
-                            <div class="direct-left">
-                                <div class="direct-icon">
-                                    <i class="bi bi-envelope"></i>
-                                </div>
-                                <div>
-                                    <span class="direct-label">Direct Email</span>
-                                    <div><a href="mailto:shivanshushukla2602@gmail.com" class="direct-val">shivanshushukla2602@gmail.com</a></div>
-                                </div>
-                            </div>
-                            <button class="btn-copy-code" onclick="copyEmail('shivanshushukla2602@gmail.com')" title="Copy Email">
-                                <i class="bi bi-copy"></i> Copy
-                            </button>
-                        </div>
-
-                        <!-- Current Location -->
-                        <div class="direct-row">
-                            <div class="direct-left">
-                                <div class="direct-icon">
-                                    <i class="bi bi-geo-alt"></i>
-                                </div>
-                                <div>
-                                    <span class="direct-label">Location</span>
-                                    <div class="direct-val">Bengaluru, India</div>
-                                </div>
-                            </div>
-                            <span class="caption-badge">Open to Connect</span>
-                        </div>
-                    </div>
-
-                    <div class="social-pills-row">
-                        <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="social-pill" id="footerLinkedin">
-                            <i class="bi bi-linkedin"></i>
-                            <span>LinkedIn Profile</span>
-                        </a>
-                        <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="social-pill" id="footerGithub">
-                            <i class="bi bi-github"></i>
-                            <span>GitHub Repositories</span>
-                        </a>
-                    </div>
                 </div>
 
-                <!-- Contact Message Form -->
-                <div class="contact-form-card">
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
-                        <div class="form-group">
-                            <label for="senderName" class="form-label">Your Name</label>
-                            <input type="text" id="senderName" class="form-input" placeholder="e.g. Alex Morgan" autocomplete="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="senderEmail" class="form-label">Your Email</label>
-                            <input type="email" id="senderEmail" class="form-input" placeholder="alex@example.com" autocomplete="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="messageBody" class="form-label">Message</label>
-                            <textarea id="messageBody" class="form-textarea" rows="5" placeholder="Hello Shivanshu, let's discuss..."></textarea>
-                        </div>
-                        <button type="submit" class="form-submit-btn" id="contactSubmitBtn">
-                            <span>Send Message</span>
-                            <i class="bi bi-send-fill"></i>
-                        </button>
-                    </form>
+                <div class="contact-channels-list reveal-fade-up">
+                    <a href="mailto:shivanshushukla2602@gmail.com" class="contact-link-row">
+                        <span class="contact-channel-label">Email</span>
+                        <span class="contact-channel-value">shivanshushukla2602@gmail.com</span>
+                    </a>
+                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                        <span class="contact-channel-label">GitHub</span>
+                        <span class="contact-channel-value">github.com/shivanshushukla2602-hash</span>
+                    </a>
+                    <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                        <span class="contact-channel-label">LinkedIn</span>
+                        <span class="contact-channel-value">linkedin.com/in/shivanshu-shukla-09a373377</span>
+                    </a>
+                    <div class="contact-link-row" style="cursor: default;">
+                        <span class="contact-channel-label">Location</span>
+                        <span class="contact-channel-value">Bengaluru, Karnataka, India</span>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Footer Bottom -->
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear">2026</span> Shivanshu Shukla. Learning, building, and getting better every day.</p>
-                <a href="#home" class="back-to-top-btn" id="backToTopBtn">
-                    <span>Back to Top</span>
-                    <i class="bi bi-arrow-up"></i>
-                </a>
             </div>
         </section>
     </main>
 
-    <!-- Interactive Live Clone Modal -->
-    <div class="clone-modal-backdrop" id="cloneModal" role="dialog" aria-modal="true" aria-label="Interactive Clone Preview">
-        <div class="clone-modal-window">
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="max-w-7xl">
+            <div class="footer-inner-flex">
+                <p class="footer-copyright">
+                    &copy; <span id="currentYear">2026</span> SHIVANSHU SHUKLA. ALL RIGHTS RESERVED.
+                </p>
+                <a href="#hero" class="footer-back-top">Back to Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Live Clone Modal Sandbox -->
+    <div class="clone-modal-backdrop" id="cloneModal" aria-hidden="true">
+        <div class="modal-viewport-card">
             <div class="modal-header-bar">
-                <div class="modal-dots-group">
-                    <button class="modal-dot-btn close" id="modalCloseBtn" title="Close Modal (Esc)"></button>
-                    <button class="modal-dot-btn min" title="Minimize" onclick="closeCloneModal()"></button>
-                    <button class="modal-dot-btn max" title="Fullscreen" onclick="window.open(document.getElementById('modalIframe').src, '_blank')"></button>
-                </div>
-
-                <div class="modal-url-display">
-                    <span id="modalUrlText">https://shivanshu.dev/clones/youtube.html</span>
-                    <i class="bi bi-shield-check" style="color: var(--accent-lime);"></i>
-                </div>
-
-                <div class="modal-tools-group">
-                    <div class="modal-device-toggle" aria-label="Device Viewport Switcher">
-                        <button class="device-btn active" data-width="100%" title="Desktop View"><i class="bi bi-display"></i></button>
-                        <button class="device-btn" data-width="1280px" title="Laptop 1280px"><i class="bi bi-laptop"></i></button>
-                        <button class="device-btn" data-width="768px" title="Tablet 768px"><i class="bi bi-tablet"></i></button>
-                        <button class="device-btn" data-width="390px" title="Mobile 390px"><i class="bi bi-phone"></i></button>
+                <div class="modal-header-left">
+                    <div class="modal-traffic-dots">
+                        <span class="traffic-dot close" onclick="closeCloneModal()"></span>
+                        <span class="traffic-dot min"></span>
+                        <span class="traffic-dot max"></span>
                     </div>
-
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn" id="modalExternalBtn" title="Open in New Tab">
+                    <span class="modal-url-pill" id="modalUrlText">https://shivanshu.dev/clones/youtube</span>
+                </div>
+                <div class="modal-header-right">
+                    <div class="device-switcher-group">
+                        <button class="device-btn active" data-width="100%" title="Desktop Viewport">
+                            <i class="bi bi-display"></i>
+                        </button>
+                        <button class="device-btn" data-width="768px" title="Tablet Viewport (768px)">
+                            <i class="bi bi-tablet"></i>
+                        </button>
+                        <button class="device-btn" data-width="390px" title="Mobile Viewport (390px)">
+                            <i class="bi bi-phone"></i>
+                        </button>
+                    </div>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-external-link-btn" id="modalExternalBtn" title="Open in New Tab">
                         <i class="bi bi-box-arrow-up-right"></i>
-                        <span>New Tab</span>
                     </a>
+                    <button class="modal-close-icon-btn" onclick="closeCloneModal()" title="Close Viewer">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
             </div>
-
-            <div class="modal-iframe-container">
-                <iframe class="modal-interactive-iframe" id="modalIframe" src="about:blank" title="Live Interactive Clone"></iframe>
+            <div class="modal-body-container">
+                <iframe class="modal-iframe-frame" id="modalIframe" src="about:blank" title="Interactive Project Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
-        <i class="bi bi-check-circle-fill"></i>
-        <span>Copied to clipboard!</span>
-    </div>
+    <div class="toast-notice" id="toastNotice">Copied to clipboard!</div>
 
-    <!-- Engine Scripts -->
-    <script src="./portfolio.js"></script>
+    <!-- Scripts -->
+    <script src="./portfolio.js?v=editorial-lovable-v1"></script>
 </body>
 </html>
