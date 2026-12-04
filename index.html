@@ -1,648 +1,394 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivanshu Shukla | Frontend Engineer & Systems Builder</title>
-    <meta name="description" content="Portfolio of Shivanshu Shukla, a Frontend Developer and Systems Builder in Bengaluru, India. Architecting high-performance web systems, WebAssembly runtimes, and polished digital experiences.">
-    <meta name="keywords" content="Shivanshu Shukla, Frontend Developer, Web Developer, Bengaluru, Software Engineer, WebAssembly, React, TypeScript, Interactive 3D">
-    <meta name="author" content="Shivanshu Shukla">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Shivanshu Shukla | Frontend Developer &amp; CS Student</title>
+<meta content="Shivanshu Shukla — computer science student at PW IOI, Bengaluru. Personal platforms, semester projects, and a buildathon idea. Always learning, always building." name="description"/>
+<meta content="Shivanshu Shukla" name="author"/>
+<meta content="#0e0e0e" name="theme-color"/>
+<link href="https://shiv-and-shu-portfolio.vercel.app/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Shivanshu Shukla — Frontend Developer &amp; CS Student" property="og:title"/>
+<meta content="I build interfaces that feel fast and look considered. CS student in Bengaluru, learning by building." property="og:description"/>
+<meta content="https://shiv-and-shu-portfolio.vercel.app/" property="og:url"/>
+<meta content="https://shiv-and-shu-portfolio.vercel.app/assets/images/portfolio-social.webp" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="Shivanshu Shukla, frontend developer and computer science student in Bengaluru" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Shivanshu Shukla — Frontend Developer" name="twitter:title"/>
+<meta content="CS student in Bengaluru. Learning by rebuilding, experimenting, and refining." name="twitter:description"/>
+<meta content="https://shiv-and-shu-portfolio.vercel.app/assets/images/portfolio-social.webp" name="twitter:image"/>
+<link rel="icon" href="./favicon.ico?v=brand-3" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png?v=brand-3"/>
+<link rel="icon" type="image/svg+xml" sizes="any" href="./assets/brand/shivanshu-fold-mark.svg?v=brand-3"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/favicon-180.png?v=brand-3"/>
+<link as="font" crossorigin="" href="./assets/fonts/manrope-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="./assets/images/shivanshu-hero-no-wristband.png" rel="preload"/>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="./styles.css?v=editorial-lovable-v1">
+<link href="./styles.css?v=wordmark-12" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shivanshu Shukla", "givenName": "Shivanshu", "familyName": "Shukla", "url": "https://shiv-and-shu-portfolio.vercel.app/", "jobTitle": "Computer science student and frontend developer", "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}, "sameAs": ["https://github.com/shivanshushukla2602-hash", "https://www.linkedin.com/in/shivanshu-shukla-09a373377/"]}</script>
+<script defer="" src="./portfolio.js?v=trails-24"></script>
+<script defer="" src="./motion-scene.js?v=footer-36"></script>
+<link rel="stylesheet" href="./refinements.css?v=explorer-7"/>
+<script defer src="./refinements.js?v=chapters-11"></script>
+<link rel="stylesheet" href="./chapters.css?v=footer-46"/>
+<link rel="stylesheet" href="./scroll-motion.css?v=about-28"/>
+<link rel="stylesheet" href="./journey.css?v=14"/>
+<script defer src="./journey.js?v=5"></script>
+<script defer src="./journey-art.js?v=2"></script>
+<link rel="stylesheet" href="./github-teaser.css?v=11"/>
+<script defer src="./github-teaser.js?v=7"></script>
+<link rel="stylesheet" href="./work-showcase.css?v=4"/>
+<script defer src="./work-showcase.js?v=2"></script>
+<link rel="stylesheet" href="./connect.css?v=16"/>
+<script defer src="./connect.js?v=7"></script>
+<script defer src="./connect-motion.js?v=11"></script>
 </head>
 <body>
+<div id="portfolioLoader" class="portfolio-loader" hidden aria-label="Portfolio introduction" aria-hidden="true">
+<div class="loader-plates" aria-hidden="true"><i></i><i></i></div>
+<div class="loader-top"><span>SHIVANSHU SHUKLA / PORTFOLIO</span><button type="button" id="skipLoader">Skip intro <span aria-hidden="true">↗</span></button></div>
+<div class="loader-center"><div class="loader-identity"><p class="loader-kicker"><i aria-hidden="true"></i>FROM CURIOSITY TO CREATION.</p><p class="loader-name"><span><b>Shivanshu</b></span><span><b>Shukla.</b></span></p><p class="loader-description">Ideas, experiments, and the craft in between.</p></div><div class="loader-sculpture" aria-hidden="true"><svg viewBox="0 0 240 240"><path class="loader-guide" d="M20 20H220V220H20Z M0 120H240 M120 0V240"/><g class="loader-fold-assembly"><path class="loader-facet" d="M48 52H133L181 100H96Z" fill="#f3eddf"/><path class="loader-facet" d="M96 100H181L133 137H48Z" fill="#ae9b78"/><path class="loader-facet" d="M48 137H133L181 185H96Z" fill="#eee2c6"/></g></svg><span class="loader-coordinate">FORM / THOUGHT / CRAFT</span></div></div>
+<div class="loader-bottom"><div class="loader-meter"><div class="loader-meter-label"><span>PREPARING THE PORTFOLIO</span><span class="loader-number" id="loaderNumber" aria-hidden="true">00</span></div><div class="loader-meter-track" aria-hidden="true"><i></i></div></div><p>Learning by doing.<br/><em>Building with intent.</em></p></div><span class="sr-only" role="status" id="loaderStatus">Loading portfolio.</span>
+</div>
 
-    <!-- Subtle Film Grain Overlay -->
-    <div class="grain-overlay" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a><div class="grain-overlay" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<header class="site-nav"><div class="header-shell"><a class="brand-wordmark" href="#hero"><span>Shivanshu</span> <span class="brand-surname">Shukla</span></a><div class="header-actions"><a class="hire-pill" href="#hire">Hire me <span aria-hidden="true">↗</span></a><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button></div></div></header>
+<noscript><nav class="no-script-nav" aria-label="Section navigation"><a href="#about">About</a><a href="#stats">Stats</a><a href="#work">Projects</a><a href="#journey">Learning and toolkit</a><a href="#hire">Contact</a></nav></noscript>
+<dialog id="siteMenu" class="explorer-menu" aria-label="Explore the portfolio"><div class="explorer-top"><span class="explorer-eyebrow">SHIVANSHU SHUKLA</span><button id="menuClose" class="explorer-close" type="button">Close <span>×</span></button></div><div class="explorer-layout"><div class="explorer-art"><div class="explorer-sculpture" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>Curiosity is<br/>a <em>direction.</em></p><span class="explorer-eyebrow">PICK YOUR NEXT CHAPTER</span></div><nav class="explorer-links" aria-label="Portfolio chapters">
+  <a href="#about"><span>About me</span><small>Who I am and why I build</small></a>
+  <a href="#journey"><span>The journey</span><small>What I’ve learned and the tools I use</small></a>
+  <a href="#stats"><span>On GitHub</span><small>Repositories and experiments</small></a>
+  <a href="#work"><span>Selected work</span><small>Projects and source code</small></a>
+  <a href="#hire"><span>Work together</span><small>Internships and collaboration</small></a>
+</nav></div><div class="explorer-bottom"><span>Bengaluru, India</span><a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener">LinkedIn</a></div></dialog>
+<main id="main-content" tabindex="-1">
+<section id="hero" class="hero" aria-labelledby="hero-heading"><canvas id="heroField" aria-hidden="true"></canvas><div class="hero-visual" aria-hidden="true"><div class="hero-atmosphere"><span></span><span></span><span></span></div><svg class="hero-traces" viewBox="0 0 800 700" fill="none"><path class="hero-trace-line" pathLength="1" d="M40 570H220L290 500V360L390 260H680M120 620H300L370 550H700M510 95H680V190"/><path class="hero-trace-ticks" d="M220 557V583M287 487L303 503M377 248L393 264M667 82L693 108M507 82V108"/><path class="hero-trace-node" d="M284 360L290 354L296 360L290 366ZM384 260L390 254L396 260L390 266ZM674 190L680 184L686 190L680 196Z"/></svg></div><div class="hero-inner"><div class="hero-copy"><h1 id="hero-heading"><span>SHIVANSHU</span><span>SHUKLA<span class="hero-dot">.</span></span></h1><div class="hero-portrait-plane" aria-hidden="true"><div class="portrait-hover-scene"><canvas class="portrait-light-trails"></canvas><img class="hero-portrait" src="./assets/images/shivanshu-hero-no-wristband.png" width="1078" height="1459" alt="" fetchpriority="high" decoding="async"/></div></div><div class="hero-caption-row"><p class="hero-intro">A curious mind.<br/><em>A builder by practice.</em></p><div class="hero-caption-end"><a href="#work" class="text-link hero-work-link">Explore my work <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-flow-art" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><defs><linearGradient id="heroFlowInk" x1="25" y1="240" x2="330" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#eee2c6" stop-opacity="0"/><stop offset=".38" stop-color="#c3c3c3" stop-opacity=".35"/><stop offset=".65" stop-color="#f2f2f2" stop-opacity=".7"/><stop offset="1" stop-color="#eee2c6" stop-opacity="0"/></linearGradient></defs><g class="hero-flow-lines"><path class="hero-flow-strand" style="--strand:0" pathLength="1" d="M15 205C65 260 100 55 177 110S258 245 345 55"/><path class="hero-flow-strand" style="--strand:1" pathLength="1" d="M18 208C67 256 104 60 179 113S260 240 343 59"/><path class="hero-flow-strand" style="--strand:2" pathLength="1" d="M21 211C69 252 108 65 181 116S262 235 341 63"/><path class="hero-flow-strand" style="--strand:3" pathLength="1" d="M24 214C71 248 112 70 183 119S264 230 339 67"/><path class="hero-flow-strand" style="--strand:4" pathLength="1" d="M27 217C73 244 116 75 185 122S266 225 337 71"/><path class="hero-flow-strand" style="--strand:5" pathLength="1" d="M30 220C75 240 120 80 187 125S268 220 335 75"/><path class="hero-flow-strand" style="--strand:6" pathLength="1" d="M33 223C77 236 124 85 189 128S270 215 333 79"/><path class="hero-flow-strand" style="--strand:7" pathLength="1" d="M36 226C79 232 128 90 191 131S272 210 331 83"/><path class="hero-flow-strand" style="--strand:8" pathLength="1" d="M39 229C81 228 132 95 193 134S274 205 329 87"/><path class="hero-flow-strand" style="--strand:9" pathLength="1" d="M42 232C83 224 136 100 195 137S276 200 327 91"/><path class="hero-flow-strand" style="--strand:10" pathLength="1" d="M45 235C85 220 140 105 197 140S278 195 325 95"/><path class="hero-flow-strand" style="--strand:11" pathLength="1" d="M48 238C87 216 144 110 199 143S280 190 323 99"/></g><g class="hero-flow-dust"><circle style="--dust:0" cx="35" cy="40" r="1.4"/><circle style="--dust:1" cx="82" cy="101" r="0.8"/><circle style="--dust:2" cx="129" cy="162" r="0.8"/><circle style="--dust:3" cx="176" cy="223" r="1.4"/><circle style="--dust:4" cx="223" cy="79" r="0.8"/><circle style="--dust:5" cx="270" cy="140" r="0.8"/><circle style="--dust:6" cx="317" cy="201" r="1.4"/><circle style="--dust:7" cx="79" cy="57" r="0.8"/><circle style="--dust:8" cx="126" cy="118" r="0.8"/><circle style="--dust:9" cx="173" cy="179" r="1.4"/><circle style="--dust:10" cx="220" cy="240" r="0.8"/><circle style="--dust:11" cx="267" cy="96" r="0.8"/></g></svg></div><div class="hero-bottom"><div class="hero-context"><span class="hero-meta-label">BASED IN</span><p>Bengaluru, India<br/>CS at PW IOI</p></div><a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div></div></section>
 
-    <!-- Fixed Mobile Header -->
-    <div class="fixed-mobile-header">
-        <div class="mobile-nav-toggle-wrap">
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">Menu</button>
-            <div class="mobile-dropdown-menu hidden" id="mobileDropdownMenu">
-                <button class="nav-anchor-btn" onclick="scrollToSection('about')">About</button>
-                <button class="nav-anchor-btn" onclick="scrollToSection('skills')">Skills</button>
-                <button class="nav-anchor-btn" onclick="scrollToSection('work')">Work</button>
-                <button class="nav-anchor-btn" onclick="scrollToSection('education')">Education</button>
-                <button class="nav-anchor-btn" onclick="scrollToSection('writing')">Writing</button>
-                <button class="nav-anchor-btn" onclick="scrollToSection('contact')">Contact</button>
-            </div>
-        </div>
-        <div class="mobile-external-links">
-            <a href="mailto:shivanshushukla2602@gmail.com" class="nav-text-link">Mail</a>
-            <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="nav-text-link">GitHub</a>
-            <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="nav-text-link">LinkedIn</a>
-        </div>
+<section class="chapter paper introduction" id="about" aria-labelledby="about-heading">
+  <div class="chapter-inner intro-layout">
+    <header class="intro-heading">
+      <p class="folio">About me</p>
+      <h2 class="chapter-title" id="about-heading">I build to <em>understand.</em></h2>
+    </header>
+    <figure class="portrait-mount">
+      <div class="intro-portrait">
+        <img loading="lazy" decoding="async" src="./assets/images/shivanshu-about-no-strap.jpg" width="1086" height="1448" alt="Shivanshu Shukla in a black shirt"/>
+      </div>
+      <figcaption>Shivanshu Shukla</figcaption>
+    </figure>
+    <div class="intro-copy">
+      <p class="chapter-lead">I’m Shivanshu, a developer who loves turning a rough idea into something people can use. I enjoy working on the details that make a website feel right, from how an interface moves to how easily someone can find what they need.</p>
+      <div class="intro-focus">
+        <h3>Current focus</h3>
+        <p>Right now, I’m getting better at React and learning how to build the systems behind the screen. I want to master the craft and become an engineer who can take an idea from the first sketch to a product people rely on.</p>
+      </div>
+      <a class="intro-action" href="#work">See what I’ve built <span aria-hidden="true">↘</span></a>
     </div>
+  </div>
+</section>
 
-    <!-- Fixed Desktop Header (Top-Right) -->
-    <div class="fixed-top-header">
-        <div class="header-links-row">
-            <a href="mailto:shivanshushukla2602@gmail.com" class="nav-text-link">Mail</a>
-            <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="nav-text-link">GitHub</a>
-            <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="nav-text-link">LinkedIn</a>
+<section id="journey" class="chapter journal" aria-labelledby="journey-heading">
+  <span class="journey-anchor" id="skills" aria-hidden="true"></span>
+  <div class="chapter-inner">
+    <header class="journey-heading">
+      <p class="folio">The learning curve</p>
+      <h2 class="story-title" id="journey-heading">It began with <em>a blank screen.</em></h2>
+    </header>
+    <div class="journey-experience">
+      <div class="journey-scene" aria-hidden="true">
+        <div class="journey-art">
+          <canvas class="journey-visual journey-visual--foundations"></canvas>
+          <canvas class="journey-visual journey-visual--web"></canvas>
+          <canvas class="journey-visual journey-visual--data"></canvas>
+          <canvas class="journey-visual journey-visual--python"></canvas>
+          <canvas class="journey-visual journey-visual--spring"></canvas>
         </div>
+      </div>
+      <ol class="journal-track">
+        <li class="journal-entry">
+          <span class="journey-tag">Programming fundamentals</span>
+          <h3>Breaking down a problem</h3>
+          <p>Learning C, C++, and Java taught me to break a problem into steps. Data structures and algorithms helped me think about which steps to take and how to organise the data.</p>
+          <ul class="journey-skills" aria-label="Skills"><li>C</li><li>C++</li><li>Java</li><li>DSA</li></ul>
+          <dl class="journey-practice"><div><dt>Coding practice</dt><dd>LeetCode, Codeforces, GeeksforGeeks, and HackerRank.</dd></div></dl>
+        </li>
+        <li class="journal-entry">
+          <span class="journey-tag">Web development</span>
+          <h3>Building for the browser</h3>
+          <p>I learned to structure a page with HTML and make it work across screen sizes with CSS and Bootstrap. JavaScript let me add interactions to those layouts.</p>
+          <ul class="journey-skills" aria-label="Skills"><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>JavaScript</li></ul>
+          <dl class="journey-practice"><div><dt>In my projects</dt><dd>React for interfaces, and Pyodide and WebAssembly for running Python in the browser.</dd></div></dl>
+        </li>
+        <li class="journal-entry">
+          <span class="journey-tag">Working with data</span>
+          <h3>Connecting Java to data</h3>
+          <p>I learned to write queries in MySQL and run them from Java with JDBC. Hibernate showed me how Java objects map to the tables where their data is stored.</p>
+          <ul class="journey-skills" aria-label="Skills"><li>MySQL</li><li>JDBC</li><li>Hibernate</li></ul>
+          <dl class="journey-practice"><div><dt>On the workbench</dt><dd>Relational queries and object-relational mapping (ORM).</dd></div></dl>
+        </li>
+        <li class="journal-entry">
+          <span class="journey-tag">Currently learning</span>
+          <h3 id="journey-current">Practising Python</h3>
+          <p>I’m writing small Python programs and revisiting familiar problems to get comfortable with the language.</p>
+          <ul class="journey-skills" aria-label="Currently learning"><li>Python</li></ul>
+        </li>
+        <li class="journal-entry">
+          <span class="journey-tag">Currently learning</span>
+          <h3 id="journey-spring">Building on Java</h3>
+          <p>I’m learning how Spring wires together a Java application and how Spring Boot helps me configure and run it.</p>
+          <ul class="journey-skills" aria-label="Currently learning"><li>Spring</li><li>Spring Boot</li></ul>
+          <dl class="journey-practice"><div><dt>On the workbench</dt><dd>Maven, Servlets, and version control with Git and GitHub.</dd></div><div><dt>Further down the road</dt><dd>Node.js and system design.</dd></div></dl>
+        </li>
+      </ol>
     </div>
+  </div>
+</section>
 
-    <!-- Fixed Desktop Sticky Vertical Navigation (Bottom-Right) -->
-    <nav class="fixed-vertical-nav" aria-label="Section Navigation">
-        <div class="vertical-nav-inner">
-            <button class="nav-anchor-btn" data-target="about" onclick="scrollToSection('about')">About</button>
-            <button class="nav-anchor-btn" data-target="skills" onclick="scrollToSection('skills')">Skills</button>
-            <button class="nav-anchor-btn" data-target="work" onclick="scrollToSection('work')">Work</button>
-            <button class="nav-anchor-btn" data-target="education" onclick="scrollToSection('education')">Education</button>
-            <button class="nav-anchor-btn" data-target="writing" onclick="scrollToSection('writing')">Writing</button>
-            <button class="nav-anchor-btn" data-target="contact" onclick="scrollToSection('contact')">Contact</button>
+<section class="chapter github-teaser" id="stats" aria-labelledby="stats-heading">
+  <div class="chapter-inner">
+    <header class="github-teaser-heading">
+      <p class="folio github-teaser-eyebrow">On GitHub</p>
+      <h2 class="story-title" id="stats-heading">The work <em>between commits.</em></h2>
+    </header>
+    <div class="github-teaser-story">
+      <div class="github-teaser-stage" aria-hidden="true">
+        <div class="github-teaser-light"></div>
+        <canvas class="github-teaser-canvas"></canvas>
+      </div>
+      <div class="github-teaser-copy">
+        <ol class="github-teaser-beats">
+          <li>
+            <h3 class="github-teaser-stat"><strong>17</strong> Public repositories</h3>
+            <p>Practice, experiments, and the work in progress.</p>
+          </li>
+          <li>
+            <h3 class="github-teaser-stat"><strong>5</strong> Featured projects</h3>
+            <p>A closer look at what I built and why.</p>
+          </li>
+        </ol>
+        <div class="github-teaser-finale">
+          <p class="github-teaser-statement">The finished work shows where I landed. <span>The commits show how I got there.</span></p>
+          <div class="github-teaser-links">
+            <a class="github-teaser-primary" href="#work">See what I built</a>
+            <a class="github-teaser-secondary" href="https://github.com/shivanshushukla2602-hash?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories on GitHub</a>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="chapter work-showcase" aria-labelledby="work-heading">
+  <div class="chapter-inner">
+    <header class="work-heading">
+      <p class="folio" id="project-index-heading">Projects &amp; source code</p>
+      <h2 id="work-heading">Selected <em>work.</em></h2>
+    </header>
+    <div class="work-gallery">
+      <div class="work-stage" aria-hidden="true">
+        <div class="work-stage-volume">
+          <div class="work-stage-halo"></div>
+          <div class="work-stage-floor"><i></i><i></i><i></i></div>
+          <div class="work-stage-screens"></div>
+        </div>
+        <div class="work-stage-caption">
+          <span class="work-stage-name"></span>
+          <div class="work-stage-track"><i></i></div>
+        </div>
+      </div>
+      <div class="work-scenes">
+      <article class="work-scene" id="project-pycosmos" aria-labelledby="project-pycosmos-heading">
+        <div class="work-visual">
+          <figure class="work-screen">
+            <div class="work-screen-edge" aria-hidden="true"></div>
+            <div class="work-screen-face"><img src="./assets/images/pycosmos-project.webp" alt="PyCosmos project interface" width="1280" height="800" loading="lazy" decoding="async"/></div>
+          </figure>
+        </div>
+        <div class="work-copy">
+          <p class="work-context">Personal platform</p>
+          <h3 id="project-pycosmos-heading">PyCosmos</h3>
+          <p class="work-description">A Python learning platform with a roadmap, quizzes, and an in-browser coding playground.</p>
+          <p class="work-reason">To bring Python learning and practice into one place.</p>
+          <ul class="work-tags" aria-label="Technologies"><li>React</li><li>JavaScript</li><li>WebAssembly</li></ul>
+          <div class="work-links"><a class="work-link" href="https://github.com/shivanshushukla2602-hash/PyCosmos" target="_blank" rel="noopener noreferrer">Source code</a><a class="work-link work-link--primary" href="https://pycosmos.vercel.app" target="_blank" rel="noopener noreferrer">Live platform</a></div>
+        </div>
+      </article>
+      <article class="work-scene" id="project-sevarecover" aria-labelledby="project-sevarecover-heading">
+        <div class="work-visual">
+          <figure class="work-screen">
+            <div class="work-screen-edge" aria-hidden="true"></div>
+            <div class="work-screen-face"><img src="./assets/images/sevarecover-project.webp" alt="SevaRecover project interface" width="1280" height="800" loading="lazy" decoding="async"/></div>
+          </figure>
+        </div>
+        <div class="work-copy">
+          <p class="work-context">Amazon Buildathon</p>
+          <h3 id="project-sevarecover-heading">SevaRecover</h3>
+          <p class="work-description">A public-service recovery concept that explains rejected applications and suggests evidence-backed next steps.</p>
+          <p class="work-reason">To make rejection reasons and recovery steps easier to understand.</p>
+          <ul class="work-tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Python</li><li>AWS</li></ul>
+          <div class="work-links"><a class="work-link" href="https://github.com/shivanshushukla2602-hash/SevaRecover" target="_blank" rel="noopener noreferrer">Source code</a><a class="work-link work-link--primary" href="clones/sevarecover/index.html?theme=light" data-preview="clones/sevarecover/index.html?theme=light" data-preview-title="SevaRecover">Explore demo</a></div>
+        </div>
+      </article>
+      <article class="work-scene" id="project-innovatex" aria-labelledby="project-innovatex-heading">
+        <div class="work-visual">
+          <figure class="work-screen">
+            <div class="work-screen-edge" aria-hidden="true"></div>
+            <div class="work-screen-face"><img src="./assets/images/innovatex-project.png" alt="InnovateX project interface" width="1280" height="800" loading="lazy" decoding="async"/></div>
+          </figure>
+        </div>
+        <div class="work-copy">
+          <p class="work-context">End-semester project</p>
+          <h3 id="project-innovatex-heading">InnovateX</h3>
+          <p class="work-description">A team portfolio bringing member profiles, shared work, and contact details into one responsive website.</p>
+          <p class="work-reason">To give our team and its work a shared home on the web.</p>
+          <ul class="work-tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul>
+          <div class="work-links"><a class="work-link" href="https://github.com/shivanshushukla2602-hash/InnovateX" target="_blank" rel="noopener noreferrer">Source code</a></div>
+        </div>
+      </article>
+      <article class="work-scene" id="project-spendwise" aria-labelledby="project-spendwise-heading">
+        <div class="work-visual">
+          <figure class="work-screen">
+            <div class="work-screen-edge" aria-hidden="true"></div>
+            <div class="work-screen-face"><img src="./assets/images/spendwise-project.png" alt="SpendWise project interface" width="1280" height="800" loading="lazy" decoding="async"/></div>
+          </figure>
+        </div>
+        <div class="work-copy">
+          <p class="work-context">End-semester project</p>
+          <h3 id="project-spendwise-heading">SpendWise</h3>
+          <p class="work-description">A personal-finance dashboard interface for balances, budgets, analytics, and transaction history.</p>
+          <p class="work-reason">To explore a clearer way to present everyday money information.</p>
+          <ul class="work-tags" aria-label="Technologies"><li>HTML</li><li>CSS</li></ul>
+          <div class="work-links"><a class="work-link" href="https://github.com/shivanshushukla2602-hash/SpendWise-old" target="_blank" rel="noopener noreferrer">Source code</a></div>
+        </div>
+      </article>
+      <article class="work-scene" id="project-bus-reservation" aria-labelledby="project-bus-reservation-heading">
+        <div class="work-visual">
+          <figure class="work-screen">
+            <div class="work-screen-edge" aria-hidden="true"></div>
+            <div class="work-screen-face"><img src="./assets/images/bus-reservation-project.png" alt="Bus Reservation System project interface" width="1280" height="800" loading="lazy" decoding="async"/></div>
+          </figure>
+        </div>
+        <div class="work-copy">
+          <p class="work-context">End-semester project</p>
+          <h3 id="project-bus-reservation-heading">Bus Reservation System</h3>
+          <p class="work-description">A database-backed booking system for seat availability, passenger records, and ticket transactions.</p>
+          <p class="work-reason">To connect a booking interface to a relational database and practise transaction consistency.</p>
+          <ul class="work-tags" aria-label="Technologies"><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul>
+          <div class="work-links"><a class="work-link" href="https://github.com/shivanshushukla2602-hash/Bus-Reservation-System" target="_blank" rel="noopener noreferrer">Source code</a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter invitation" id="hire" aria-labelledby="hire-heading">
+  <span id="contact" class="hire-contact-anchor" aria-hidden="true"></span>
+  <div class="chapter-inner invite-layout">
+    <p class="folio">Internships &amp; collaboration</p>
+    <h2 id="hire-heading">
+      <span class="invite-title-line"><span>Let’s build</span></span>
+      <span class="invite-title-line"><em>together.</em></span>
+    </h2>
+    <div class="invite-details">
+      <p class="chapter-lead">I’m looking for an internship or collaboration where I can build web interfaces and work on Java services. If you have a role, a project, or a question in mind, I’d like to hear from you.</p>
+      <a class="solid-action" id="contactForm" data-open-mail href="mailto:shivanshushukla2602@gmail.com">Tell me what you have in mind <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="chapter channels" id="connect" aria-labelledby="follow-heading">
+  <div class="chapter-inner connect-invitation">
+    <header class="connect-heading">
+      <p class="folio">Something on your mind?</p>
+      <h2 id="follow-heading">
+        <span>Let’s make</span>
+        <em>the next</em>
+        <span>thing.</span>
+      </h2>
+    </header>
+    <div class="connect-stage">
+      <div class="connect-stationery">
+        <div class="connect-envelope-back" aria-hidden="true"></div>
+        <div class="connect-envelope-lid" aria-hidden="true"></div>
+        <div class="connect-letter" aria-hidden="true">
+          <p>Shivanshu Shukla</p>
+          <p class="connect-letter-title">Let’s <em>connect.</em></p>
+        </div>
+        <div class="connect-envelope-pocket" aria-hidden="true"></div>
+        <div class="connect-envelope-seal" aria-hidden="true"><span>S</span></div>
+      </div>
+    </div>
+    <p class="connect-intro">An internship. A collaboration. A good idea.</p>
+    <a class="connect-email" id="emailCard" href="#contactForm">Write me a note</a>
+    <nav class="connect-profiles" aria-label="Social profiles">
+      <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </nav>
+  </div>
+</section>
 
-    <!-- Main Content Container -->
-    <main>
-        <!-- Hero Section -->
-        <section id="hero">
-            <div class="hero-bg-container">
-                <img src="./assets/images/shivanshu-hero-editorial.jpg" alt="Shivanshu Shukla - Frontend Architect & Systems Builder" class="hero-editorial-img">
-                <div class="hero-overlay"></div>
-            </div>
-            <div class="hero-content-wrapper">
-                <div class="hero-text-box">
-                    <h1 class="hero-title-stack">
-                        <span class="hero-title-line">SHIVANSHU</span>
-                        <span class="hero-title-line">SHUKLA</span>
-                        <span class="hero-title-line">DEVELOPER</span>
-                    </h1>
-                    <p class="hero-bio-copy">
-                        Frontend engineer and systems builder in Bengaluru, architecting client-side performance, WebAssembly execution environments, and high-fidelity interactive user experiences.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section-padding bg-pitch">
-            <div class="max-w-7xl">
-                <!-- Section Meta Label -->
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">About Shivanshu</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <!-- Block 1: 2-Column Grid (Image Left, Narrative Right) -->
-                <div class="editorial-grid-2col reveal-fade-up">
-                    <div>
-                        <div class="editorial-img-wrap">
-                            <img src="./assets/images/editorial-workspace-1.jpg" alt="Engineering Studio & Architecture Desk" class="editorial-img">
-                        </div>
-                        <p class="editorial-caption">BENGALURU / INDIA — SYSTEMS & PERFORMANCE</p>
-                    </div>
-                    <div class="grid-content-centered">
-                        <p class="editorial-p-large">
-                            Dedicated to building deterministic, high-performance web runtimes and complex client-side applications. With a solid foundation in computer science and client-side engineering, Shivanshu focuses on bridging computational efficiency with fluid, responsive user interfaces.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Block 2: Iconic Large Display Pull Quote -->
-                <div class="quote-display-block reveal-fade-up">
-                    <h2 class="quote-heading">
-                        "ARCHITECTING PRODUCTION-GRADE<br>
-                        <span class="quote-highlight">HIGH PERFORMANCE SYSTEMS</span><br>
-                        AND CLIENT RUNTIMES AT SCALE."
-                    </h2>
-                    <p class="quote-sublabel">
-                        CORE ENGINEERING PHILOSOPHY<br>
-                        SYSTEM ARCHITECTURE & UI ENGINES
-                    </p>
-                </div>
-
-                <!-- Block 3: 2-Column Grid Reversed (Narrative Left, Image Right) -->
-                <div class="editorial-grid-2col reveal-fade-up">
-                    <div class="grid-content-centered editorial-text-right">
-                        <p class="editorial-p-large">
-                            From executing isolated client-side Python kernels via WebAssembly to reverse-engineering commercial streaming platforms and enterprise e-commerce checkouts, every line of code is measured for sub-millisecond execution, minimal memory overhead, and seamless accessibility.
-                        </p>
-                    </div>
-                    <div>
-                        <div class="editorial-img-wrap">
-                            <img src="./assets/images/editorial-tech-1.jpg" alt="Runtime Code Systems Architecture" class="editorial-img">
-                        </div>
-                        <p class="editorial-caption">FULL-STACK WEB & RUNTIME ARCHITECTURES</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section-padding bg-subtle">
-            <div class="max-w-7xl">
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">Expertise</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">SKILLS</h2>
-
-                <div class="skills-grid reveal-fade-up">
-                    <div class="skill-row">
-                        <span class="skill-title">Frontend Engineering & Architecture</span>
-                        <span class="skill-tag-micro">React 19 / TS / Next.js</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Web Performance & Runtime Profiling</span>
-                        <span class="skill-tag-micro">Core Web Vitals / 60FPS</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">WebAssembly & In-Browser Execution</span>
-                        <span class="skill-tag-micro">Pyodide / Web Workers</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Interactive 3D & Graphics Engineering</span>
-                        <span class="skill-tag-micro">Three.js / Canvas 2D</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Full-Stack Systems & Network Pipelines</span>
-                        <span class="skill-tag-micro">Node.js / REST / WebSockets</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Reactive State Machines & Data Architecture</span>
-                        <span class="skill-tag-micro">Redux / Zustand / Streams</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Modern Tooling & Production Toolchains</span>
-                        <span class="skill-tag-micro">Vite / Rollup / Git CI</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-title">Browser Engine Internals & DOM Pipelines</span>
-                        <span class="skill-tag-micro">Event Loop / Compositing</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Work / Projects Section -->
-        <section id="work" class="section-padding bg-pitch">
-            <div class="max-w-7xl">
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">Career & Builds</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">
-                    WORK &amp;<br>PROJECTS
-                </h2>
-
-                <div class="work-articles-list">
-                    <!-- Project 01: YouTube High-Fidelity Client -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">YouTube High-Fidelity Client</h3>
-                                <p class="work-project-company">Custom HTML5 Video Engine &amp; Infinite Feed Architecture</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/youtube.html', 'YouTube High-Fidelity Client', 'https://shivanshu.dev/clones/youtube')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/youtube.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2024 — LIVE ENGINE</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    Production-grade recreation of YouTube's streaming platform. Implements custom HTML5 playback controls, memory-optimized infinite scroll virtualization, real-time channel search querying, and adaptive responsive grid layouts.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">JavaScript ES6+</span>
-                                    <span class="skill-pill">HTML5 Video API</span>
-                                    <span class="skill-pill">Virtual Scrolling</span>
-                                    <span class="skill-pill">CSS Grid</span>
-                                    <span class="skill-pill">Responsive Design</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/yt-landing-page.png" alt="YouTube Client Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-
-                    <!-- Project 02: Flipkart E-Commerce Platform -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">Flipkart E-Commerce Ecosystem</h3>
-                                <p class="work-project-company">High-Throughput E-Commerce Platform &amp; Cart State Machine</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/flipkart.html', 'Flipkart E-Commerce Ecosystem', 'https://shivanshu.dev/clones/flipkart')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/flipkart.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2024 — PRODUCTION</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    Comprehensive e-commerce platform delivering dynamic multi-facet filtering, product search ranking, localized currency calculations, persistent localStorage shopping cart state machines, and a streamlined multi-stage checkout simulator.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">State Machines</span>
-                                    <span class="skill-pill">Facet Filtering</span>
-                                    <span class="skill-pill">LocalStorage</span>
-                                    <span class="skill-pill">Performance</span>
-                                    <span class="skill-pill">BEM CSS</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/flipkart-landing-page.png" alt="Flipkart Ecosystem Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-
-                    <!-- Project 03: Starbucks Reserve Experience -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">Starbucks Reserve Experience</h3>
-                                <p class="work-project-company">Artisanal Beverage Customizer &amp; Digital Menu Visualizer</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/starbucks.html', 'Starbucks Reserve Experience', 'https://shivanshu.dev/clones/starbucks')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/starbucks.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2024 — INTERACTIVE</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    High-touch artisanal ordering experience for Starbucks Reserve. Engineered interactive size/flavor customizations with live nutritional and pricing updates, kinetic micro-interactions, and a sleek cart drawer transition system.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">Micro-Animations</span>
-                                    <span class="skill-pill">UI Engineering</span>
-                                    <span class="skill-pill">Modular JS</span>
-                                    <span class="skill-pill">Accessibility</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/starbucks-landing-page.png" alt="Starbucks Experience Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-
-                    <!-- Project 04: Amazon MX Player Platform -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">Amazon MX Player Platform</h3>
-                                <p class="work-project-company">VOD Streaming Engine &amp; Touch-Friendly Media Shelf</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/mxplayer.html', 'Amazon MX Player Platform', 'https://shivanshu.dev/clones/mxplayer')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/mxplayer.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2024 — STREAMING</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    OTT streaming platform frontend replicating MX Player's media catalogs. Featuring hardware-accelerated carousel interactions, responsive video stream overlays, categorized genre navigation, and zero-jank frame rendering.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">Media Streaming</span>
-                                    <span class="skill-pill">Touch Gestures</span>
-                                    <span class="skill-pill">Hardware Acceleration</span>
-                                    <span class="skill-pill">HTML5 Video</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/MX Player-landing-page.png" alt="MX Player Platform Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-
-                    <!-- Project 05: PyCosmos - In-Browser Python IDE -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">PyCosmos — In-Browser Python IDE</h3>
-                                <p class="work-project-company">WebAssembly Python Compiler &amp; Virtual Execution Sandbox</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/pycosmos.html', 'PyCosmos WebAssembly IDE', 'https://shivanshu.dev/clones/pycosmos')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/pycosmos.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2025 — WEBASSEMBLY</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    Zero-server in-browser development environment compiling and running Python code directly inside browser threads via WebAssembly (Pyodide). Incorporates virtual file systems, real-time stdout/stderr capture, and syntax highlighting.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">WebAssembly (WASM)</span>
-                                    <span class="skill-pill">Pyodide</span>
-                                    <span class="skill-pill">Web Workers</span>
-                                    <span class="skill-pill">Monaco Engine</span>
-                                    <span class="skill-pill">Virtual FS</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/pycosmos-landing-page.png" alt="PyCosmos IDE Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-
-                    <!-- Project 06: SevaRecover Disaster Relief Engine -->
-                    <article class="work-article-row reveal-fade-up">
-                        <div class="work-grid-12">
-                            <div class="work-col-meta">
-                                <h3 class="work-project-title">SevaRecover — Crisis Relief Engine</h3>
-                                <p class="work-project-company">Humanitarian Logistics &amp; Real-Time Resource Coordination</p>
-                                <div class="project-actions-dock">
-                                    <button class="btn-editorial-action btn-primary-action" onclick="openCloneModal('clones/sevarecover.html', 'SevaRecover Crisis Relief Engine', 'https://shivanshu.dev/clones/sevarecover')">
-                                        <i class="bi bi-play-fill"></i> Play In Frame
-                                    </button>
-                                    <a href="clones/sevarecover.html" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
-                                    </a>
-                                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="btn-editorial-action">
-                                        <i class="bi bi-github"></i> Code
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="work-col-period">
-                                <p class="work-period-text">2025 — RELIEF PLATFORM</p>
-                            </div>
-                            <div class="work-col-details">
-                                <p class="work-project-desc">
-                                    Disaster response coordination system featuring geospatial resource mapping, automated supply-demand allocation, verified volunteer mobilization alerts, and offline-first data caching for low-connectivity relief zones.
-                                </p>
-                                <div class="skill-pills-wrap">
-                                    <span class="skill-pill">Leaflet GIS</span>
-                                    <span class="skill-pill">Geolocation APIs</span>
-                                    <span class="skill-pill">Event-Driven Arch</span>
-                                    <span class="skill-pill">Service Workers</span>
-                                    <span class="skill-pill">PWA</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-preview-wrap">
-                            <img src="./assets/images/sevarecover-landing-page.png" alt="SevaRecover Platform Screenshot" class="project-preview-img">
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="section-padding bg-subtle">
-            <div class="max-w-7xl">
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">Background</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">EDUCATION</h2>
-
-                <div class="education-items-space">
-                    <!-- Education Item 1 -->
-                    <div class="editorial-grid-2col reveal-fade-up">
-                        <div>
-                            <div class="editorial-img-wrap">
-                                <img src="./assets/images/editorial-campus-1.jpg" alt="CMRIT Engineering Campus" class="editorial-img">
-                            </div>
-                            <p class="editorial-caption">CMRIT — BENGALURU / INDIA</p>
-                        </div>
-                        <div class="grid-content-centered">
-                            <div>
-                                <h3 class="edu-title">Bachelor of Technology — Computer Science &amp; Engineering</h3>
-                                <p class="edu-desc">
-                                    CMR Institute of Technology / Visvesvaraya Technological University (VTU), Bengaluru. Rigorous curriculum covering Algorithms, Data Structures, Operating Systems, Computer Architecture, Database Management Systems, and Advanced Web Engineering. Focus on high-throughput client computing and performance.
-                                </p>
-                                <p class="edu-period">2022 — 2026</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Education Item 2 -->
-                    <div class="editorial-grid-2col reveal-fade-up">
-                        <div class="grid-content-centered">
-                            <div>
-                                <h3 class="edu-title">Higher Secondary &amp; Computing Foundations</h3>
-                                <p class="edu-desc">
-                                    Central Board of Secondary Education (CBSE). Focused academic preparation in Mathematics, Physics, and Foundational Computer Science. Built early expertise in algorithms, computational logic, and procedural programming.
-                                </p>
-                                <p class="edu-period">2020 — 2022</p>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="editorial-img-wrap">
-                                <img src="./assets/images/editorial-lab-1.jpg" alt="Computer Architecture & Science Lab" class="editorial-img">
-                            </div>
-                            <p class="editorial-caption">FOUNDATIONAL SCIENCES &amp; COMPUTATION</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Writing Section -->
-        <section id="writing" class="section-padding bg-pitch">
-            <div class="max-w-7xl">
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">Systems Essays &amp; Notes</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <h2 class="font-display text-section reveal-fade-up" style="margin-bottom: 4rem;">WRITING</h2>
-
-                <div class="reveal-fade-up">
-                    <a href="#work" class="writing-row">
-                        <div class="writing-flex">
-                            <div>
-                                <h3 class="writing-title">Architecting In-Browser Python Runtimes using WebAssembly</h3>
-                                <p class="writing-meta">Systems Engineering &amp; Client Virtualization</p>
-                            </div>
-                            <span class="writing-year">2025</span>
-                        </div>
-                    </a>
-
-                    <a href="#work" class="writing-row">
-                        <div class="writing-flex">
-                            <div>
-                                <h3 class="writing-title">Optimizing Next-Gen Client Applications for 60fps Smoothness</h3>
-                                <p class="writing-meta">Critical Rendering Path &amp; Compositor Threads</p>
-                            </div>
-                            <span class="writing-year">2024</span>
-                        </div>
-                    </a>
-
-                    <a href="#work" class="writing-row">
-                        <div class="writing-flex">
-                            <div>
-                                <h3 class="writing-title">State Isolation Patterns in Scalable Component Trees</h3>
-                                <p class="writing-meta">Reactive Architectures &amp; Predictable State Machines</p>
-                            </div>
-                            <span class="writing-year">2024</span>
-                        </div>
-                    </a>
-
-                    <a href="#work" class="writing-row">
-                        <div class="writing-flex">
-                            <div>
-                                <h3 class="writing-title">From DOM to Frame: A Primer on Browser Compositing</h3>
-                                <p class="writing-meta">Render Tree Construction, Paint Layers &amp; Memory</p>
-                            </div>
-                            <span class="writing-year">2023</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section-padding bg-subtle">
-            <div class="max-w-7xl">
-                <div class="section-label-wrapper reveal-fade-up">
-                    <span class="section-label">Contact</span>
-                    <div class="section-label-line"></div>
-                </div>
-
-                <h2 class="font-display text-hero reveal-fade-up" style="margin-bottom: 2rem;">
-                    GET IN TOUCH
-                </h2>
-
-                <div class="contact-divider-line reveal-fade-up"></div>
-
-                <div class="contact-quote-block reveal-fade-up">
-                    <h3 class="contact-hero-quote">
-                        AVAILABLE FOR HIGH-IMPACT<br>
-                        FRONTEND ROLES &amp;<br>
-                        SYSTEMS ENGINEERING
-                    </h3>
-                    <p class="quote-sublabel">
-                        BASED IN BENGALURU, INDIA • OPEN TO GLOBAL OPPORTUNITIES
-                    </p>
-                </div>
-
-                <div class="contact-channels-list reveal-fade-up">
-                    <a href="mailto:shivanshushukla2602@gmail.com" class="contact-link-row">
-                        <span class="contact-channel-label">Email</span>
-                        <span class="contact-channel-value">shivanshushukla2602@gmail.com</span>
-                    </a>
-                    <a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-                        <span class="contact-channel-label">GitHub</span>
-                        <span class="contact-channel-value">github.com/shivanshushukla2602-hash</span>
-                    </a>
-                    <a href="https://linkedin.com/in/shivanshu-shukla-09a373377" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-                        <span class="contact-channel-label">LinkedIn</span>
-                        <span class="contact-channel-value">linkedin.com/in/shivanshu-shukla-09a373377</span>
-                    </a>
-                    <div class="contact-link-row" style="cursor: default;">
-                        <span class="contact-channel-label">Location</span>
-                        <span class="contact-channel-value">Bengaluru, Karnataka, India</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="max-w-7xl">
-            <div class="footer-inner-flex">
-                <p class="footer-copyright">
-                    &copy; <span id="currentYear">2026</span> SHIVANSHU SHUKLA. ALL RIGHTS RESERVED.
-                </p>
-                <a href="#hero" class="footer-back-top">Back to Top &uarr;</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Interactive Live Clone Modal Sandbox -->
-    <div class="clone-modal-backdrop" id="cloneModal" aria-hidden="true">
-        <div class="modal-viewport-card">
-            <div class="modal-header-bar">
-                <div class="modal-header-left">
-                    <div class="modal-traffic-dots">
-                        <span class="traffic-dot close" onclick="closeCloneModal()"></span>
-                        <span class="traffic-dot min"></span>
-                        <span class="traffic-dot max"></span>
-                    </div>
-                    <span class="modal-url-pill" id="modalUrlText">https://shivanshu.dev/clones/youtube</span>
-                </div>
-                <div class="modal-header-right">
-                    <div class="device-switcher-group">
-                        <button class="device-btn active" data-width="100%" title="Desktop Viewport">
-                            <i class="bi bi-display"></i>
-                        </button>
-                        <button class="device-btn" data-width="768px" title="Tablet Viewport (768px)">
-                            <i class="bi bi-tablet"></i>
-                        </button>
-                        <button class="device-btn" data-width="390px" title="Mobile Viewport (390px)">
-                            <i class="bi bi-phone"></i>
-                        </button>
-                    </div>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-external-link-btn" id="modalExternalBtn" title="Open in New Tab">
-                        <i class="bi bi-box-arrow-up-right"></i>
-                    </a>
-                    <button class="modal-close-icon-btn" onclick="closeCloneModal()" title="Close Viewer">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body-container">
-                <iframe class="modal-iframe-frame" id="modalIframe" src="about:blank" title="Interactive Project Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-            </div>
-        </div>
+</main>
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-identity">
+      <p class="footer-name"><span>Shivanshu</span> <span class="footer-surname">Shukla</span></p>
     </div>
-
-    <!-- Toast Notification -->
-    <div class="toast-notice" id="toastNotice">Copied to clipboard!</div>
-
-    <!-- Scripts -->
-    <script src="./portfolio.js?v=editorial-lovable-v1"></script>
-</body>
-</html>
+    <div class="footer-directory">
+      <nav class="footer-explore" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#journey">Learning and toolkit</a></li>
+          <li><a href="#hire">Hire me</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-contact" aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Contact</h2>
+        <ul>
+          <li><a class="footer-email" data-open-mail href="mailto:shivanshushukla2602@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <p class="footer-location">Bengaluru, India</p>
+        <small>Shivanshu Shukla © <span id="currentYear">2026</span></small>
+        <a class="footer-top" href="#hero">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<dialog id="projectModal" class="project-modal" aria-labelledby="previewTitle"><div class="preview-shell"><header class="preview-header"><h2 id="previewTitle">Project preview</h2><div class="preview-devices" role="group" aria-label="Preview width"><button type="button" data-width="100%" aria-pressed="true">Desktop</button><button type="button" data-width="768px" aria-pressed="false">Tablet</button><button type="button" data-width="390px" aria-pressed="false">Mobile</button></div><a id="previewExternal" href="clones/sevarecover/index.html?theme=light" target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab">↗</a><button id="closePreview" type="button" aria-label="Close preview">×</button></header><p class="preview-note">Demo data · Live analysis uses the project’s backend.</p><div class="preview-body"><iframe id="previewFrame" title="SevaRecover interactive preview" src="about:blank"></iframe></div></div></dialog>
+<dialog class="mail-panel" id="mailPanel" aria-labelledby="mail-panel-title">
+  <header class="mail-panel-header">
+    <h2 id="mail-panel-title">New message</h2>
+    <div class="mail-panel-controls">
+      <button class="mail-panel-send" id="mailPanelSend" type="submit" form="mailPanelForm">Send</button>
+      <form method="dialog"><button class="mail-panel-close" aria-label="Close email composer">×</button></form>
+    </div>
+  </header>
+  <form class="mail-panel-form" id="mailPanelForm" method="post" action="/api/contact">
+    <div class="mail-panel-field">
+      <span class="mail-panel-field-name">To</span>
+      <span class="mail-panel-recipient">shivanshushukla2602@gmail.com</span>
+    </div>
+    <label class="mail-panel-field">
+      <span class="mail-panel-field-name">Reply to</span>
+      <input name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required autofocus/>
+    </label>
+    <label class="mail-panel-field">
+      <span class="mail-panel-field-name">Subject</span>
+      <input name="subject" maxlength="120" placeholder="Optional"/>
+    </label>
+    <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"/></label></div>
+    <label class="mail-panel-body"><span class="sr-only">Message</span><textarea name="message" placeholder="Write your message…" maxlength="3000" required></textarea></label>
+    <p id="mailPanelStatus" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+</body></html>

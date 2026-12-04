@@ -1,0 +1,136 @@
+/* The fields share the site's palette, with a different silhouette in each scene. */
+.motion-field {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  --light:#f8ead0;
+  --shadow:#161412;
+  --lines:#f0e2c648;
+  --layer-opacity:.26;
+  --direction:1;
+}
+#hero > .motion-field { z-index:0; }
+.chapter.paper .motion-field {
+  --light:#fffbef;
+  --shadow:#8d785b;
+  --lines:#69583b58;
+  --layer-opacity:.33;
+}
+.motion-field > i {
+  position:absolute;
+  display:block;
+  pointer-events:none;
+}
+.motion-field > i:first-child {
+  width:84%;
+  height:145%;
+  top:-23%;
+  left:14%;
+  opacity:var(--layer-opacity);
+  background:radial-gradient(ellipse at 50% 47%,var(--light),transparent 66%);
+  transform:translate3d(calc((var(--pass,.5) - .5)*65%*var(--direction)),calc((.5 - var(--pass,.5))*23%),0);
+}
+.motion-field > i:nth-child(2) {
+  width:72%;
+  height:85%;
+  opacity:.8;
+  right:-23%;
+  top:20%;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 20px,var(--lines) 21px,transparent 22px 29px);
+  mask-image:radial-gradient(ellipse,#000,transparent 70%);
+  transform:translate3d(calc((.5 - var(--pass,.5))*45%*var(--direction)),calc((.5 - var(--pass,.5))*53%),0) rotate(calc(32deg - var(--pass,.5)*68deg));
+}
+.motion-field > i:last-child {
+  inset:0 -22%;
+  opacity:.52;
+  background:linear-gradient(138deg,transparent 30%,var(--shadow) 59%,transparent 76%);
+  transform:translateX(calc((.5 - var(--pass,.5))*85%*var(--direction)));
+}
+#hero > .motion-field { --layer-opacity:.19; }
+#hero .motion-field > i:nth-child(2) {
+  width:61%;
+  right:-14%;
+  top:15%;
+  opacity:.48;
+  transform:translate3d(calc(var(--hero-x,0px)*3),calc(var(--hero-progress,0)*-32%),0) rotate(-21deg);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .motion-in-view > .motion-field > i:first-child { animation:field-drift 7s ease-in-out infinite alternate both; }
+  @keyframes field-drift {
+    from { translate:-9% 0; opacity:calc(var(--layer-opacity)*.69); }
+    to { translate:8% 4%; opacity:var(--layer-opacity); }
+  }
+
+  /* The top edge of the next chapter passes through a narrow band of light. */
+  .chapter .motion-field::after {
+    content:'';
+    position:absolute;
+    inset:0 0 auto;
+    height:clamp(12px,5vw,72px);
+    background:linear-gradient(160deg,transparent 3%,var(--lines) 53%,transparent 91%);
+    transform-origin:top;
+    transform:scaleY(calc(1.15 - var(--entry,.7)*.8));
+    opacity:calc(.9 - var(--entry,.7)*.61);
+  }
+  .motion-arrival { --slide-x:0px; --slide-y:32px; --fold:0deg; --start-opacity:.42; }
+  .motion-arrival:not(.has-arrived):not(:focus-within) { opacity:var(--start-opacity); translate:var(--slide-x) var(--slide-y); }
+  .motion-arrival.has-arrived {
+    animation:arrive-in-scene .72s cubic-bezier(.2,.75,.2,1) var(--arrival-delay,0ms) both;
+  }
+  @keyframes arrive-in-scene {
+    from { opacity:var(--start-opacity); translate:var(--slide-x) var(--slide-y); rotate:x var(--fold); }
+    to { opacity:1; translate:0 0; rotate:x 0deg; }
+  }
+  .chapter-title.has-arrived {
+    animation:chapter-heading-enter .95s cubic-bezier(.17,.77,.21,1) var(--arrival-delay,0ms) both;
+  }
+  @keyframes chapter-heading-enter {
+    from { opacity:.24; translate:0 36px; clip-path:inset(0 0 70% 0); }
+    to { opacity:1; translate:0; clip-path:inset(-8% -2% -14%); }
+  }
+  .motion-arrival:focus-within { animation:none !important; opacity:1; translate:none; }
+
+  .loader-plates { position:absolute; inset:0; pointer-events:none; }
+  .loader-plates i {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(126deg,#0e0d0b 14%,#403727 58%,#181510 78%);
+    animation:plate-highlight 1.55s ease-out both;
+  }
+  .loader-plates i:first-child { clip-path:polygon(0 0,100% 0,100% 27%,0 76%); }
+  .loader-plates i+ i { clip-path:polygon(0 76%,100% 27%,100% 100%,0 100%); animation-direction:reverse; }
+  @keyframes plate-highlight { from { opacity:.28; scale:1.18; } to { opacity:.71; scale:1; } }
+  .loader-top,.loader-bottom { position:relative; }
+  .portfolio-loader .loader-fold-assembly {
+    animation:sculpture-unfold 1.12s cubic-bezier(.19,.77,.23,1) both;
+    transform-box:view-box;
+  }
+  @keyframes sculpture-unfold {
+    from { transform:perspective(450px) rotateX(55deg) rotateY(-135deg) scale(.45); }
+    to { transform:perspective(450px) rotateX(0deg) rotateY(0deg) scale(1); }
+  }
+  .portfolio-loader.is-leaving { animation:lift-curtain 680ms cubic-bezier(.72,0,.22,1) both; }
+  @keyframes lift-curtain {
+    from { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+    to { clip-path:polygon(0 0,100% 0,100% 0,0 0); }
+  }
+  .portfolio-loader.is-leaving .loader-plates { animation:plates-part 680ms cubic-bezier(.72,0,.22,1) both; }
+  @keyframes plates-part { to { transform:translateY(-30%) skewY(8deg); opacity:.24; } }
+
+    html.is-intro-revealing #hero .hero-role,
+  html.is-intro-revealing #hero .hero-caption-row {
+    animation:hero-arrival .69s cubic-bezier(.18,.78,.23,1) both;
+  }
+  @keyframes hero-arrival { from { opacity:.24; translate:0 26px; } to { opacity:1; translate:0; } }
+}
+@media (max-width:767px) {
+  .motion-arrival { --slide-x:0px; --slide-y:24px; }
+  .motion-field > i:first-child { width:130%; left:-8%; }
+  .motion-field > i:nth-child(2) { width:110%; right:-40%; }
+}
+@media (prefers-reduced-motion:reduce), print {
+  .motion-field { display:none; }
+}

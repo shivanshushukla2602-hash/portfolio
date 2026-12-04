@@ -1,0 +1,49 @@
+{
+  "platforms": {
+    "leetcode": {
+      "solved": 82,
+      "breakdown": {
+        "easy": 38,
+        "medium": 39,
+        "hard": 5
+      },
+      "source": "https://leetcode.com/graphql/",
+      "as_of": "2026-11-21",
+      "profile": "https://leetcode.com/u/Shivanshu_19/"
+    },
+    "codeforces": {
+      "solved": 66,
+      "submissions": 122,
+      "rating_distribution": {
+        "800": 58,
+        "900": 8
+      },
+      "source": "https://codeforces.com/api/user.status?handle=shivanshu_19",
+      "as_of": "2026-11-21",
+      "profile": "https://codeforces.com/profile/shivanshu_19"
+    },
+    "gfg": {
+      "solved": 135,
+      "score": 305,
+      "source": "https://www.geeksforgeeks.org/profile/shivanshu19?tab=activity",
+      "as_of": "2026-11-21",
+      "profile": "https://www.geeksforgeeks.org/profile/shivanshu19?tab=activity"
+    },
+    "bruteforce": {
+      "solved": 191,
+      "breakdown": {
+        "easy": 112,
+        "medium": 70,
+        "hard": 9
+      },
+      "source": "https://bruteforce.pwioi.com/profile/shivanshu_19",
+      "as_of": "2026-11-21",
+      "profile": "https://bruteforce.pwioi.com/profile/shivanshu_19"
+    }
+  },
+  "github": {
+    "public_repositories": 17,
+    "followers": 4,
+    "as_of": "2026-11-21"
+  }
+}
