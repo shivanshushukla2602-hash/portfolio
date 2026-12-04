@@ -8,7 +8,7 @@
     },
     // Each pair supplies the two lighting states of a chapter.
     lighting: {
-      charcoal: ['#123c45', '#542c40'], paper: ['#efcba8', '#b2d1c5'],
+      charcoal: ['#123c45', '#542c40'], paper: ['#e5d5b9', '#f0dfc3'],
       journal: ['#163b36', '#263256'], github: ['#292752', '#493127'],
       work: ['#183441', '#482735'], cream: ['#e3c097', '#c6c9dc'],
       connect: ['#493025', '#183a42'], footer: ['#183832', '#36283d']
@@ -67,18 +67,20 @@
       const [first, last] = CONFIG.lighting[section.dataset.tone];
       scene.style.setProperty('--first-light', first);
       scene.style.setProperty('--last-light', last);
-      const sculpture = document.createElement('div');
-      sculpture.className = 'scroll-sculpture';
-      // The intersecting metal bands share a perspective origin and turn in depth.
-      for (let band = 0; band < 7; band++) {
-        const ring = document.createElement('i');
-        ring.style.setProperty('--band', band);
-        sculpture.append(ring);
+      if (['journal', 'cream', 'work', 'footer'].includes(section.dataset.tone)) {
+        const sculpture = document.createElement('div');
+        sculpture.className = 'scroll-sculpture';
+        // The angular frames share a perspective origin and turn in depth.
+        for (let band = 0; band < 7; band++) {
+          const bandElement = document.createElement('i');
+          bandElement.style.setProperty('--band', band);
+          sculpture.append(bandElement);
+        }
+        const stage = document.createElement('div');
+        stage.className = 'scroll-sculpture-stage';
+        stage.append(sculpture);
+        scene.append(stage);
       }
-      const stage = document.createElement('div');
-      stage.className = 'scroll-sculpture-stage';
-      stage.append(sculpture);
-      scene.append(stage);
       section.prepend(scene);
       return scene;
     });

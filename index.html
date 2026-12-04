@@ -45,8 +45,8 @@
 <link rel="stylesheet" href="./connect.css?v=16"/>
 <script defer src="./connect.js?v=7"></script>
 <script defer src="./connect-motion.js?v=11"></script>
-<link rel="stylesheet" href="./scroll-director.css?v=3"/>
-<script defer src="./scroll-director.js?v=3"></script>
+<link rel="stylesheet" href="./scroll-director.css?v=4"/>
+<script defer src="./scroll-director.js?v=4"></script>
 </head>
 <body>
 <div id="portfolioLoader" class="portfolio-loader" hidden aria-label="Portfolio introduction" aria-hidden="true">
@@ -71,24 +71,26 @@
 
 <section class="chapter paper introduction" id="about" aria-labelledby="about-heading" data-tone="paper">
   <div class="scroll-seam" aria-hidden="true"></div>
-  <div class="chapter-inner intro-layout">
-    <header class="intro-heading">
+  <div class="chapter-inner about-spread">
+    <header class="about-head">
       <p class="folio">About me</p>
-      <h2 class="chapter-title" id="about-heading">I build to <em>understand.</em></h2>
+      <h2 class="chapter-title" id="about-heading">I build to<br/><em>understand.</em></h2>
     </header>
-    <figure class="portrait-mount">
-      <div class="intro-portrait">
-        <img loading="lazy" decoding="async" src="./assets/images/shivanshu-about-no-strap.jpg" width="1086" height="1448" alt="Shivanshu Shukla in a black shirt"/>
+    <figure class="about-print">
+      <div class="about-negative">
+        <img loading="lazy" decoding="async" src="./assets/images/shivanshu-about-no-strap.jpg" width="1086" height="1448" alt="Shivanshu Shukla standing with his hands folded"/>
+        <div class="about-folds" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-      <figcaption>Shivanshu Shukla</figcaption>
+      <figcaption><strong>Shivanshu Shukla</strong><span>Bengaluru, India</span></figcaption>
     </figure>
-    <div class="intro-copy">
-      <p class="chapter-lead">I’m Shivanshu, a developer who loves turning a rough idea into something people can use. I enjoy working on the details that make a website feel right, from how an interface moves to how easily someone can find what they need.</p>
-      <div class="intro-focus">
+    <div class="about-story-copy">
+      <p class="about-lead">I’m Shivanshu, a developer who turns rough ideas into interfaces people can use.</p>
+      <p>I like working out the small details: how a page moves, where someone looks next, and how easily they can find what they came for.</p>
+      <div class="about-study">
         <h3>Current focus</h3>
-        <p>Right now, I’m getting better at React and learning how to build the systems behind the screen. I want to master the craft and become an engineer who can take an idea from the first sketch to a product people rely on.</p>
+        <p>I’m learning React and building Java services so I can take a project from its first sketch to a working product.</p>
       </div>
-      <a class="intro-action" href="#work">See what I’ve built <span aria-hidden="true">↘</span></a>
+      <a class="about-work-link" href="#work">See what I’ve built <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
