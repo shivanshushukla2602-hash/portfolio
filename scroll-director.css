@@ -1,0 +1,23 @@
+.scroll-seam {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--seam-height, 0px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--seam-from) 0%, transparent 100%);
+  transform-origin: top;
+}
+
+/* Place the blend above Hire’s painted sheen and below its text. */
+[data-tone="cream"] > .scroll-seam { z-index: 0; max-height: 32px; }
+[data-tone="cream"] > .chapter-inner { position: relative; z-index: 1; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-seam {
+    transform: scaleY(calc(.9 + .1 * var(--entry, 1)));
+  }
+}
+
+@media print {
+  .scroll-seam { display: none; }
+}

@@ -45,6 +45,8 @@
 <link rel="stylesheet" href="./connect.css?v=16"/>
 <script defer src="./connect.js?v=7"></script>
 <script defer src="./connect-motion.js?v=11"></script>
+<link rel="stylesheet" href="./scroll-director.css?v=1"/>
+<script defer src="./scroll-director.js?v=1"></script>
 </head>
 <body>
 <div id="portfolioLoader" class="portfolio-loader" hidden aria-label="Portfolio introduction" aria-hidden="true">
@@ -65,9 +67,10 @@
   <a href="#hire"><span>Work together</span><small>Internships and collaboration</small></a>
 </nav></div><div class="explorer-bottom"><span>Bengaluru, India</span><a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener">LinkedIn</a></div></dialog>
 <main id="main-content" tabindex="-1">
-<section id="hero" class="hero" aria-labelledby="hero-heading"><canvas id="heroField" aria-hidden="true"></canvas><div class="hero-visual" aria-hidden="true"><div class="hero-atmosphere"><span></span><span></span><span></span></div><svg class="hero-traces" viewBox="0 0 800 700" fill="none"><path class="hero-trace-line" pathLength="1" d="M40 570H220L290 500V360L390 260H680M120 620H300L370 550H700M510 95H680V190"/><path class="hero-trace-ticks" d="M220 557V583M287 487L303 503M377 248L393 264M667 82L693 108M507 82V108"/><path class="hero-trace-node" d="M284 360L290 354L296 360L290 366ZM384 260L390 254L396 260L390 266ZM674 190L680 184L686 190L680 196Z"/></svg></div><div class="hero-inner"><div class="hero-copy"><h1 id="hero-heading"><span>SHIVANSHU</span><span>SHUKLA<span class="hero-dot">.</span></span></h1><div class="hero-portrait-plane" aria-hidden="true"><div class="portrait-hover-scene"><canvas class="portrait-light-trails"></canvas><img class="hero-portrait" src="./assets/images/shivanshu-hero-no-wristband.png" width="1078" height="1459" alt="" fetchpriority="high" decoding="async"/></div></div><div class="hero-caption-row"><p class="hero-intro">A curious mind.<br/><em>A builder by practice.</em></p><div class="hero-caption-end"><a href="#work" class="text-link hero-work-link">Explore my work <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-flow-art" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><defs><linearGradient id="heroFlowInk" x1="25" y1="240" x2="330" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#eee2c6" stop-opacity="0"/><stop offset=".38" stop-color="#c3c3c3" stop-opacity=".35"/><stop offset=".65" stop-color="#f2f2f2" stop-opacity=".7"/><stop offset="1" stop-color="#eee2c6" stop-opacity="0"/></linearGradient></defs><g class="hero-flow-lines"><path class="hero-flow-strand" style="--strand:0" pathLength="1" d="M15 205C65 260 100 55 177 110S258 245 345 55"/><path class="hero-flow-strand" style="--strand:1" pathLength="1" d="M18 208C67 256 104 60 179 113S260 240 343 59"/><path class="hero-flow-strand" style="--strand:2" pathLength="1" d="M21 211C69 252 108 65 181 116S262 235 341 63"/><path class="hero-flow-strand" style="--strand:3" pathLength="1" d="M24 214C71 248 112 70 183 119S264 230 339 67"/><path class="hero-flow-strand" style="--strand:4" pathLength="1" d="M27 217C73 244 116 75 185 122S266 225 337 71"/><path class="hero-flow-strand" style="--strand:5" pathLength="1" d="M30 220C75 240 120 80 187 125S268 220 335 75"/><path class="hero-flow-strand" style="--strand:6" pathLength="1" d="M33 223C77 236 124 85 189 128S270 215 333 79"/><path class="hero-flow-strand" style="--strand:7" pathLength="1" d="M36 226C79 232 128 90 191 131S272 210 331 83"/><path class="hero-flow-strand" style="--strand:8" pathLength="1" d="M39 229C81 228 132 95 193 134S274 205 329 87"/><path class="hero-flow-strand" style="--strand:9" pathLength="1" d="M42 232C83 224 136 100 195 137S276 200 327 91"/><path class="hero-flow-strand" style="--strand:10" pathLength="1" d="M45 235C85 220 140 105 197 140S278 195 325 95"/><path class="hero-flow-strand" style="--strand:11" pathLength="1" d="M48 238C87 216 144 110 199 143S280 190 323 99"/></g><g class="hero-flow-dust"><circle style="--dust:0" cx="35" cy="40" r="1.4"/><circle style="--dust:1" cx="82" cy="101" r="0.8"/><circle style="--dust:2" cx="129" cy="162" r="0.8"/><circle style="--dust:3" cx="176" cy="223" r="1.4"/><circle style="--dust:4" cx="223" cy="79" r="0.8"/><circle style="--dust:5" cx="270" cy="140" r="0.8"/><circle style="--dust:6" cx="317" cy="201" r="1.4"/><circle style="--dust:7" cx="79" cy="57" r="0.8"/><circle style="--dust:8" cx="126" cy="118" r="0.8"/><circle style="--dust:9" cx="173" cy="179" r="1.4"/><circle style="--dust:10" cx="220" cy="240" r="0.8"/><circle style="--dust:11" cx="267" cy="96" r="0.8"/></g></svg></div><div class="hero-bottom"><div class="hero-context"><span class="hero-meta-label">BASED IN</span><p>Bengaluru, India<br/>CS at PW IOI</p></div><a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div></div></section>
+<section id="hero" class="hero" aria-labelledby="hero-heading" data-tone="charcoal"><canvas id="heroField" aria-hidden="true"></canvas><div class="hero-visual" aria-hidden="true"><div class="hero-atmosphere"><span></span><span></span><span></span></div><svg class="hero-traces" viewBox="0 0 800 700" fill="none"><path class="hero-trace-line" pathLength="1" d="M40 570H220L290 500V360L390 260H680M120 620H300L370 550H700M510 95H680V190"/><path class="hero-trace-ticks" d="M220 557V583M287 487L303 503M377 248L393 264M667 82L693 108M507 82V108"/><path class="hero-trace-node" d="M284 360L290 354L296 360L290 366ZM384 260L390 254L396 260L390 266ZM674 190L680 184L686 190L680 196Z"/></svg></div><div class="hero-inner"><div class="hero-copy"><h1 id="hero-heading"><span>SHIVANSHU</span><span>SHUKLA<span class="hero-dot">.</span></span></h1><div class="hero-portrait-plane" aria-hidden="true"><div class="portrait-hover-scene"><canvas class="portrait-light-trails"></canvas><img class="hero-portrait" src="./assets/images/shivanshu-hero-no-wristband.png" width="1078" height="1459" alt="" fetchpriority="high" decoding="async"/></div></div><div class="hero-caption-row"><p class="hero-intro">A curious mind.<br/><em>A builder by practice.</em></p><div class="hero-caption-end"><a href="#work" class="text-link hero-work-link">Explore my work <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-flow-art" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><defs><linearGradient id="heroFlowInk" x1="25" y1="240" x2="330" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#eee2c6" stop-opacity="0"/><stop offset=".38" stop-color="#c3c3c3" stop-opacity=".35"/><stop offset=".65" stop-color="#f2f2f2" stop-opacity=".7"/><stop offset="1" stop-color="#eee2c6" stop-opacity="0"/></linearGradient></defs><g class="hero-flow-lines"><path class="hero-flow-strand" style="--strand:0" pathLength="1" d="M15 205C65 260 100 55 177 110S258 245 345 55"/><path class="hero-flow-strand" style="--strand:1" pathLength="1" d="M18 208C67 256 104 60 179 113S260 240 343 59"/><path class="hero-flow-strand" style="--strand:2" pathLength="1" d="M21 211C69 252 108 65 181 116S262 235 341 63"/><path class="hero-flow-strand" style="--strand:3" pathLength="1" d="M24 214C71 248 112 70 183 119S264 230 339 67"/><path class="hero-flow-strand" style="--strand:4" pathLength="1" d="M27 217C73 244 116 75 185 122S266 225 337 71"/><path class="hero-flow-strand" style="--strand:5" pathLength="1" d="M30 220C75 240 120 80 187 125S268 220 335 75"/><path class="hero-flow-strand" style="--strand:6" pathLength="1" d="M33 223C77 236 124 85 189 128S270 215 333 79"/><path class="hero-flow-strand" style="--strand:7" pathLength="1" d="M36 226C79 232 128 90 191 131S272 210 331 83"/><path class="hero-flow-strand" style="--strand:8" pathLength="1" d="M39 229C81 228 132 95 193 134S274 205 329 87"/><path class="hero-flow-strand" style="--strand:9" pathLength="1" d="M42 232C83 224 136 100 195 137S276 200 327 91"/><path class="hero-flow-strand" style="--strand:10" pathLength="1" d="M45 235C85 220 140 105 197 140S278 195 325 95"/><path class="hero-flow-strand" style="--strand:11" pathLength="1" d="M48 238C87 216 144 110 199 143S280 190 323 99"/></g><g class="hero-flow-dust"><circle style="--dust:0" cx="35" cy="40" r="1.4"/><circle style="--dust:1" cx="82" cy="101" r="0.8"/><circle style="--dust:2" cx="129" cy="162" r="0.8"/><circle style="--dust:3" cx="176" cy="223" r="1.4"/><circle style="--dust:4" cx="223" cy="79" r="0.8"/><circle style="--dust:5" cx="270" cy="140" r="0.8"/><circle style="--dust:6" cx="317" cy="201" r="1.4"/><circle style="--dust:7" cx="79" cy="57" r="0.8"/><circle style="--dust:8" cx="126" cy="118" r="0.8"/><circle style="--dust:9" cx="173" cy="179" r="1.4"/><circle style="--dust:10" cx="220" cy="240" r="0.8"/><circle style="--dust:11" cx="267" cy="96" r="0.8"/></g></svg></div><div class="hero-bottom"><div class="hero-context"><span class="hero-meta-label">BASED IN</span><p>Bengaluru, India<br/>CS at PW IOI</p></div><a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div></div></section>
 
-<section class="chapter paper introduction" id="about" aria-labelledby="about-heading">
+<section class="chapter paper introduction" id="about" aria-labelledby="about-heading" data-tone="paper">
+  <div class="scroll-seam" aria-hidden="true"></div>
   <div class="chapter-inner intro-layout">
     <header class="intro-heading">
       <p class="folio">About me</p>
@@ -90,7 +93,8 @@
   </div>
 </section>
 
-<section id="journey" class="chapter journal" aria-labelledby="journey-heading">
+<section id="journey" class="chapter journal" aria-labelledby="journey-heading" data-tone="journal">
+  <div class="scroll-seam" aria-hidden="true"></div>
   <span class="journey-anchor" id="skills" aria-hidden="true"></span>
   <div class="chapter-inner">
     <header class="journey-heading">
@@ -147,7 +151,7 @@
   </div>
 </section>
 
-<section class="chapter github-teaser" id="stats" aria-labelledby="stats-heading">
+<section class="chapter github-teaser" id="stats" aria-labelledby="stats-heading" data-tone="github">
   <div class="chapter-inner">
     <header class="github-teaser-heading">
       <p class="folio github-teaser-eyebrow">On GitHub</p>
@@ -181,7 +185,7 @@
   </div>
 </section>
 
-<section id="work" class="chapter work-showcase" aria-labelledby="work-heading">
+<section id="work" class="chapter work-showcase" aria-labelledby="work-heading" data-tone="work">
   <div class="chapter-inner">
     <header class="work-heading">
       <p class="folio" id="project-index-heading">Projects &amp; source code</p>
@@ -285,7 +289,8 @@
   </div>
 </section>
 
-<section class="chapter invitation" id="hire" aria-labelledby="hire-heading">
+<section class="chapter invitation" id="hire" aria-labelledby="hire-heading" data-tone="cream">
+  <div class="scroll-seam" aria-hidden="true"></div>
   <span id="contact" class="hire-contact-anchor" aria-hidden="true"></span>
   <div class="chapter-inner invite-layout">
     <p class="folio">Internships &amp; collaboration</p>
@@ -300,7 +305,8 @@
   </div>
 </section>
 
-<section class="chapter channels" id="connect" aria-labelledby="follow-heading">
+<section class="chapter channels" id="connect" aria-labelledby="follow-heading" data-tone="connect">
+  <div class="scroll-seam" aria-hidden="true"></div>
   <div class="chapter-inner connect-invitation">
     <header class="connect-heading">
       <p class="folio">Something on your mind?</p>
@@ -332,7 +338,7 @@
 </section>
 
 </main>
-<footer class="site-footer" id="footer">
+<footer class="site-footer" id="footer" data-tone="footer">
   <div class="footer-inner">
     <div class="footer-identity">
       <p class="footer-name"><span>Shivanshu</span> <span class="footer-surname">Shukla</span></p>
