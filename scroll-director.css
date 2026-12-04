@@ -21,3 +21,18 @@
 @media print {
   .scroll-seam { display: none; }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-heading.has-arrived {
+    animation: chapter-heading-enter var(--heading-duration) var(--heading-easing);
+  }
+}
+
+.footer-clock {
+  display: block;
+  font: 500 12px/1.5 Manrope, sans-serif;
+  color: var(--footer-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html.js .footer-clock { min-height: 1.5em; }

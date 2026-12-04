@@ -7,7 +7,9 @@
       work: '#131310', cream: '#eee2c8', connect: '#111210', footer: '#111210'
     },
     seamHeight: 48,
-    readingLine: .5
+    readingLine: .5,
+    headingDuration: 950,
+    headingEasing: 'cubic-bezier(.17,.77,.21,1)'
   };
 
   const root = document.documentElement;
@@ -23,6 +25,33 @@
   window.portfolioScrollDirector = Object.freeze({ isPaused });
 
   function start() {
+    root.style.setProperty('--heading-duration', CONFIG.headingDuration + 'ms');
+    root.style.setProperty('--heading-easing', CONFIG.headingEasing);
+    const headings = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('has-arrived');
+        headings.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -5%' });
+    document.querySelectorAll('.scroll-heading').forEach(heading => headings.observe(heading));
+
+    const clock = document.querySelector('.footer-clock');
+    const timeFormat = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
+    });
+    let clockTimer;
+    function updateClock() {
+      clearTimeout(clockTimer);
+      if (document.hidden) return;
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = timeFormat.format(now) + ' IST';
+      clockTimer = setTimeout(updateClock, 60000 - now.getTime() % 60000);
+    }
+    document.addEventListener('visibilitychange', updateClock);
+    updateClock();
+
     let frame = 0;
     let dirty = true;
     let rebase = true;

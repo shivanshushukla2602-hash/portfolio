@@ -45,8 +45,8 @@
 <link rel="stylesheet" href="./connect.css?v=16"/>
 <script defer src="./connect.js?v=7"></script>
 <script defer src="./connect-motion.js?v=11"></script>
-<link rel="stylesheet" href="./scroll-director.css?v=1"/>
-<script defer src="./scroll-director.js?v=1"></script>
+<link rel="stylesheet" href="./scroll-director.css?v=2"/>
+<script defer src="./scroll-director.js?v=2"></script>
 </head>
 <body>
 <div id="portfolioLoader" class="portfolio-loader" hidden aria-label="Portfolio introduction" aria-hidden="true">
@@ -99,7 +99,7 @@
   <div class="chapter-inner">
     <header class="journey-heading">
       <p class="folio">The learning curve</p>
-      <h2 class="story-title" id="journey-heading">It began with <em>a blank screen.</em></h2>
+      <h2 class="story-title scroll-heading" id="journey-heading">It began with <em>a blank screen.</em></h2>
     </header>
     <div class="journey-experience">
       <div class="journey-scene" aria-hidden="true">
@@ -165,11 +165,11 @@
       <div class="github-teaser-copy">
         <ol class="github-teaser-beats">
           <li>
-            <h3 class="github-teaser-stat"><strong>17</strong> Public repositories</h3>
+            <h3 class="github-teaser-stat"><strong data-count="17">17</strong> Public repositories</h3>
             <p>Practice, experiments, and the work in progress.</p>
           </li>
           <li>
-            <h3 class="github-teaser-stat"><strong>5</strong> Featured projects</h3>
+            <h3 class="github-teaser-stat"><strong data-count="5">5</strong> Featured projects</h3>
             <p>A closer look at what I built and why.</p>
           </li>
         </ol>
@@ -189,7 +189,7 @@
   <div class="chapter-inner">
     <header class="work-heading">
       <p class="folio" id="project-index-heading">Projects &amp; source code</p>
-      <h2 id="work-heading">Selected <em>work.</em></h2>
+      <h2 class="scroll-heading" id="work-heading">Selected <em>work.</em></h2>
     </header>
     <div class="work-gallery">
       <div class="work-stage" aria-hidden="true">
@@ -310,7 +310,7 @@
   <div class="chapter-inner connect-invitation">
     <header class="connect-heading">
       <p class="folio">Something on your mind?</p>
-      <h2 id="follow-heading">
+      <h2 class="scroll-heading" id="follow-heading">
         <span>Let’s make</span>
         <em>the next</em>
         <span>thing.</span>
@@ -363,7 +363,7 @@
         </ul>
       </nav>
       <div class="footer-meta">
-        <p class="footer-location">Bengaluru, India</p>
+        <p class="footer-location">Bengaluru, India <time class="footer-clock"></time></p>
         <small>Shivanshu Shukla © <span id="currentYear">2026</span></small>
         <a class="footer-top" href="#hero">Back to top <span aria-hidden="true">↑</span></a>
       </div>
