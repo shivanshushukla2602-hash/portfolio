@@ -36,3 +36,68 @@
 }
 
 html.js .footer-clock { min-height: 1.5em; }
+
+.scroll-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  background: radial-gradient(ellipse at 85% 48%, var(--first-light), transparent 85%);
+}
+.scroll-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 3%, var(--last-light) 90%);
+  opacity: var(--light-mix, .45);
+}
+#hero > .scroll-atmosphere { z-index: 0; }
+#hire > .scroll-atmosphere { z-index: 0; }
+#hire > .scroll-seam { z-index: 1; }
+.scroll-sculpture-stage {
+  position: sticky;
+  top: 0;
+  height: min(100%, 100svh);
+  perspective: 950px;
+}
+.scroll-sculpture {
+  position: absolute;
+  right: -4%;
+  top: 20%;
+  width: clamp(175px, 34vw, 620px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateZ(-23deg) rotateX(var(--pitch, 12deg)) rotateY(var(--turn, 26deg));
+}
+.scroll-sculpture i {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: clamp(2px, .45vw, 8px) solid;
+  border-color: #fff1cb9c #a1c9c155 #253e443d #d8b48e94;
+  box-shadow: inset 0 1px 1px #fff7d579, 0 2px 3px #09131942;
+  transform: rotateY(calc(var(--band) * 25.7deg)) rotateZ(calc(var(--band) * 9deg)) scaleY(.86);
+}
+[data-tone="paper"] .scroll-sculpture, [data-tone="cream"] .scroll-sculpture { opacity: .55; }
+@media (max-width: 760px) {
+  .scroll-sculpture { right: -16%; top: 19%; opacity: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-sculpture-stage { position: relative; }
+  .scroll-atmosphere::before { opacity: .45; }
+  .scroll-sculpture { transform: rotateZ(-23deg) rotateY(26deg); }
+}
+@media print { .scroll-atmosphere { display: none; } }
+
+[data-tone="journal"] .scroll-sculpture i,
+[data-tone="cream"] .scroll-sculpture i {
+  inset: calc(5% + var(--band) * 2%);
+  border-radius: 16%;
+  transform: rotateZ(calc(var(--band) * 14deg)) translateZ(calc(var(--band) * 6px));
+}
+[data-tone="work"] .scroll-sculpture i,
+[data-tone="footer"] .scroll-sculpture i {
+  border-radius: 4%;
+  transform: rotateY(calc(var(--band) * 25.7deg)) rotateZ(45deg) scale(.78);
+}

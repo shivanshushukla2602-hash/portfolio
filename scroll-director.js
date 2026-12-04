@@ -6,6 +6,13 @@
       charcoal: '#0e0e0d', paper: '#e9e1cf', journal: '#111211', github: '#10100f',
       work: '#131310', cream: '#eee2c8', connect: '#111210', footer: '#111210'
     },
+    // Each pair supplies the two lighting states of a chapter.
+    lighting: {
+      charcoal: ['#123c45', '#542c40'], paper: ['#efcba8', '#b2d1c5'],
+      journal: ['#163b36', '#263256'], github: ['#292752', '#493127'],
+      work: ['#183441', '#482735'], cream: ['#e3c097', '#c6c9dc'],
+      connect: ['#493025', '#183a42'], footer: ['#183832', '#36283d']
+    },
     seamHeight: 48,
     readingLine: .5,
     headingDuration: 950,
@@ -52,6 +59,43 @@
     document.addEventListener('visibilitychange', updateClock);
     updateClock();
 
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const scenes = sections.map(section => {
+      const scene = document.createElement('div');
+      scene.className = 'scroll-atmosphere';
+      scene.setAttribute('aria-hidden', 'true');
+      const [first, last] = CONFIG.lighting[section.dataset.tone];
+      scene.style.setProperty('--first-light', first);
+      scene.style.setProperty('--last-light', last);
+      const sculpture = document.createElement('div');
+      sculpture.className = 'scroll-sculpture';
+      // The intersecting metal bands share a perspective origin and turn in depth.
+      for (let band = 0; band < 7; band++) {
+        const ring = document.createElement('i');
+        ring.style.setProperty('--band', band);
+        sculpture.append(ring);
+      }
+      const stage = document.createElement('div');
+      stage.className = 'scroll-sculpture-stage';
+      stage.append(sculpture);
+      scene.append(stage);
+      section.prepend(scene);
+      return scene;
+    });
+
+    function lightVisibleScenes(y) {
+      if (motionPreference.matches) return;
+      bounds.forEach(({ top, height }, i) => {
+        if (top > y + viewport || top + height < y) return;
+        const passage = clamp((y + viewport - top) / (viewport + height));
+        const distance = (y - top) / viewport;
+        const style = scenes[i].style;
+        style.setProperty('--light-mix', passage.toFixed(4));
+        style.setProperty('--turn', (distance * 87 + i * 29).toFixed(2) + 'deg');
+        style.setProperty('--pitch', (Math.sin(distance * 1.4) * 35).toFixed(2) + 'deg');
+      });
+    }
+
     let frame = 0;
     let dirty = true;
     let rebase = true;
@@ -82,6 +126,7 @@
       if (isPaused()) return;
       const y = window.scrollY;
       if (dirty) measure(y);
+      lightVisibleScenes(y);
       const velocity = rebase ? 0 : (y - previousY) / Math.max(1, now - previousTime);
       const direction = Math.sign(velocity);
       const line = y + viewport * CONFIG.readingLine;
@@ -128,6 +173,7 @@
     locks.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
     document.addEventListener('visibilitychange', syncPause);
     window.addEventListener('pageshow', () => { rebase = true; invalidate(); });
+    motionPreference.addEventListener('change', invalidate);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidate, { passive: true });
     const sizes = new ResizeObserver(invalidate);
