@@ -53,18 +53,18 @@
   position:absolute;
   inset:2px;
   border-radius:13px;
-  border:1px solid #a9926eaa;
-  background:#5a4d39;
+  border:1px solid #a5a5a5aa;
+  background:#454545;
   transform:translateZ(-12px);
   box-shadow:0 23px 46px #0009;
 }
 .work-screen-face {
   overflow:hidden;
   position:relative;
-  border:1px solid #e6d8be62;
+  border:1px solid #ffffff38;
   border-radius:13px;
   padding:clamp(4px,.65vw,9px);
-  background:linear-gradient(145deg,#635744,#25221b 45%,#332e25);
+  background:linear-gradient(145deg,#606060,#252525 45%,#343434);
   box-shadow:0 22px 55px #0007;
 }
 .work-screen-face img {
@@ -191,7 +191,7 @@
     transform:scaleX(calc(.06 + var(--stage-progress,0) * .94));
     transform-origin:left;
     background:var(--work-beige);
-    box-shadow:0 0 8px #ebd2aa66;
+    box-shadow:0 0 8px #ffffff4d;
   }
   .work-stage-ready .work-scene {
     display:flex;
@@ -297,7 +297,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .work-stage-screens .work-screen-face::after {
-    background: radial-gradient(ellipse at var(--screen-light-x, 50%) 10%, #fff5d864, transparent 66%);
+    background: radial-gradient(ellipse at var(--screen-light-x, 50%) 10%, #ffffff60, transparent 66%);
   }
   .work-scene.work-arrived .work-copy > * {
     animation: work-content-enter .68s cubic-bezier(.2,.7,.2,1) both;

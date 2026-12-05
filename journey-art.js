@@ -9,11 +9,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
   const palette = [
-    ['#78552f', '#c8a574', '#fff1d5'],
-    ['#654c35', '#c6a578', '#fff1d5'],
-    ['#55453e', '#b39b89', '#f5e9d7'],
-    ['#544035', '#b4916d', '#f4dfbb'],
-    ['#484639', '#a99c72', '#f2e6c8']
+    ['#191919', '#666666', '#e7e6e3'],
+    ['#222222', '#7e7e7e', '#e7e6e3'],
+    ['#292929', '#828282', '#f3f1ee'],
+    ['#1d1d1d', '#6c6c6c', '#eae9e6'],
+    ['#252525', '#737373', '#e9e8e5']
   ];
   let size = 0;
   let pixels = 0;
@@ -66,15 +66,15 @@
     ink.translate(178, 181);
     ink.rotate(-.19);
     const sphere = ink.createRadialGradient(-37, -42, 8, 4, 0, 105);
-    sphere.addColorStop(0, '#9a7952');
-    sphere.addColorStop(.76, '#493526');
-    sphere.addColorStop(1, '#281e17');
+    sphere.addColorStop(0, '#777777');
+    sphere.addColorStop(.76, '#363636');
+    sphere.addColorStop(1, '#191919');
     ellipse(ink, 0, 0, 87, 87);
     ink.fillStyle = sphere;
     ink.fill();
     ink.clip();
     ink.lineWidth = 2;
-    ink.strokeStyle = '#f1dbb88c';
+    ink.strokeStyle = '#e8e8e88c';
     for (const stretch of [36, 65, 86]) {
       ellipse(ink, Math.sin(progress * 2) * 10, 0, stretch, 87);
       ink.stroke();
@@ -98,7 +98,7 @@
     ink.closePath();
     ink.lineJoin = 'round';
     ink.lineWidth = 2;
-    ink.strokeStyle = '#fff1d5aa';
+    ink.strokeStyle = '#e7e6e3aa';
     ink.fillStyle = metal(ink, colors, 80, 96, 2, 0);
     ink.fill();
     ink.stroke();
@@ -121,11 +121,11 @@
       ellipse(ink, 200, y, 101, 31);
       ink.fillStyle = metal(ink, colors, 230, y + 40, 185, y - 40);
       ink.fill();
-      ink.strokeStyle = '#f5e9d78c';
+      ink.strokeStyle = '#f3f1ee8c';
       ink.lineWidth = 1.4;
       ink.stroke();
       ellipse(ink, 268, y + 29, 3, 3);
-      ink.fillStyle = '#fff0d4';
+      ink.fillStyle = '#eee';
       ink.fill();
     }
   }
@@ -148,10 +148,10 @@
       ink.lineTo(17, -62);
       ink.lineTo(-47, -62);
       ink.closePath();
-      ink.fillStyle = metal(ink, direction === 1 ? ['#715331', '#dfb77f', '#ffedc9'] : colors, -70, 15, 43, -95);
+      ink.fillStyle = metal(ink, direction === 1 ? ['#333333', '#8c8c8c', '#f3f3f3'] : colors, -70, 15, 43, -95);
       ink.fill();
       ellipse(ink, -27, -79, 5, 5);
-      ink.fillStyle = '#30241c';
+      ink.fillStyle = '#252525';
       ink.fill();
       ink.restore();
     }
@@ -191,11 +191,6 @@
     ink.setTransform(scale, 0, 0, scale, 0, 0);
     ink.clearRect(0, 0, 400, 400);
     const colors = palette[index];
-    const glow = ink.createRadialGradient(200, 200, 3, 200, 200, 180);
-    glow.addColorStop(0, colors[1] + '31');
-    glow.addColorStop(1, colors[0] + '00');
-    ink.fillStyle = glow;
-    ink.fillRect(0, 0, 400, 400);
     illustrations[index](ink, colors, 1 - (1 - progress) ** 3);
   }
 

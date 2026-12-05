@@ -13,8 +13,8 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * (3 - 2 * t);
-  const gold = '#d9b47c';
-  const cream = '#f3e4c6';
+  const highlight = '#edede9';
+  const cream = '#f6f5f1';
   const branches = [
     { start: 105, end: 242, lane: 103, label: 'feature' },
     { start: 205, end: 348, lane: 235, label: 'fix' }
@@ -72,7 +72,7 @@
     ink.fillStyle = cream;
     ink.font = '600 18px monospace';
     ink.fillText('Branching and merging', 36, 47);
-    ink.fillStyle = '#c5ae8f';
+    ink.fillStyle = '#bdbdbb';
     ink.font = '14px monospace';
     ink.fillText('main', 36, 151);
     for (const { start, lane, label } of branches) {
@@ -81,7 +81,7 @@
 
     ink.lineWidth = 2;
     ink.lineCap = 'round';
-    ink.strokeStyle = '#a5906e88';
+    ink.strokeStyle = '#96969688';
     ink.beginPath();
     ink.moveTo(36, 169);
     ink.lineTo(382, 169);
@@ -94,7 +94,7 @@
     ink.beginPath();
     ink.rect(0, 68, edge, 198);
     ink.clip();
-    ink.strokeStyle = gold;
+    ink.strokeStyle = highlight;
     ink.lineWidth = 2.5;
     ink.beginPath();
     ink.moveTo(36, 169);
@@ -106,8 +106,8 @@
     for (const [x, y] of commits) {
       ink.beginPath();
       ink.arc(x, y, 4.8, 0, Math.PI * 2);
-      ink.fillStyle = x <= edge ? cream : '#201b16';
-      ink.strokeStyle = x <= edge ? gold : '#a5906e';
+      ink.fillStyle = x <= edge ? cream : '#1d1d1d';
+      ink.strokeStyle = x <= edge ? highlight : '#a1a1a1';
       ink.lineWidth = 1.7;
       ink.fill();
       ink.stroke();
