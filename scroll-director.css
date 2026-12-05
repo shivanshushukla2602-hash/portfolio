@@ -17,6 +17,7 @@ html.js .footer-clock { min-height: 1.5em; }
 :root {
   color-scheme: light;
   --menu-paper: #f2e9d8;
+  --wordmark-font: "Bebas Neue", "Arial Narrow", sans-serif;
   --page-paper: var(--menu-paper);
   --portfolio-ink: #191714;
   --portfolio-muted: #554d42;
@@ -52,14 +53,14 @@ html.js .footer-clock { min-height: 1.5em; }
   align-items: flex-start;
   justify-content: center;
   gap: 2px;
-  font: 800 clamp(20px, 2vw, 27px)/1 var(--font-display);
-  letter-spacing: -.055em;
+  font: 400 clamp(24px, 2.3vw, 31px)/.95 var(--wordmark-font);
+  letter-spacing: .04em;
 }
 .site-nav .brand-wordmark > span { background: none; color: var(--portfolio-ink); }
 .site-nav .brand-wordmark > .brand-surname {
   background: none;
   color: var(--portfolio-accent);
-  letter-spacing: -.04em;
+  letter-spacing: inherit;
 }
 .site-nav .brand-wordmark::after {
   background: linear-gradient(90deg, #675745, #67574500);
@@ -416,7 +417,7 @@ html.js .footer-clock { min-height: 1.5em; }
 }
 #footer .footer-name {
   color: var(--ink-cream);
-  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-family: var(--wordmark-font);
   font-size: 12vw;
   font-size: 13cqi;
   font-style: normal;
