@@ -67,7 +67,6 @@ html.js .footer-clock { min-height: 1.5em; }
   letter-spacing: -.072em;
   text-align: center;
   text-shadow: none;
-  font-size: clamp(46px, 15.1vw, 231px);
 }
 #hero #hero-heading > .title-mask {
   margin-inline: auto;
@@ -82,15 +81,21 @@ html.js .footer-clock { min-height: 1.5em; }
 }
 
 @media screen {
+  #hero { container-type: inline-size; }
   #hero .hero-inner { padding-top: clamp(100px, 12vh, 144px); }
   #hero .hero-copy {
     flex: 1;
     display: grid;
-    grid-template-rows: 1fr auto 1fr;
+    grid-template: 1fr auto 1fr / minmax(0, 1fr);
     align-items: center;
     padding-block: 0 24px;
   }
-  #hero #hero-heading { grid-row: 2; }
+  #hero #hero-heading {
+    grid-row: 2;
+    justify-self: center;
+    width: 100cqw;
+    font-size: 20cqw;
+  }
   #hero .hero-caption-row {
     grid-row: 3;
     align-self: end;
