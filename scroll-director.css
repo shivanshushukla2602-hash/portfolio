@@ -174,7 +174,7 @@ html.js .footer-clock { min-height: 1.5em; }
   --work-muted: #dedbcf;
   --work-rule: #dfc09144;
 }
-#work .work-heading { padding-bottom: clamp(26px, 5vw, 62px); }
+#work .work-heading { padding-bottom: clamp(20px, 2.6vw, 36px); }
 .work-directory {
   display: flex;
   flex-wrap: wrap;
@@ -193,12 +193,6 @@ html.js .footer-clock { min-height: 1.5em; }
   color: var(--portfolio-brass);
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-#work .work-copy {
-  padding: clamp(20px, 3vw, 43px);
-  border: 1px solid var(--work-rule);
-  border-inline-start: 2px solid var(--portfolio-brass);
-  background: #0f1713b8;
 }
 #work .work-stage-volume {
   background: radial-gradient(ellipse at 50% 50%, #d4bc7e23, transparent 65%);

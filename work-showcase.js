@@ -7,6 +7,7 @@
   const stack = stage.querySelector('.work-stage-screens');
   const caption = stage.querySelector('.work-stage-name');
   const scenes = [...gallery.querySelectorAll('.work-scene')];
+  const indexLinks = [...document.querySelectorAll('.work-directory a')];
   const headings = scenes.map(scene => scene.querySelector('h3').textContent.trim());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 760px)');
@@ -50,6 +51,10 @@
     if (index !== active) {
       active = index;
       caption.textContent = headings[index];
+      for (const link of indexLinks) {
+        if (link.hash === '#' + scenes[index].id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }
     stage.style.setProperty('--stage-progress', (position / (screens.length - 1)).toFixed(4));
 
@@ -57,14 +62,22 @@
       const offset = i - position;
       const distance = Math.abs(offset);
       const depth = Math.min(distance, 1.5);
-      const horizontal = clamp(offset, -1.5, 1.5) * (compact.matches ? 54 : 63);
-      const angle = clamp(offset, -1.25, 1.25) * -37;
-      const scale = 1 - depth * .16;
-      const opacity = clamp((1.34 - distance) / .62);
-      screen.style.transform = `translate3d(${horizontal.toFixed(2)}%,${(-depth * 21).toFixed(2)}%,${(23 - depth * 233).toFixed(1)}px) rotateX(${(depth * 11 - 4).toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg) rotateZ(${(angle * .085).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      const direction = Math.sign(offset);
+      const spread = clamp(distance, 0, 1);
+      // The incoming screen swings forward as the outgoing one recedes.
+      const x = direction * (compact.matches ? 29 : 39) * depth;
+      const y = direction * 9 * depth;
+      const z = 32 - depth * 300;
+      const yaw = direction * -44 * spread;
+      const pitch = -3 + 16 * spread;
+      const scale = 1 - depth * .11;
+      const opacity = 1 - clamp((distance - .37) / .64);
+      screen.style.transform =
+        `translate3d(${x}%, ${y}%, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${scale})`;
       screen.style.opacity = opacity.toFixed(3);
       screen.style.visibility = opacity ? 'visible' : 'hidden';
-      screen.style.setProperty('--stage-screen-glint', (depth * .26).toFixed(3));
+      screen.style.setProperty('--stage-screen-glint', (Math.sin(spread * Math.PI) * .43).toFixed(3));
+      screen.style.setProperty('--screen-light-x', (50 - clamp(offset, -1, 1) * 56).toFixed(1) + '%');
     }
   }
 
@@ -94,7 +107,11 @@
   }
 
   function configure() {
-    if (reduced.matches) return;
+    if (reduced.matches) {
+      for (const link of indexLinks) link.removeAttribute('aria-current');
+      active = -1;
+      return;
+    }
     buildStage();
     measure();
     position = target;

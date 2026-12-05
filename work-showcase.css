@@ -209,12 +209,6 @@
     overflow:hidden;
     clip-path:inset(50%);
   }
-  .work-scene.work-arrived .work-copy { animation:work-copy-enter .75s cubic-bezier(.2,.7,.2,1) both; }
-  .work-scene .work-copy:focus-within { animation:none; }
-  @keyframes work-copy-enter {
-    from { opacity:.55; translate:0 15px; }
-    to { opacity:1; translate:none; }
-  }
   @media (max-width:760px) {
     .work-stage-ready { display:block; }
     .work-stage-ready .work-stage {
@@ -248,4 +242,72 @@
 }
 @media (prefers-reduced-motion:reduce), print {
   .work-scene { min-height:0; }
+}
+
+/* Open case-study layouts keep the copy separate from the moving screen. */
+#work .work-copy {
+  padding: clamp(18px, 2vw, 30px) 0 2px;
+  border-top: 1px solid var(--work-rule);
+}
+#work .work-copy h3 {
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+#work .work-description {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.5;
+  color: #f5f0e5;
+}
+#work .work-reason { margin-top: 11px; }
+.work-copy .work-tags { margin-top: 18px; gap: 6px 0; }
+.work-copy .work-tags li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--work-muted);
+  font-size: 12px;
+}
+.work-copy .work-tags li + li::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 9px 3px;
+  border-radius: 50%;
+  background: var(--work-beige);
+}
+#work .work-links { margin-top: 18px; }
+#work .work-link {
+  gap: 10px;
+  padding: 0 12px;
+  border-radius: 3px;
+}
+#work .work-link::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+#work .work-directory a[aria-current="location"] {
+  color: var(--work-beige);
+  box-shadow: inset 0 -2px var(--work-beige);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-stage-screens .work-screen-face::after {
+    background: radial-gradient(ellipse at var(--screen-light-x, 50%) 10%, #fff5d864, transparent 66%);
+  }
+  .work-scene.work-arrived .work-copy > * {
+    animation: work-content-enter .68s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .work-scene.work-arrived .work-copy > :nth-child(2) { animation-delay: .04s; }
+  .work-scene.work-arrived .work-copy > :nth-child(3) { animation-delay: .09s; }
+  .work-scene.work-arrived .work-copy > :nth-child(n+4) { animation-delay: .14s; }
+  .work-scene .work-copy:focus-within > * { animation: none; }
+  @keyframes work-content-enter {
+    from { opacity: .52; transform: translate3d(0, 13px, 0); }
+    to { opacity: 1; transform: none; }
+  }
 }
