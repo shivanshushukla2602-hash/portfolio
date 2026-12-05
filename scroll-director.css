@@ -47,9 +47,30 @@ html.js .footer-clock { min-height: 1.5em; }
   border-bottom: 1px solid var(--portfolio-rule);
 }
 .site-nav .brand-wordmark, .site-nav .menu-toggle { color: var(--portfolio-ink); }
+.site-nav .brand-wordmark {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  font: 800 clamp(20px, 2vw, 27px)/1 var(--font-display);
+  letter-spacing: -.055em;
+}
 .site-nav .brand-wordmark > span { background: none; color: var(--portfolio-ink); }
-.site-nav .brand-wordmark > .brand-surname { background: none; color: var(--portfolio-accent); }
-.site-nav .brand-wordmark::after { background: linear-gradient(90deg, transparent, #67574566, transparent); }
+.site-nav .brand-wordmark > .brand-surname {
+  background: none;
+  color: var(--portfolio-accent);
+  letter-spacing: -.04em;
+}
+.site-nav .brand-wordmark::after {
+  background: linear-gradient(90deg, #675745, #67574500);
+  right: 24%;
+  transform: scaleX(.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav .brand-wordmark > span { transition: translate 230ms ease-out; }
+  .site-nav .brand-wordmark:is(:hover, :focus-visible) > .brand-surname { translate: 4px 0; }
+}
+
 .site-nav .hire-pill {
   background: var(--portfolio-ink);
   border-color: var(--portfolio-ink);
@@ -81,6 +102,26 @@ html.js .footer-clock { min-height: 1.5em; }
   animation: none;
 }
 
+@supports (background-clip: text) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    #hero #hero-heading .title-word {
+      background: linear-gradient(108deg,
+        #191714 43%, #493623 47%, #a07a55 50%, #493623 53%, #191714 57%);
+      background-size: 255% 100%;
+      background-position: 100% 50%;
+      background-clip: text;
+      color: transparent;
+      animation: hero-name-sheen 7s ease-in-out infinite;
+    }
+    html:is(.is-booting, .motion-paused, .mail-panel-open, :has(dialog[open])) #hero #hero-heading .title-word {
+      animation-play-state: paused;
+    }
+    @keyframes hero-name-sheen {
+      0%, 32% { background-position: 100% 50%; }
+      68%, 100% { background-position: 0% 50%; }
+    }
+  }
+}
 @media screen {
   #hero { container-type: inline-size; }
   #hero .hero-inner { padding-top: clamp(100px, 12vh, 144px); }
@@ -373,7 +414,13 @@ html.js .footer-clock { min-height: 1.5em; }
   --footer-rule: var(--ink-rule);
   border-color: var(--ink-rule);
 }
-#footer .footer-name { color: var(--ink-cream); }
+#footer .footer-name {
+  color: var(--ink-cream);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-variation-settings: normal;
+}
 #stats .github-teaser-stage { background: transparent; }
 @media (max-width: 700px) {
   #stats .github-teaser-stage {

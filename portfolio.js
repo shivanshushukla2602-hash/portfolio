@@ -113,38 +113,28 @@
 
   const x = ambient.x * heroWidth;
   const y = ambient.y * heroHeight;
-  const radius = Math.min(heroWidth * .39, 520);
-  const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  light.addColorStop(0, '#fffdf8e8');
-  light.addColorStop(.28, '#f6e3c6ba');
-  light.addColorStop(.67, '#bc9e733e');
-  light.addColorStop(1, '#bc9e7300');
+  const radius = Math.min(heroWidth * .43, 595);
+  const phase = time * .001;
+  const angle = -.56 + (ambient.x - .5) * .5;
   ctx.save();
-  ctx.globalAlpha = ambient.strength;
-  ctx.fillStyle = light;
-  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-
-  // Draw open waves through the lit area. They stay behind the title and the portrait.
-  const phase = time * .0012;
-  const line = ctx.createLinearGradient(x - radius, y, x + radius, y);
-  line.addColorStop(0, '#9e805700');
-  line.addColorStop(.29, '#9e80575c');
-  line.addColorStop(.58, '#fffaf0d9');
-  line.addColorStop(1, '#9e805700');
-  ctx.strokeStyle = line;
-  ctx.lineWidth = 1.2;
-  for (let strand = 0; strand < 6; strand++) {
-   ctx.beginPath();
-   for (let point = 0; point <= 36; point++) {
-    const t = point / 36;
-    const arc = Math.sin(t * Math.PI);
-    const dx = (t * 2 - 1) * radius;
-    const dy = Math.sin(t * 4.5 + phase + strand * .19) * radius * .19 * arc +
-      (strand - 2.5) * radius * .038;
-    if (point === 0) ctx.moveTo(x + dx, y + dy);
-    else ctx.lineTo(x + dx, y + dy);
-   }
-   ctx.stroke();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  // Feathered streaks mimic reflected light as it moves across the paper.
+  for (let band = 0; band < 3; band++) {
+   const offset = (band - 1) * radius * .23 + Math.sin(phase + band * .7) * radius * .045;
+   const span = radius * (band === 1 ? .97 : .84);
+   const softness = radius * (band === 1 ? .21 : .125);
+   ctx.save();
+   ctx.translate(0, offset);
+   ctx.scale(span, softness);
+   const reflection = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+   reflection.addColorStop(0, band === 1 ? '#fffdf7f0' : '#bca07776');
+   reflection.addColorStop(.43, band === 1 ? '#fff7e3bc' : '#c8af8e38');
+   reflection.addColorStop(1, '#f3e2c300');
+   ctx.globalAlpha = ambient.strength;
+   ctx.fillStyle = reflection;
+   ctx.fillRect(-1, -1, 2, 2);
+   ctx.restore();
   }
   ctx.restore();
   return true;
