@@ -344,9 +344,11 @@ html.js .footer-clock { min-height: 1.5em; }
   border-color: var(--ink-rule);
 }
 #footer .footer-name { color: var(--ink-cream); }
-#stats .github-teaser-stage {
-  background: color-mix(in srgb, #151412, #2c2620 calc(var(--scene-progress, .5) * 100%));
-  border: 1px solid #b8a48a66;
+#stats .github-teaser-stage { background: transparent; }
+@media (max-width: 700px) {
+  #stats .github-teaser-stage {
+    background: linear-gradient(var(--page-paper) 90%, transparent);
+  }
 }
 #journey .journey-scene {
   background: none;

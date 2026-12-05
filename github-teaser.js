@@ -1,4 +1,4 @@
-/* An illustrative Git graph advances through two merges as the stats scroll by. */
+/* An illustrative GitHub activity grid rises into relief as the stats scroll by. */
 (() => {
   const section = document.querySelector('#stats');
   const stage = section.querySelector('.github-teaser-stage');
@@ -13,15 +13,28 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * (3 - 2 * t);
-  const highlight = '#ddc7a6';
-  const cream = '#f7eee0';
-  const branches = [
-    { start: 105, end: 242, lane: 103, label: 'feature' },
-    { start: 205, end: 348, lane: 235, label: 'fix' }
+  const levels = [
+    '01012131210',
+    '10213242121',
+    '01124332132',
+    '12132413242',
+    '01324122312',
+    '12213243221',
+    '01021213120'
   ];
-  const commits = [
-    [56, 169], [105, 169], [154, 103], [195, 103], [205, 169],
-    [242, 169], [259, 235], [302, 235], [348, 169], [380, 169]
+  // The sample activity levels are illustrative.
+  const tiles = levels.flatMap((row, day) => Array.from(row, (level, week) => ({
+    x: (week - 5) * 32,
+    z: (day - 3) * 32,
+    level: Number(level),
+    delay: week * .042 + day * .018
+  })));
+  const surfaces = [
+    ['#eee5d4', '#d5c6ad', '#c8b9a1'],
+    ['#dfd0b6', '#c2ae90', '#ac9679'],
+    ['#cbb593', '#a68c6b', '#8b7257'],
+    ['#947a5d', '#735b43', '#5f4a38'],
+    ['#484036', '#332d25', '#231f1a']
   ];
   let width = 0;
   let height = 0;
@@ -51,67 +64,67 @@
     dirty = false;
   }
 
-  function traceBranch({ start, end, lane }) {
+  function face(points, color) {
     ink.beginPath();
-    ink.moveTo(start, 169);
-    ink.bezierCurveTo(start + 29, 169, start + 17, lane, start + 48, lane);
-    ink.lineTo(end - 48, lane);
-    ink.bezierCurveTo(end - 17, lane, end - 29, 169, end, 169);
-    ink.stroke();
+    ink.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) ink.lineTo(...points[i]);
+    ink.closePath();
+    ink.fillStyle = color;
+    ink.fill();
   }
 
   function draw(value) {
     ink.setTransform(ratio, 0, 0, ratio, 0, 0);
     ink.clearRect(0, 0, width, height);
-    const scale = Math.min((width - 24) / 418, (height - 20) / 300);
+    const scale = Math.min((width - 22) / 456, (height - 16) / 310);
     if (scale <= 0) return;
+
+    const progress = clamp(value / 2);
+    const yaw = mix(.48, .70, progress);
+    const pitch = mix(.54, .60, progress);
+    const sin = Math.sin(yaw);
+    const cos = Math.cos(yaw);
+    const depth = ({ x, z }) => x * sin + z * cos;
+    const project = (x, z, y) => [x * cos - z * sin, (x * sin + z * cos) * pitch - y];
+    const ordered = [...tiles].sort((a, b) => depth(a) - depth(b));
+
     ink.save();
-    ink.translate((width - 418 * scale) / 2, (height - 300 * scale) / 2);
+    ink.translate(width * .5, height * .55);
     ink.scale(scale, scale);
 
-    ink.fillStyle = cream;
-    ink.font = '600 18px monospace';
-    ink.fillText('Branching and merging', 36, 47);
-    ink.fillStyle = '#bdbdbb';
-    ink.font = '14px monospace';
-    ink.fillText('main', 36, 151);
-    for (const { start, lane, label } of branches) {
-      ink.fillText(label, start + 44, lane + (lane < 169 ? -18 : 28));
-    }
-
-    ink.lineWidth = 2;
-    ink.lineCap = 'round';
-    ink.strokeStyle = '#96969688';
-    ink.beginPath();
-    ink.moveTo(36, 169);
-    ink.lineTo(382, 169);
-    ink.stroke();
-    branches.forEach(traceBranch);
-
-    // Keep the full diagram visible as a highlight advances through both merges.
-    const edge = mix(118, 392, value / 2);
+    // A soft contact shadow supplies depth without enclosing the artwork in a panel.
     ink.save();
-    ink.beginPath();
-    ink.rect(0, 68, edge, 198);
-    ink.clip();
-    ink.strokeStyle = highlight;
-    ink.lineWidth = 2.5;
-    ink.beginPath();
-    ink.moveTo(36, 169);
-    ink.lineTo(382, 169);
-    ink.stroke();
-    branches.forEach(traceBranch);
+    ink.translate(1, 30);
+    ink.scale(1, .36);
+    const shadow = ink.createRadialGradient(0, 0, 18, 0, 0, 205);
+    shadow.addColorStop(0, '#3d2c2240');
+    shadow.addColorStop(1, '#3d2c2200');
+    ink.fillStyle = shadow;
+    ink.fillRect(-205, -205, 410, 410);
     ink.restore();
 
-    for (const [x, y] of commits) {
+    for (const { x, z, level, delay } of ordered) {
+      const lift = smooth(clamp((progress - delay) / .31));
+      const elevation = 4 + level * mix(4, 15, lift);
+      const left = x - 12, right = x + 12;
+      const back = z - 12, front = z + 12;
+      const a = project(left, back, elevation);
+      const b = project(right, back, elevation);
+      const c = project(right, front, elevation);
+      const d = project(left, front, elevation);
+      const [top, side, end] = surfaces[level];
+      face([b, c, project(right, front, 0), project(right, back, 0)], end);
+      face([c, d, project(left, front, 0), project(right, front, 0)], side);
+      face([a, b, c, d], top);
       ink.beginPath();
-      ink.arc(x, y, 4.8, 0, Math.PI * 2);
-      ink.fillStyle = x <= edge ? cream : '#1d1d1d';
-      ink.strokeStyle = x <= edge ? highlight : '#a1a1a1';
-      ink.lineWidth = 1.7;
-      ink.fill();
+      ink.moveTo(...d);
+      ink.lineTo(...a);
+      ink.lineTo(...b);
+      ink.lineWidth = .8;
+      ink.strokeStyle = '#fffaed91';
       ink.stroke();
     }
+
     ink.restore();
   }
 

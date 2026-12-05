@@ -142,8 +142,7 @@
   .github-teaser-stage {
     z-index:2;
     top:78px;
-    height:clamp(175px,34svh,320px);
-    background:linear-gradient(#10100f 86%,#10100f00);
+    height:clamp(205px,34svh,300px);
   }
   .github-teaser-beats li { justify-content:flex-start; padding-top:30px; }
 }
