@@ -416,10 +416,14 @@ html.js .footer-clock { min-height: 1.5em; }
 }
 #footer .footer-name {
   color: var(--ink-cream);
-  font-family: var(--font-display);
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 12vw;
+  font-size: 13cqi;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   font-variation-settings: normal;
+  line-height: .95;
+  letter-spacing: .025em;
 }
 #stats .github-teaser-stage { background: transparent; }
 @media (max-width: 700px) {
