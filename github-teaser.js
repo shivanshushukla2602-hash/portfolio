@@ -1,4 +1,4 @@
-/* The particle sculpture follows the GitHub stats and closing statement. */
+/* An illustrative Git graph advances through two merges as the stats scroll by. */
 (() => {
   const section = document.querySelector('#stats');
   const stage = section.querySelector('.github-teaser-stage');
@@ -13,9 +13,16 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * (3 - 2 * t);
-  const tau = Math.PI * 2;
-  const points = [];
-  const layers = Array.from({ length:6 }, () => []);
+  const gold = '#d9b47c';
+  const cream = '#f3e4c6';
+  const branches = [
+    { start: 105, end: 242, lane: 103, label: 'feature' },
+    { start: 205, end: 348, lane: 235, label: 'fix' }
+  ];
+  const commits = [
+    [56, 169], [105, 169], [154, 103], [195, 103], [205, 169],
+    [242, 169], [259, 235], [302, 235], [348, 169], [380, 169]
+  ];
   let width = 0;
   let height = 0;
   let ratio = 1;
@@ -23,27 +30,8 @@
   let frame = 0;
   let last = null;
   let dirty = true;
-  let assembled = 0;
   let progress = 0;
   let target = 0;
-
-  for (let row = 0; row < 24; row++) {
-    for (let col = 0; col < 57; col++) {
-      const u = col / 57;
-      const v = row / 23;
-      const column = Math.floor(col / 5);
-      const x = (column - 5.5) * .27 + (col % 5 - 2) * .028;
-      const barHeight = .35 + .85 * (column / 11) + .21 * Math.cos(column * 1.6);
-      points.push({
-        spread: [Math.sin(col * 7 + row), Math.sin(row * 9 + col * 2), Math.cos(col * 9 + row * 4)],
-        shapes: [
-          [x, .66 - v * barHeight, .14 * Math.sin(row + col)],
-          [(u - .5) * 3.18, Math.sin(u * tau + v * 4) * .45 + (v - .5) * .53, (v - .5) * 1.8],
-          [(u - .5) * 3.18, .48 * Math.sin(u * 4.1 + (v - .5) * 2) - (u - .5) * .82, (v - .5) * 1.55]
-        ]
-      });
-    }
-  }
 
   function measure() {
     const mobile = compact.matches && !reduced.matches;
@@ -58,50 +46,73 @@
       finale.getBoundingClientRect().top
     ];
     const from = readingLine > milestones[1] ? 1 : 0;
-    target = from + clamp((readingLine - milestones[from]) / Math.max(1, milestones[from + 1] - milestones[from]));
+    const passage = clamp((readingLine - milestones[from]) / Math.max(1, milestones[from + 1] - milestones[from]));
+    target = from + smooth(clamp((passage - .18) / .72));
     dirty = false;
   }
 
-  function draw(value, entrance) {
+  function traceBranch({ start, end, lane }) {
+    ink.beginPath();
+    ink.moveTo(start, 169);
+    ink.bezierCurveTo(start + 29, 169, start + 17, lane, start + 48, lane);
+    ink.lineTo(end - 48, lane);
+    ink.bezierCurveTo(end - 17, lane, end - 29, 169, end, 169);
+    ink.stroke();
+  }
+
+  function draw(value) {
     ink.setTransform(ratio, 0, 0, ratio, 0, 0);
     ink.clearRect(0, 0, width, height);
-    const from = Math.min(1, Math.floor(value));
-    const t = smooth(value - from);
-    const angleX = .67 + .22 * Math.sin(value * 2.6);
-    const angleY = -.35 + value * .72;
-    const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
-    const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
-    const scale = Math.min(width * .26, height * .33);
-    const dispersal = (1 - entrance) * 1.45 + .25 * Math.sin(t * Math.PI);
-    const settle = .72 + entrance * .28;
-    for (const layer of layers) layer.length = 0;
+    const scale = Math.min((width - 24) / 418, (height - 20) / 300);
+    if (scale <= 0) return;
+    ink.save();
+    ink.translate((width - 418 * scale) / 2, (height - 300 * scale) / 2);
+    ink.scale(scale, scale);
 
-    for (const point of points) {
-      const a = point.shapes[from], b = point.shapes[from + 1];
-      const x = mix(a[0], b[0], t) * settle + point.spread[0] * dispersal;
-      const y = mix(a[1], b[1], t) * settle + point.spread[1] * dispersal;
-      const z = mix(a[2], b[2], t) * settle + point.spread[2] * dispersal;
-      const yawX = x * cosY + z * sinY;
-      const yawZ = z * cosY - x * sinY;
-      const pitchY = y * cosX - yawZ * sinX;
-      const depth = y * sinX + yawZ * cosX;
-      const perspective = 4.5 / (4.5 - depth);
-      const band = Math.min(5, Math.floor(clamp((depth + 1.4) / 2.8) * 6));
-      layers[band].push(width / 2 + yawX * scale * perspective, height / 2 + pitchY * scale * perspective);
+    ink.fillStyle = cream;
+    ink.font = '600 18px monospace';
+    ink.fillText('Branching and merging', 36, 47);
+    ink.fillStyle = '#c5ae8f';
+    ink.font = '14px monospace';
+    ink.fillText('main', 36, 151);
+    for (const { start, lane, label } of branches) {
+      ink.fillText(label, start + 44, lane + (lane < 169 ? -18 : 28));
     }
 
-    const dotScale = Math.max(.7, Math.min(1.35, scale / 120));
-    layers.forEach((layer, i) => {
-      const r = (.66 + i * .13) * dotScale;
-      ink.fillStyle = 'rgb(91 69 45 / ' + (.19 + i * .14) + ')';
+    ink.lineWidth = 2;
+    ink.lineCap = 'round';
+    ink.strokeStyle = '#a5906e88';
+    ink.beginPath();
+    ink.moveTo(36, 169);
+    ink.lineTo(382, 169);
+    ink.stroke();
+    branches.forEach(traceBranch);
+
+    // Keep the full diagram visible as a highlight advances through both merges.
+    const edge = mix(118, 392, value / 2);
+    ink.save();
+    ink.beginPath();
+    ink.rect(0, 68, edge, 198);
+    ink.clip();
+    ink.strokeStyle = gold;
+    ink.lineWidth = 2.5;
+    ink.beginPath();
+    ink.moveTo(36, 169);
+    ink.lineTo(382, 169);
+    ink.stroke();
+    branches.forEach(traceBranch);
+    ink.restore();
+
+    for (const [x, y] of commits) {
       ink.beginPath();
-      for (let p = 0; p < layer.length; p += 2) {
-        const x = layer[p], y = layer[p + 1];
-        ink.moveTo(x + r, y);
-        ink.arc(x, y, r, 0, tau);
-      }
+      ink.arc(x, y, 4.8, 0, Math.PI * 2);
+      ink.fillStyle = x <= edge ? cream : '#201b16';
+      ink.strokeStyle = x <= edge ? gold : '#a5906e';
+      ink.lineWidth = 1.7;
       ink.fill();
-    });
+      ink.stroke();
+    }
+    ink.restore();
   }
 
   function paint(now) {
@@ -113,15 +124,15 @@
     if (dirty) measure();
     if (reduced.matches) {
       last = null;
-      draw(2, 1);
+      draw(2);
       return;
     }
     const elapsed = last === null ? 16 : Math.min(48, now - last);
     last = now;
-    progress = mix(progress, target, 1 - Math.exp(-elapsed / 125));
-    assembled = Math.min(1, assembled + elapsed / 850);
-    draw(progress, smooth(assembled));
-    if (assembled < 1 || Math.abs(progress - target) > .001) schedule();
+    progress = mix(progress, target, 1 - Math.exp(-elapsed / 420));
+    if (Math.abs(progress - target) < .002) progress = target;
+    draw(progress);
+    if (progress !== target) schedule();
     else last = null;
   }
 

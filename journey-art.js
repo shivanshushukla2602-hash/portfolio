@@ -9,11 +9,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
   const palette = [
-    ['#734121', '#e6a262', '#fff0c6'],
-    ['#164e48', '#56c1ad', '#d8fff1'],
-    ['#223d67', '#6b9cd9', '#d0e8ff'],
-    ['#513874', '#aa82d7', '#f0d8ff'],
-    ['#244b35', '#7cb689', '#daf2bf']
+    ['#78552f', '#c8a574', '#fff1d5'],
+    ['#654c35', '#c6a578', '#fff1d5'],
+    ['#55453e', '#b39b89', '#f5e9d7'],
+    ['#544035', '#b4916d', '#f4dfbb'],
+    ['#484639', '#a99c72', '#f2e6c8']
   ];
   let size = 0;
   let pixels = 0;
@@ -66,15 +66,15 @@
     ink.translate(178, 181);
     ink.rotate(-.19);
     const sphere = ink.createRadialGradient(-37, -42, 8, 4, 0, 105);
-    sphere.addColorStop(0, '#326b66');
-    sphere.addColorStop(.76, '#16312f');
-    sphere.addColorStop(1, '#10201f');
+    sphere.addColorStop(0, '#9a7952');
+    sphere.addColorStop(.76, '#493526');
+    sphere.addColorStop(1, '#281e17');
     ellipse(ink, 0, 0, 87, 87);
     ink.fillStyle = sphere;
     ink.fill();
     ink.clip();
     ink.lineWidth = 2;
-    ink.strokeStyle = '#94e7d58c';
+    ink.strokeStyle = '#f1dbb88c';
     for (const stretch of [36, 65, 86]) {
       ellipse(ink, Math.sin(progress * 2) * 10, 0, stretch, 87);
       ink.stroke();
@@ -98,7 +98,7 @@
     ink.closePath();
     ink.lineJoin = 'round';
     ink.lineWidth = 2;
-    ink.strokeStyle = '#d8fff1aa';
+    ink.strokeStyle = '#fff1d5aa';
     ink.fillStyle = metal(ink, colors, 80, 96, 2, 0);
     ink.fill();
     ink.stroke();
@@ -121,11 +121,11 @@
       ellipse(ink, 200, y, 101, 31);
       ink.fillStyle = metal(ink, colors, 230, y + 40, 185, y - 40);
       ink.fill();
-      ink.strokeStyle = '#d0e8ff8c';
+      ink.strokeStyle = '#f5e9d78c';
       ink.lineWidth = 1.4;
       ink.stroke();
       ellipse(ink, 268, y + 29, 3, 3);
-      ink.fillStyle = '#e0f6ff';
+      ink.fillStyle = '#fff0d4';
       ink.fill();
     }
   }
@@ -151,7 +151,7 @@
       ink.fillStyle = metal(ink, direction === 1 ? ['#715331', '#dfb77f', '#ffedc9'] : colors, -70, 15, 43, -95);
       ink.fill();
       ellipse(ink, -27, -79, 5, 5);
-      ink.fillStyle = '#282031';
+      ink.fillStyle = '#30241c';
       ink.fill();
       ink.restore();
     }

@@ -263,9 +263,59 @@ html.js .footer-clock { min-height: 1.5em; }
 #mailPanel :is(.mail-panel-field-name, input, textarea, #mailPanelStatus) { color: var(--portfolio-muted); }
 #mailPanel .mail-panel-send { background: var(--portfolio-ink); color: var(--menu-paper); }
 #mailPanel .mail-panel-close { border-color: var(--portfolio-rule); }
-@media (max-width: 760px) {
-  #journey .journey-scene, #work .work-stage { background-color: var(--page-paper); }
+/* Cream is the reading surface. Ink grounds the moving visual work. */
+:root {
+  --ink-cream: #f2e5cb;
+  --ink-muted: #d1c2aa;
+  --ink-brass: #dfbd87;
+  --ink-rule: #dfbd8752;
 }
-@media (max-width: 700px) {
-  #stats .github-teaser-stage { background: linear-gradient(var(--page-paper) 86%, transparent); }
+#work, #footer {
+  --ink-shift: calc(var(--scene-progress, .5) * 100%);
+  background: color-mix(in srgb, #141311, #33271d var(--ink-shift));
+}
+#work, #footer {
+  color: var(--ink-cream);
+  --ink: var(--ink-cream);
+  --muted: var(--ink-muted);
+}
+#work {
+  --work-beige: var(--ink-brass);
+  --work-muted: var(--ink-muted);
+  --work-rule: var(--ink-rule);
+}
+#work .work-description, #work .work-directory a,
+#work .work-link:not(.work-link--primary) { color: var(--ink-cream); }
+#work :is(.work-context, .work-directory a[aria-current="location"]) { color: var(--ink-brass); }
+#work .work-link:not(.work-link--primary) { border-color: var(--ink-rule); }
+#work .work-link:not(.work-link--primary):is(:hover, :focus-visible) { background: #433527; color: var(--ink-cream); }
+#work .work-link--primary { background: var(--ink-brass); color: var(--portfolio-ink); }
+#work .work-link--primary:is(:hover, :focus-visible) { background: var(--ink-cream); color: var(--portfolio-ink); }
+#work :is(a, button):focus-visible { outline-color: var(--ink-brass); }
+#work .work-stage-volume {
+  background: radial-gradient(ellipse at 50% 50%, #d9b47430, transparent 70%);
+}
+#footer {
+  --footer-ink: var(--ink-cream);
+  --footer-muted: var(--ink-muted);
+  --footer-accent: var(--ink-brass);
+  --footer-rule: var(--ink-rule);
+  border-color: var(--ink-rule);
+}
+#footer .footer-name { color: var(--ink-cream); }
+#journey .journey-scene,
+#stats .github-teaser-stage {
+  background: color-mix(in srgb, #161411, #35291e calc(var(--scene-progress, .5) * 100%));
+  border: 1px solid #90745188;
+}
+#journey .journey-art { width: min(91%, 58svh, 545px); }
+@media (max-width: 760px) {
+  #journey .journey-scene { max-height: 295px; }
+  #journey .journey-art { width: min(88%, clamp(190px, 32svh, 265px)); }
+  #work .work-stage {
+    background: color-mix(in srgb, #141311, #33271d var(--ink-shift));
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #work, #footer, #journey, #stats { --scene-progress: .5 !important; }
 }

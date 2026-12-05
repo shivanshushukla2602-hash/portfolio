@@ -46,11 +46,6 @@
   height:clamp(330px,65svh,650px);
   isolation:isolate;
 }
-.github-teaser-light {
-  position:absolute;
-  inset:0;
-  background:radial-gradient(ellipse at 50% 50%,#e5d6bb13,transparent 65%);
-}
 .github-teaser-canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
 .github-teaser-copy { grid-column:1; grid-row:1; min-width:0; }
 .github-teaser-beats { list-style:none; }
