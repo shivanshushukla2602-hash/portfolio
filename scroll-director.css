@@ -13,16 +13,16 @@
 
 html.js .footer-clock { min-height: 1.5em; }
 
-/* Off-white paper, graphite ink, and silver highlights. */
+/* Off-white paper, sand beige, and soft black. */
 :root {
   color-scheme: light;
-  --menu-paper: #f1f0eb;
+  --menu-paper: #f2e9d8;
   --page-paper: var(--menu-paper);
-  --portfolio-ink: #191919;
-  --portfolio-muted: #4f4f4f;
-  --portfolio-accent: #505050;
-  --portfolio-rule: #19191942;
-  --portfolio-surface: #ffffff45;
+  --portfolio-ink: #191714;
+  --portfolio-muted: #554d42;
+  --portfolio-accent: #675745;
+  --portfolio-rule: #19171442;
+  --portfolio-surface: #fffaf145;
   --text-white: var(--portfolio-ink);
   --text-gray-300: var(--portfolio-muted);
   --text-gray-400: var(--portfolio-muted);
@@ -49,7 +49,7 @@ html.js .footer-clock { min-height: 1.5em; }
 .site-nav .brand-wordmark, .site-nav .menu-toggle { color: var(--portfolio-ink); }
 .site-nav .brand-wordmark > span { background: none; color: var(--portfolio-ink); }
 .site-nav .brand-wordmark > .brand-surname { background: none; color: var(--portfolio-accent); }
-.site-nav .brand-wordmark::after { background: linear-gradient(90deg, transparent, #50505066, transparent); }
+.site-nav .brand-wordmark::after { background: linear-gradient(90deg, transparent, #67574566, transparent); }
 .site-nav .hire-pill {
   background: var(--portfolio-ink);
   border-color: var(--portfolio-ink);
@@ -82,11 +82,11 @@ html.js .footer-clock { min-height: 1.5em; }
 #hero .hero-work-link:hover { background: var(--portfolio-ink); color: var(--menu-paper); }
 #portfolioLoader { background: var(--menu-paper); color: var(--portfolio-ink); }
 #portfolioLoader .loader-guide { stroke: var(--portfolio-rule); }
-#portfolioLoader .loader-fold-assembly path:nth-child(1) { fill: #a3a3a3; }
-#portfolioLoader .loader-fold-assembly path:nth-child(2) { fill: #2b2b2b; }
-#portfolioLoader .loader-fold-assembly path:nth-child(3) { fill: #646464; }
+#portfolioLoader .loader-fold-assembly path:nth-child(1) { fill: #b8a58a; }
+#portfolioLoader .loader-fold-assembly path:nth-child(2) { fill: #25221d; }
+#portfolioLoader .loader-fold-assembly path:nth-child(3) { fill: #736453; }
 #portfolioLoader .loader-plates i {
-  background: linear-gradient(140deg, #e3e2df, #f9f8f5 58%, #c8c7c4);
+  background: linear-gradient(140deg, #e9dfcc, #fbf8ef 58%, #d6c6ae);
 }
 
 /* A full-width introduction over a portrait and a field-note panel. */
@@ -186,7 +186,7 @@ html.js .footer-clock { min-height: 1.5em; }
   text-underline-offset: 5px;
 }
 #work .work-stage-volume {
-  background: radial-gradient(ellipse at 50% 50%, #50505024, transparent 65%);
+  background: radial-gradient(ellipse at 50% 50%, #67574524, transparent 65%);
 }
 @media (min-width: 761px) {
   #work .work-stage-ready { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); }
@@ -240,7 +240,7 @@ html.js .footer-clock { min-height: 1.5em; }
 #stats .github-teaser-primary:is(:hover, :focus-visible),
 #work .work-link--primary:is(:hover, :focus-visible),
 #connect .connect-email:is(:hover, :focus-visible) {
-  background: #333333;
+  background: #363027;
   color: var(--menu-paper);
 }
 #work .work-description, #work .work-link:not(.work-link--primary) { color: var(--portfolio-ink); }
@@ -267,16 +267,16 @@ html.js .footer-clock { min-height: 1.5em; }
 #mailPanel .mail-panel-close { border-color: var(--portfolio-rule); }
 /* Ink grounds the moving visual work. */
 :root {
-  --ink-cream: #f2f1ed;
-  --ink-muted: #cececc;
-  --ink-highlight: #e4e4e1;
-  --ink-rule: #e4e4e152;
+  --ink-cream: #f5efe4;
+  --ink-muted: #d3c9b8;
+  --ink-highlight: #d9c6a8;
+  --ink-rule: #d9c6a852;
 }
-#work, #connect, #footer {
+#work, #footer {
   --ink-shift: calc(var(--scene-progress, .5) * 100%);
-  background: color-mix(in srgb, #121212, #323232 var(--ink-shift));
+  background: color-mix(in srgb, #141311, #2b2520 var(--ink-shift));
 }
-#work, #connect, #footer {
+#work, #footer {
   color: var(--ink-cream);
   --ink: var(--ink-cream);
   --muted: var(--ink-muted);
@@ -290,7 +290,7 @@ html.js .footer-clock { min-height: 1.5em; }
 #work .work-link:not(.work-link--primary) { color: var(--ink-cream); }
 #work :is(.work-context, .work-directory a[aria-current="location"]) { color: var(--ink-highlight); }
 #work .work-link:not(.work-link--primary) { border-color: var(--ink-rule); }
-#work .work-link:not(.work-link--primary):is(:hover, :focus-visible) { background: #363636; color: var(--ink-cream); }
+#work .work-link:not(.work-link--primary):is(:hover, :focus-visible) { background: #39332b; color: var(--ink-cream); }
 #work .work-link--primary { background: var(--ink-highlight); color: var(--portfolio-ink); }
 #work .work-link--primary:is(:hover, :focus-visible) { background: var(--ink-cream); color: var(--portfolio-ink); }
 #work :is(a, button):focus-visible { outline-color: var(--ink-highlight); }
@@ -306,8 +306,8 @@ html.js .footer-clock { min-height: 1.5em; }
 }
 #footer .footer-name { color: var(--ink-cream); }
 #stats .github-teaser-stage {
-  background: color-mix(in srgb, #151515, #313131 calc(var(--scene-progress, .5) * 100%));
-  border: 1px solid #90909066;
+  background: color-mix(in srgb, #151412, #2c2620 calc(var(--scene-progress, .5) * 100%));
+  border: 1px solid #b8a48a66;
 }
 #journey .journey-scene {
   background: none;
@@ -332,25 +332,17 @@ html.js .footer-clock { min-height: 1.5em; }
   background: radial-gradient(ellipse, #1113, transparent 73%);
 }
 #journey .journey-art { z-index: 1; }
-#connect :is(#follow-heading, .connect-profiles a, .connect-profiles a:hover) { color: var(--ink-cream); }
-#connect :is(.folio, #follow-heading em, .connect-intro) { color: var(--ink-muted); }
-#connect .connect-stationery, #connect .connect-stage::before { filter: grayscale(1); }
-#connect .connect-email {
-  background: var(--ink-highlight);
-  border-color: var(--ink-highlight);
-  color: var(--portfolio-ink);
-}
-#connect .connect-email:is(:hover, :focus-visible) {
-  background: var(--ink-cream);
-  color: var(--portfolio-ink);
-}
-#connect :is(a, button):focus-visible { outline-color: var(--ink-highlight); }
+#connect .connect-envelope-back { background: linear-gradient(142deg, #c9b59a, #8f7b65); border-color: #ad987d; }
+#connect .connect-envelope-lid { background: linear-gradient(165deg, #e5d6bf, #aa9479); }
+#connect .connect-envelope-pocket { background: linear-gradient(143deg, #d9c5a7, #ad967c); }
+#connect .connect-letter { background: #faf4e8; border-color: #fff9ef; }
+#connect .connect-envelope-seal { background: #393028; border-color: #88735d; }
 
 @media (max-width: 760px) {
   #journey .journey-scene { max-height: 295px; background: var(--page-paper); }
   #journey .journey-art { width: min(88%, clamp(190px, 32svh, 265px)); }
   #work .work-stage {
-    background: color-mix(in srgb, #121212, #323232 var(--ink-shift));
+    background: color-mix(in srgb, #141311, #2b2520 var(--ink-shift));
   }
 }
 @media (prefers-reduced-motion: reduce), print {

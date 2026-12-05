@@ -9,11 +9,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = Math.PI * 2;
   const palette = [
-    ['#191919', '#666666', '#e7e6e3'],
-    ['#222222', '#7e7e7e', '#e7e6e3'],
-    ['#292929', '#828282', '#f3f1ee'],
-    ['#1d1d1d', '#6c6c6c', '#eae9e6'],
-    ['#252525', '#737373', '#e9e8e5']
+    ['#191919', '#827460', '#ede4d3'],
+    ['#222222', '#95856d', '#ede4d3'],
+    ['#292929', '#a18c73', '#f6eee1'],
+    ['#1d1d1d', '#86745f', '#eee3d3'],
+    ['#252525', '#8e7e66', '#ede4d4']
   ];
   let size = 0;
   let pixels = 0;
@@ -98,7 +98,7 @@
     ink.closePath();
     ink.lineJoin = 'round';
     ink.lineWidth = 2;
-    ink.strokeStyle = '#e7e6e3aa';
+    ink.strokeStyle = '#ede4d3aa';
     ink.fillStyle = metal(ink, colors, 80, 96, 2, 0);
     ink.fill();
     ink.stroke();
@@ -121,7 +121,7 @@
       ellipse(ink, 200, y, 101, 31);
       ink.fillStyle = metal(ink, colors, 230, y + 40, 185, y - 40);
       ink.fill();
-      ink.strokeStyle = '#f3f1ee8c';
+      ink.strokeStyle = '#f6eee18c';
       ink.lineWidth = 1.4;
       ink.stroke();
       ellipse(ink, 268, y + 29, 3, 3);

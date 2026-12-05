@@ -13,8 +13,8 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * (3 - 2 * t);
-  const highlight = '#edede9';
-  const cream = '#f6f5f1';
+  const highlight = '#ddc7a6';
+  const cream = '#f7eee0';
   const branches = [
     { start: 105, end: 242, lane: 103, label: 'feature' },
     { start: 205, end: 348, lane: 235, label: 'fix' }

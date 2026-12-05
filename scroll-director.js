@@ -3,9 +3,9 @@
 
   const CONFIG = {
     paperStops: {
-      charcoal: [241, 240, 235], paper: [250, 249, 246], journal: [218, 217, 213],
-      github: [246, 245, 241], work: [226, 225, 221], cream: [249, 248, 245],
-      connect: [232, 231, 228], footer: [241, 240, 235]
+      charcoal: [242, 233, 216], paper: [250, 247, 239], journal: [225, 212, 190],
+      github: [246, 240, 228], work: [224, 210, 187], cream: [249, 244, 233],
+      connect: [229, 216, 194], footer: [242, 233, 216]
     },
     readingLine: .5,
     headingDuration: 950,
