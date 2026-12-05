@@ -71,7 +71,7 @@
  });
 
  // One demand-driven scheduler for progress, hero field and counters.
- const hero=$('#hero'),visual=$('.hero-visual'),canvas=$('#heroField'),ctx=canvas.getContext('2d');
+ const hero=$('#hero'),canvas=$('#heroField'),ctx=canvas.getContext('2d');
  let raf=0,scrollY=window.scrollY,heroHeight=1,heroWidth=1,travel=1,heroInView=true;
  let pointerX=0,pointerY=0,fieldStart=performance.now(),resizeTimer=0,heroProgress=0,heroMotionTime=0;
  const activeCounters=new Set();
@@ -103,8 +103,10 @@
    heroProgress=reduced||Math.abs(heroTarget-heroProgress)<.0004?heroTarget:heroProgress+(heroTarget-heroProgress)*(1-Math.pow(.8,heroDt/16.67));
    heroMoving=Math.abs(heroTarget-heroProgress)>=.0004;
    hero.style.setProperty('--hero-progress',heroProgress.toFixed(4));
-   visual.style.setProperty('--hero-x',reduced?'0px':`${pointerX.toFixed(2)}px`);
-   visual.style.setProperty('--hero-y',reduced?'0px':`${pointerY.toFixed(2)}px`);
+   hero.style.setProperty('--hero-x',reduced?'0px':`${pointerX.toFixed(2)}px`);
+   hero.style.setProperty('--hero-y',reduced?'0px':`${pointerY.toFixed(2)}px`);
+   hero.style.setProperty('--hero-tilt-x',reduced?'0deg':`${(-pointerY).toFixed(2)}deg`);
+   hero.style.setProperty('--hero-tilt-y',reduced?'0deg':`${(pointerX * 1.5).toFixed(2)}deg`);
    if(!root.classList.contains('webgl-motion-ready'))drawField(time);
   }
   activeCounters.forEach(item=>{
