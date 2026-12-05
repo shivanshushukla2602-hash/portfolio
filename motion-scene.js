@@ -30,13 +30,6 @@
 
   for (const chapter of chapters) {
     if (chapter.id === 'hire') continue;
-    if (chapter.id !== 'about') {
-      const field = document.createElement('div');
-      field.className = 'motion-field';
-      field.setAttribute('aria-hidden', 'true');
-      field.innerHTML = '<i></i><i></i><i></i>';
-      chapter.prepend(field);
-    }
     chapter.querySelectorAll(arrivals.join(',')).forEach((element, index) => {
       element.classList.add('motion-arrival');
       element.style.setProperty('--arrival-delay', (index % 4)*65 + 'ms');

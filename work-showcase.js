@@ -52,7 +52,6 @@
       caption.textContent = headings[index];
     }
     stage.style.setProperty('--stage-progress', (position / (screens.length - 1)).toFixed(4));
-    stage.style.setProperty('--stage-angle', (position * 51 - 16).toFixed(2) + 'deg');
 
     for (const [i, screen] of screens.entries()) {
       const offset = i - position;

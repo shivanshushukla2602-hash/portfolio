@@ -31,20 +31,15 @@
     for (let col = 0; col < 57; col++) {
       const u = col / 57;
       const v = row / 23;
-      const angle = u * tau;
-      const turn = v * tau;
-      const radius = 1.12 + .27 * Math.cos(turn);
-      const knotRadius = .82 + .28 * Math.cos(3 * angle);
+      const column = Math.floor(col / 5);
+      const x = (column - 5.5) * .27 + (col % 5 - 2) * .028;
+      const barHeight = .35 + .85 * (column / 11) + .21 * Math.cos(column * 1.6);
       points.push({
         spread: [Math.sin(col * 7 + row), Math.sin(row * 9 + col * 2), Math.cos(col * 9 + row * 4)],
         shapes: [
-          [radius * Math.cos(angle), radius * Math.sin(angle), .38 * Math.sin(turn) + .17 * Math.cos(angle * 3)],
+          [x, .66 - v * barHeight, .14 * Math.sin(row + col)],
           [(u - .5) * 3.18, Math.sin(u * tau + v * 4) * .45 + (v - .5) * .53, (v - .5) * 1.8],
-          [
-            (knotRadius + .15 * Math.cos(turn)) * Math.cos(2 * angle),
-            (knotRadius + .15 * Math.cos(turn)) * Math.sin(2 * angle),
-            .43 * Math.sin(3 * angle) + .17 * Math.sin(turn)
-          ]
+          [(u - .5) * 3.18, .48 * Math.sin(u * 4.1 + (v - .5) * 2) - (u - .5) * .82, (v - .5) * 1.55]
         ]
       });
     }

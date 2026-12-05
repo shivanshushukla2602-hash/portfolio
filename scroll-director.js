@@ -2,17 +2,6 @@
   'use strict';
 
   const CONFIG = {
-    tones: {
-      charcoal: '#0e0e0d', paper: '#e9e1cf', journal: '#111211', github: '#10100f',
-      work: '#131310', cream: '#eee2c8', connect: '#111210', footer: '#111210'
-    },
-    // Each pair supplies the two lighting states of a chapter.
-    lighting: {
-      charcoal: ['#123c45', '#542c40'], paper: ['#e5d5b9', '#f0dfc3'],
-      journal: ['#163b36', '#263256'], github: ['#292752', '#493127'],
-      work: ['#183441', '#482735'], cream: ['#e3c097', '#c6c9dc'],
-      connect: ['#493025', '#183a42'], footer: ['#183832', '#36283d']
-    },
     seamHeight: 48,
     readingLine: .5,
     headingDuration: 950,
@@ -64,23 +53,6 @@
       const scene = document.createElement('div');
       scene.className = 'scroll-atmosphere';
       scene.setAttribute('aria-hidden', 'true');
-      const [first, last] = CONFIG.lighting[section.dataset.tone];
-      scene.style.setProperty('--first-light', first);
-      scene.style.setProperty('--last-light', last);
-      if (['journal', 'cream', 'work', 'footer'].includes(section.dataset.tone)) {
-        const sculpture = document.createElement('div');
-        sculpture.className = 'scroll-sculpture';
-        // The angular frames share a perspective origin and turn in depth.
-        for (let band = 0; band < 7; band++) {
-          const bandElement = document.createElement('i');
-          bandElement.style.setProperty('--band', band);
-          sculpture.append(bandElement);
-        }
-        const stage = document.createElement('div');
-        stage.className = 'scroll-sculpture-stage';
-        stage.append(sculpture);
-        scene.append(stage);
-      }
       section.prepend(scene);
       return scene;
     });
@@ -90,11 +62,9 @@
       bounds.forEach(({ top, height }, i) => {
         if (top > y + viewport || top + height < y) return;
         const passage = clamp((y + viewport - top) / (viewport + height));
-        const distance = (y - top) / viewport;
         const style = scenes[i].style;
         style.setProperty('--light-mix', passage.toFixed(4));
-        style.setProperty('--turn', (distance * 87 + i * 29).toFixed(2) + 'deg');
-        style.setProperty('--pitch', (Math.sin(distance * 1.4) * 35).toFixed(2) + 'deg');
+        sections[i].style.setProperty('--scene-progress', passage.toFixed(4));
       });
     }
 
@@ -107,7 +77,7 @@
     let viewport, travel, bounds;
 
     seams.forEach((seam, index) => {
-      if (seam) seam.style.setProperty('--seam-from', CONFIG.tones[sections[index - 1].dataset.tone]);
+      if (seam) seam.style.setProperty('--seam-from', getComputedStyle(sections[index - 1]).getPropertyValue('--scene-base').trim());
     });
 
     function measure(y) {

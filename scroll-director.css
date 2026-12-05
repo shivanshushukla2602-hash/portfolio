@@ -37,70 +37,49 @@
 
 html.js .footer-clock { min-height: 1.5em; }
 
-.scroll-atmosphere {
+/* Section colors stay cohesive while the light shifts with scroll. */
+#hero { --scene-base: #10141e; --first-light: #202e49; --last-light: #322942; --light-origin: 72% 34%; }
+#about { --scene-base: #eae6df; --first-light: #f7efe3; --last-light: #d9d2e2; --light-origin: 15% 28%; }
+#journey { --scene-base: #121f1e; --first-light: #203d36; --last-light: #243044; --light-origin: 24% 38%; }
+#stats { --scene-base: #171623; --first-light: #302744; --last-light: #2c3c55; --light-origin: 76% 45%; }
+#work { --scene-base: #111a29; --first-light: #1d3149; --last-light: #302641; --light-origin: 22% 50%; }
+#hire { --scene-base: #eae1d6; --first-light: #fbf0df; --last-light: #d9cad5; --light-origin: 35% 22%; }
+#connect { --scene-base: #211820; --first-light: #443039; --last-light: #28394a; --light-origin: 50% 58%; }
+#footer { --scene-base: #101822; --first-light: #1c3041; --last-light: #342b3d; --light-origin: 50% 28%; }
+
+:is(#hero, #about, #journey, #stats, #work, #hire, #connect, #footer) {
+  background: var(--scene-base);
+}
+.scroll-atmosphere,
+.scroll-atmosphere::before {
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
-  overflow: clip;
-  background: radial-gradient(ellipse at 85% 48%, var(--first-light), transparent 85%);
+}
+.scroll-atmosphere {
+  z-index: -1;
+  background: radial-gradient(ellipse at var(--light-origin), var(--first-light), transparent 78%);
 }
 .scroll-atmosphere::before {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 3%, var(--last-light) 90%);
+  background: linear-gradient(125deg, transparent, var(--last-light) 70%);
   opacity: var(--light-mix, .45);
 }
-#hero > .scroll-atmosphere { z-index: 0; }
-#hire > .scroll-atmosphere { z-index: 0; }
+#hero > .scroll-atmosphere, #hire > .scroll-atmosphere { z-index: 0; }
+#hire::before { content: none; }
 #hire > .scroll-seam { z-index: 1; }
-.scroll-sculpture-stage {
-  position: sticky;
-  top: 0;
-  height: min(100%, 100svh);
-  perspective: 950px;
-}
-.scroll-sculpture {
-  position: absolute;
-  right: -4%;
-  top: 20%;
-  width: clamp(175px, 34vw, 620px);
-  aspect-ratio: 1;
-  transform-style: preserve-3d;
-  transform: rotateZ(-23deg) rotateX(var(--pitch, 12deg)) rotateY(var(--turn, 26deg));
-}
-.scroll-sculpture i {
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  border: clamp(2px, .45vw, 8px) solid;
-  border-color: #fff1cb9c #a1c9c155 #253e443d #d8b48e94;
-  box-shadow: inset 0 1px 1px #fff7d579, 0 2px 3px #09131942;
-  transform: rotateY(calc(var(--band) * 25.7deg)) rotateZ(calc(var(--band) * 9deg)) scaleY(.86);
-}
-[data-tone="paper"] .scroll-sculpture, [data-tone="cream"] .scroll-sculpture { opacity: .55; }
 @media (max-width: 760px) {
-  .scroll-sculpture { right: -16%; top: 19%; opacity: .62; }
+  #journey .journey-scene, #work .work-stage { background-color: var(--scene-base); }
+}
+@media (max-width: 700px) {
+  #stats .github-teaser-stage {
+    background: linear-gradient(var(--scene-base) 86%, transparent);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-sculpture-stage { position: relative; }
   .scroll-atmosphere::before { opacity: .45; }
-  .scroll-sculpture { transform: rotateZ(-23deg) rotateY(26deg); }
 }
 @media print { .scroll-atmosphere { display: none; } }
-
-[data-tone="journal"] .scroll-sculpture i,
-[data-tone="cream"] .scroll-sculpture i {
-  inset: calc(5% + var(--band) * 2%);
-  border-radius: 16%;
-  transform: rotateZ(calc(var(--band) * 14deg)) translateZ(calc(var(--band) * 6px));
-}
-[data-tone="work"] .scroll-sculpture i,
-[data-tone="footer"] .scroll-sculpture i {
-  border-radius: 4%;
-  transform: rotateY(calc(var(--band) * 25.7deg)) rotateZ(45deg) scale(.78);
-}
 
 /* Portrait and type share the baseline of an editorial spread. */
 #about { padding-block: clamp(66px, 8vw, 128px); }
@@ -115,30 +94,34 @@ html.js .footer-clock { min-height: 1.5em; }
 .about-head { grid-area: heading; align-self: end; }
 #about .about-head .folio { font-size: 12px; margin-bottom: 26px; }
 #about .about-head h2 { font: 550 clamp(60px, 6.9vw, 108px)/.98 Manrope,sans-serif; letter-spacing: -.073em; }
-#about .about-head h2 em { display: inline; color: #785236; font: italic 600 1em/1 Fraunces,Georgia,serif; letter-spacing: -.07em; }
+#about .about-head h2 em { display: inline; color: #64506d; font: italic 600 1em/1 Fraunces,Georgia,serif; letter-spacing: -.07em; }
 .about-story-copy { grid-area: story; align-self: start; max-width: 48ch; }
-#about .about-story-copy p { font: 450 16px/1.6 Manrope,sans-serif; color: #494237; }
-#about .about-story-copy .about-lead { font: 500 clamp(21px, 2vw, 30px)/1.35 Manrope,sans-serif; letter-spacing: -.035em; color: #27251e; margin-bottom: 12px; }
+#about .about-story-copy p { font: 450 16px/1.6 Manrope,sans-serif; color: #4b434f; }
+#about .about-story-copy .about-lead { font: 500 clamp(21px, 2vw, 30px)/1.35 Manrope,sans-serif; letter-spacing: -.035em; color: #24202a; margin-bottom: 12px; }
 .about-study { border-top: 1px solid #766c584d; margin-top: 22px; padding-top: 16px; }
 #about .about-study h3 { font: 700 12px/1.5 Manrope,sans-serif; margin-bottom: 5px; }
 #about .about-work-link { display: inline-flex; align-items: center; gap: 26px; min-height: 44px; margin-top: 16px; border-bottom: 1px solid; font-weight: 650; }
 .about-print { grid-area: photo; margin: 0; align-self: center; }
 .about-negative { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4/5; background: #080808; }
 .about-negative img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-.about-folds { position: absolute; inset: 0; overflow: hidden; perspective: 650px; pointer-events: none; }
-.about-folds i {
-  position: absolute; left: -10%; bottom: -30%; width: 9%; height: 64%;
-  transform: rotate(27deg); transform-origin: bottom;
-  background: linear-gradient(90deg,#75503a,#c39767 43%,#e6c59b 48%,#8d6748 52%,#49372a);
-}
-.about-folds i:nth-child(2) { left: -3%; bottom: -32%; }
-.about-folds i:nth-child(3) { left: 4%; bottom: -34%; }
 .about-print figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #766c5866; font-size: 12px; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .about-negative img { transform: scale(1.09) translateY(calc((.5 - var(--pass,.5)) * 7%)); }
-  .about-folds i { transform: translateY(calc((.5 - var(--pass,.5)) * 42%)) rotate(27deg) rotateY(calc((var(--pass,.5) - .5) * 65deg)); }
-  .about-folds i:nth-child(2) { translate: 0 calc((.5 - var(--pass,.5)) * 16%); }
-  .about-folds i:nth-child(3) { translate: 0 calc((.5 - var(--pass,.5)) * 29%); }
+  /* Give the content depth without placing artwork over the copy. */
+  .about-negative img {
+    transform: scale(1.08) translateY(calc((.5 - var(--scene-progress, .5)) * 10%));
+  }
+  .about-print {
+    transform: perspective(1450px) rotateY(calc((.5 - var(--scene-progress, .5)) * 10deg));
+  }
+  #journey .journey-art {
+    transform: perspective(950px) rotateY(calc((.5 - var(--scene-progress, .5)) * 15deg));
+  }
+  #hire .invite-title-line + .invite-title-line {
+    translate: calc((var(--scene-progress, .5) - .5) * 24px);
+  }
+  #footer .footer-identity {
+    transform: perspective(1200px) rotateX(calc((.5 - var(--scene-progress, .5)) * 16deg));
+  }
 }
 @media (max-width: 700px) {
   .about-spread { grid-template-columns: 1fr; grid-template-areas: "heading" "photo" "story"; gap: 22px; }
