@@ -90,12 +90,7 @@ html.js .footer-clock { min-height: 1.5em; }
     align-items: center;
     padding-block: 0 24px;
   }
-  #hero #hero-heading {
-    grid-row: 2;
-    z-index: 2;
-    -webkit-text-stroke: 1px var(--menu-paper);
-    paint-order: stroke fill;
-  }
+  #hero #hero-heading { grid-row: 2; }
   #hero .hero-caption-row {
     grid-row: 3;
     align-self: end;
