@@ -74,6 +74,8 @@
  const hero=$('#hero'),canvas=$('#heroField'),ctx=canvas.getContext('2d');
  let raf=0,scrollY=window.scrollY,heroHeight=1,heroWidth=1,travel=1,heroInView=true;
  let pointerX=0,pointerY=0,fieldStart=performance.now(),resizeTimer=0,heroProgress=0,heroMotionTime=0;
+ const heroHover = matchMedia('(hover: hover) and (pointer: fine)');
+ const ambient = { x: .5, y: .5, targetX: .5, targetY: .5, strength: 0, active: false };
  const activeCounters=new Set();
  const counters=$$('[data-count]').map(node=>({node,target:Number(node.dataset.count),start:0,done:false}));
  function requestFrame(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
@@ -93,10 +95,64 @@
    ctx.fillStyle=`rgba(238,226,198,${.08+(i%4)*.035})`;ctx.fillRect(x,y,i%4===0?2:1,i%4===0?2:1);
   }
  }
+
+ function drawHoverLight(time, dt) {
+  const blocked = reduced || root.classList.contains('is-booting') ||
+    root.classList.contains('mail-panel-open') || Boolean($('dialog[open]'));
+  if (blocked) {
+   ambient.active = false;
+   ambient.strength = 0;
+   return false;
+  }
+
+  const ease = 1 - Math.exp(-dt / 140);
+  ambient.x += (ambient.targetX - ambient.x) * ease;
+  ambient.y += (ambient.targetY - ambient.y) * ease;
+  ambient.strength += ((ambient.active ? 1 : 0) - ambient.strength) * ease;
+  if (!ctx || ambient.strength < .012) return ambient.active;
+
+  const x = ambient.x * heroWidth;
+  const y = ambient.y * heroHeight;
+  const radius = Math.min(heroWidth * .39, 520);
+  const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  light.addColorStop(0, '#fffdf8e8');
+  light.addColorStop(.28, '#f6e3c6ba');
+  light.addColorStop(.67, '#bc9e733e');
+  light.addColorStop(1, '#bc9e7300');
+  ctx.save();
+  ctx.globalAlpha = ambient.strength;
+  ctx.fillStyle = light;
+  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+
+  // Draw open waves through the lit area. They stay behind the title and the portrait.
+  const phase = time * .0012;
+  const line = ctx.createLinearGradient(x - radius, y, x + radius, y);
+  line.addColorStop(0, '#9e805700');
+  line.addColorStop(.29, '#9e80575c');
+  line.addColorStop(.58, '#fffaf0d9');
+  line.addColorStop(1, '#9e805700');
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1.2;
+  for (let strand = 0; strand < 6; strand++) {
+   ctx.beginPath();
+   for (let point = 0; point <= 36; point++) {
+    const t = point / 36;
+    const arc = Math.sin(t * Math.PI);
+    const dx = (t * 2 - 1) * radius;
+    const dy = Math.sin(t * 4.5 + phase + strand * .19) * radius * .19 * arc +
+      (strand - 2.5) * radius * .038;
+    if (point === 0) ctx.moveTo(x + dx, y + dy);
+    else ctx.lineTo(x + dx, y + dy);
+   }
+   ctx.stroke();
+  }
+  ctx.restore();
+  return true;
+ }
  function render(time){
   raf=0;$('#scrollProgress').style.transform=`scaleX(${clamp(scrollY/travel)})`;
   const runningField=!reduced&&heroInView&&!modal.open&&!root.classList.contains('webgl-motion-ready')&&time-fieldStart<4800;
-  let heroMoving=false;
+  let heroMoving=false, hoverMoving=false;
   if(heroInView){
    const heroTarget=reduced?0:clamp(scrollY/(heroHeight*.78));
    const heroDt=Math.min(40,heroMotionTime?time-heroMotionTime:16.67);heroMotionTime=time;
@@ -107,7 +163,10 @@
    hero.style.setProperty('--hero-y',reduced?'0px':`${pointerY.toFixed(2)}px`);
    hero.style.setProperty('--hero-tilt-x',reduced?'0deg':`${(-pointerY).toFixed(2)}deg`);
    hero.style.setProperty('--hero-tilt-y',reduced?'0deg':`${(pointerX * 1.5).toFixed(2)}deg`);
-   if(!root.classList.contains('webgl-motion-ready'))drawField(time);
+   if (!root.classList.contains('webgl-motion-ready')) {
+    drawField(time);
+    hoverMoving = drawHoverLight(time, heroDt);
+   }
   }
   activeCounters.forEach(item=>{
    if(!item.start)item.start=time;
@@ -115,7 +174,7 @@
    item.node.textContent=String(Math.round(item.target*(1-Math.pow(1-p,3))));
    if(p===1){item.done=true;activeCounters.delete(item);}
   });
-  if(runningField||activeCounters.size||heroMoving)requestFrame();
+  if(runningField||activeCounters.size||heroMoving||hoverMoving)requestFrame();
  }
  if('IntersectionObserver' in window){
   const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -134,10 +193,33 @@
  }
  window.addEventListener('scroll',()=>{scrollY=window.scrollY;requestFrame();},{passive:true});
  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,90);},{passive:true});
- hero.addEventListener('pointermove',event=>{
-  if(reduced||!fine.matches)return;pointerX=(event.clientX/innerWidth-.5)*6;pointerY=(event.clientY/innerHeight-.5)*5;requestFrame();
- },{passive:true});
- hero.addEventListener('pointerleave',()=>{pointerX=pointerY=0;requestFrame();});
+ hero.addEventListener('pointermove', event => {
+  if (reduced || !heroHover.matches || event.pointerType === 'touch') return;
+  const bounds = hero.getBoundingClientRect();
+  ambient.targetX = clamp((event.clientX - bounds.left) / bounds.width);
+  ambient.targetY = clamp((event.clientY - bounds.top) / bounds.height);
+  if (!ambient.active && ambient.strength < .012) {
+   ambient.x = ambient.targetX;
+   ambient.y = ambient.targetY;
+  }
+  ambient.active = true;
+  if (fine.matches) {
+   pointerX = (event.clientX / innerWidth - .5) * 6;
+   pointerY = (event.clientY / innerHeight - .5) * 5;
+  }
+  requestFrame();
+ }, { passive: true });
+ hero.addEventListener('pointerleave', () => {
+  ambient.active = false;
+  pointerX = pointerY = 0;
+  requestFrame();
+ });
+ heroHover.addEventListener('change', () => {
+  if (heroHover.matches) return;
+  ambient.active = false;
+  pointerX = pointerY = 0;
+  requestFrame();
+ });
  // Project a ribbon of parallel strands behind the still portrait.
  const portrait = hero.querySelector('.hero-portrait-plane');
  const trails = portrait.querySelector('.portrait-light-trails');
@@ -234,7 +316,7 @@
 
  document.addEventListener('visibilitychange',()=>{
   root.classList.toggle('motion-paused',document.hidden||!heroInView||modal.open);
-  if(document.hidden){cancelAnimationFrame(raf);raf=0;activeCounters.forEach(c=>{c.node.textContent=String(c.target);c.done=true;});activeCounters.clear();}else requestFrame();
+  if(document.hidden){ambient.active=false;ambient.strength=0;cancelAnimationFrame(raf);raf=0;activeCounters.forEach(c=>{c.node.textContent=String(c.target);c.done=true;});activeCounters.clear();}else requestFrame();
  });
 
  // The existing light-theme SevaRecover build, inside a native dialog.

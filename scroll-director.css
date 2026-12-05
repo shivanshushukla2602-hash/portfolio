@@ -61,6 +61,7 @@ html.js .footer-clock { min-height: 1.5em; }
 
 #hero::after, #journey::before, #hire::before, #footer::before { content: none; }
 #hero .hero-atmosphere { opacity: .22; }
+#hero #heroField { opacity: .86; }
 #hero :is(.hero-visual, .hero-flow-art, .portrait-light-trails) { filter: grayscale(1); }
 #hero #hero-heading {
   color: var(--portfolio-ink);
