@@ -93,7 +93,7 @@
     const dotScale = Math.max(.7, Math.min(1.35, scale / 120));
     layers.forEach((layer, i) => {
       const r = (.66 + i * .13) * dotScale;
-      ink.fillStyle = 'rgb(231 218 194 / ' + (.19 + i * .14) + ')';
+      ink.fillStyle = 'rgb(91 69 45 / ' + (.19 + i * .14) + ')';
       ink.beginPath();
       for (let p = 0; p < layer.length; p += 2) {
         const x = layer[p], y = layer[p + 1];

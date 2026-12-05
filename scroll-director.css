@@ -1,27 +1,3 @@
-.scroll-seam {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: min(22px, var(--seam-height, 0px));
-  pointer-events: none;
-  background: linear-gradient(to bottom, var(--seam-from) 0%, transparent 100%);
-  transform-origin: top;
-}
-
-/* Place the blend above Hire’s painted sheen and below its text. */
-[data-tone="cream"] > .scroll-seam { z-index: 0; }
-[data-tone="cream"] > .chapter-inner { position: relative; z-index: 1; }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .scroll-seam {
-    transform: scaleY(calc(.9 + .1 * var(--entry, 1)));
-  }
-}
-
-@media print {
-  .scroll-seam { display: none; }
-}
-
 @media screen and (prefers-reduced-motion: no-preference) {
   .scroll-heading.has-arrived {
     animation: chapter-heading-enter var(--heading-duration) var(--heading-easing);
@@ -37,66 +13,80 @@
 
 html.js .footer-clock { min-height: 1.5em; }
 
-/* Warm limestone, ink and forest share an aged brass accent. */
+/* The explorer menu’s cream and ink carry through the portfolio. */
 :root {
-  --portfolio-brass: #dfc091;
-  --portfolio-ink: #111613;
-  --portfolio-limestone: #f2eee4;
+  color-scheme: light;
+  --menu-paper: #eee2c6;
+  --page-paper: var(--menu-paper);
+  --portfolio-ink: #211e18;
+  --portfolio-muted: #51483a;
+  --portfolio-accent: #735738;
+  --portfolio-rule: #211e1842;
+  --portfolio-surface: #fff8e540;
+  --text-white: var(--portfolio-ink);
+  --text-gray-300: var(--portfolio-muted);
+  --text-gray-400: var(--portfolio-muted);
+  --text-gray-500: var(--portfolio-muted);
+  --accent: var(--portfolio-accent);
+  --accent-dark: var(--portfolio-ink);
+  background: var(--page-paper);
+  color: var(--portfolio-ink);
 }
-#hero { --scene-base: #111613; --first-light: #263a31; --last-light: #3c3426; --light-origin: 74% 36%; }
-#about { --scene-base: #f2eee4; --first-light: #faf8ef; --last-light: #d9d8c4; --light-origin: 16% 24%; }
-#journey { --scene-base: #16231f; --first-light: #244238; --last-light: #323d2d; --light-origin: 18% 42%; }
-#stats { --scene-base: #151817; --first-light: #35362b; --last-light: #28392f; --light-origin: 76% 45%; }
-#work { --scene-base: #121c18; --first-light: #253f35; --last-light: #34382a; --light-origin: 22% 42%; }
-#hire { --scene-base: #eee5d6; --first-light: #faf4e8; --last-light: #d5c6ab; --light-origin: 36% 22%; }
-#connect { --scene-base: #211e19; --first-light: #443b2b; --last-light: #303c32; --light-origin: 50% 58%; }
-#footer { --scene-base: #131814; --first-light: #26362b; --last-light: #382f24; --light-origin: 48% 28%; }
+@media (prefers-reduced-motion: reduce), print {
+  :root { --page-paper: var(--menu-paper) !important; }
+}
+:is(#hero, #about, #journey, #stats, #work, #hire, #connect, #footer) {
+  background: transparent;
+  color: var(--portfolio-ink);
+  --ink: var(--portfolio-ink);
+  --muted: var(--portfolio-muted);
+  --hairline: var(--portfolio-rule);
+}
+.site-nav {
+  background: color-mix(in srgb, var(--page-paper) 88%, transparent);
+  border-bottom: 1px solid var(--portfolio-rule);
+}
+.site-nav .brand-wordmark, .site-nav .menu-toggle { color: var(--portfolio-ink); }
+.site-nav .brand-wordmark > span { background: none; color: var(--portfolio-ink); }
+.site-nav .brand-wordmark > .brand-surname { background: none; color: var(--portfolio-accent); }
+.site-nav .brand-wordmark::after { background: linear-gradient(90deg, transparent, #73573866, transparent); }
+.site-nav .hire-pill {
+  background: var(--portfolio-ink);
+  border-color: var(--portfolio-ink);
+  color: var(--menu-paper);
+}
+.site-nav .menu-toggle { border-color: var(--portfolio-rule); }
+.menu-glyph i { background: var(--portfolio-ink); }
+.explorer-menu { background: var(--menu-paper); color: var(--portfolio-ink); }
 
-.site-nav { background: #111613e8; border-bottom: 1px solid #dfc0912b; }
-.site-nav .hire-pill { background: var(--portfolio-brass); color: var(--portfolio-ink); }
-#hero #hero-heading { letter-spacing: -.072em; }
+#hero::after, #journey::before, #hire::before, #footer::before { content: none; }
+#hero .hero-atmosphere { opacity: .22; }
+#hero #hero-heading { color: var(--portfolio-ink); letter-spacing: -.072em; text-shadow: none; }
+#hero #hero-heading > span:last-child .title-word {
+  color: var(--portfolio-ink);
+  background: none;
+  animation: none;
+}
+#hero .hero-bottom { border-color: var(--portfolio-rule); }
+#hero .hero-meta-label, #hero .hero-context p, #hero .hero-intro, #hero .scroll-cue {
+  color: var(--portfolio-muted);
+}
 #hero .hero-work-link {
-  border: 1px solid #dfc09170;
-  background: #111613bd;
-  color: #f8efdd;
+  border: 1px solid var(--portfolio-rule);
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
   padding: 0 16px;
   min-height: 44px;
 }
-#hero .hero-work-link:hover { background: #dfc091; color: var(--portfolio-ink); }
-
-:is(#hero, #about, #journey, #stats, #work, #hire, #connect, #footer) {
-  background: var(--scene-base);
+#hero .hero-work-link:hover { background: var(--portfolio-ink); color: var(--menu-paper); }
+#portfolioLoader { background: var(--menu-paper); color: var(--portfolio-ink); }
+#portfolioLoader .loader-guide { stroke: var(--portfolio-rule); }
+#portfolioLoader .loader-fold-assembly path:nth-child(1) { fill: #9a7b56; }
+#portfolioLoader .loader-fold-assembly path:nth-child(2) { fill: #382e21; }
+#portfolioLoader .loader-fold-assembly path:nth-child(3) { fill: #725838; }
+#portfolioLoader .loader-plates i {
+  background: linear-gradient(140deg, #eadab5, #f8efd9 58%, #dac59a);
 }
-.scroll-atmosphere,
-.scroll-atmosphere::before {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.scroll-atmosphere {
-  z-index: -1;
-  background: radial-gradient(ellipse at var(--light-origin), var(--first-light), transparent 78%);
-}
-.scroll-atmosphere::before {
-  content: '';
-  background: linear-gradient(125deg, transparent, var(--last-light) 70%);
-  opacity: var(--light-mix, .45);
-}
-#hero > .scroll-atmosphere, #hire > .scroll-atmosphere { z-index: 0; }
-#hire::before { content: none; }
-#hire > .scroll-seam { z-index: 1; }
-@media (max-width: 760px) {
-  #journey .journey-scene, #work .work-stage { background-color: var(--scene-base); }
-}
-@media (max-width: 700px) {
-  #stats .github-teaser-stage {
-    background: linear-gradient(var(--scene-base) 86%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-atmosphere::before { opacity: .45; }
-}
-@media print { .scroll-atmosphere { display: none; } }
 
 /* A full-width introduction over a portrait and a field-note panel. */
 #about { padding-block: clamp(70px, 8vw, 122px); }
@@ -109,18 +99,18 @@ html.js .footer-clock { min-height: 1.5em; }
 }
 .about-head {
   grid-area: heading;
-  border-bottom: 1px solid #17221a43;
+  border-bottom: 1px solid var(--portfolio-rule);
   padding-bottom: clamp(20px, 3vw, 34px);
 }
 #about .about-head .folio { font-size: 12px; margin-bottom: 16px; }
 #about .about-head h2 {
   font: 480 clamp(49px, 7vw, 108px)/1 Manrope,sans-serif;
   letter-spacing: -.07em;
-  color: #19251d;
+  color: var(--portfolio-ink);
 }
 #about .about-head h2 em {
   display: inline;
-  color: #3a5544;
+  color: var(--portfolio-accent);
   font: italic 600 1em/1 Fraunces,Georgia,serif;
 }
 .about-story-copy {
@@ -131,14 +121,14 @@ html.js .footer-clock { min-height: 1.5em; }
   align-items: flex-start;
   justify-content: center;
   padding: clamp(22px, 4vw, 64px);
-  background: #192820;
-  color: var(--portfolio-limestone);
+  background: var(--portfolio-surface);
+  border: 1px solid var(--portfolio-rule);
 }
-#about .about-story-copy p { font: 450 15px/1.6 Manrope,sans-serif; color: #e1ded0; }
+#about .about-story-copy p { font: 450 15px/1.6 Manrope,sans-serif; color: var(--portfolio-muted); }
 #about .about-story-copy .about-lead {
   font: 500 clamp(23px, 3vw, 41px)/1.2 Manrope,sans-serif;
   letter-spacing: -.045em;
-  color: #fcf7e8;
+  color: var(--portfolio-ink);
   margin-bottom: 18px;
 }
 #about .about-work-link {
@@ -147,11 +137,11 @@ html.js .footer-clock { min-height: 1.5em; }
   gap: 22px;
   min-height: 44px;
   margin-top: 22px;
-  border-bottom: 1px solid #dfc09186;
-  color: var(--portfolio-brass);
+  border-bottom: 1px solid var(--portfolio-rule);
+  color: var(--portfolio-accent);
   font-weight: 650;
 }
-#about .about-work-link:focus-visible { outline-color: var(--portfolio-brass); }
+#about .about-work-link:focus-visible { outline-color: var(--portfolio-accent); }
 .about-print { grid-area: photo; margin: 0; min-width: 0; align-self: center; }
 .about-negative { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 6/5; background: #080808; }
 .about-negative img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 5%; }
@@ -162,17 +152,17 @@ html.js .footer-clock { min-height: 1.5em; }
   grid-template-columns: minmax(0, .45fr) minmax(0, 1.35fr) auto;
   gap: 12px 24px;
   align-items: baseline;
-  border-block: 1px solid #17221a43;
+  border-block: 1px solid var(--portfolio-rule);
   padding: 20px 0;
 }
 #about .about-study h3 { font: 750 14px/1.4 Manrope,sans-serif; }
-#about .about-study p { font: 450 15px/1.55 Manrope,sans-serif; color: #3f4940; }
+#about .about-study p { font: 450 15px/1.55 Manrope,sans-serif; color: var(--portfolio-muted); }
 #about .about-study a { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 
 #work {
-  --work-beige: var(--portfolio-brass);
-  --work-muted: #dedbcf;
-  --work-rule: #dfc09144;
+  --work-beige: var(--portfolio-accent);
+  --work-muted: var(--portfolio-muted);
+  --work-rule: var(--portfolio-rule);
 }
 #work .work-heading { padding-bottom: clamp(20px, 2.6vw, 36px); }
 .work-directory {
@@ -187,15 +177,15 @@ html.js .footer-clock { min-height: 1.5em; }
   align-items: center;
   min-height: 44px;
   font: 650 14px/1.3 Manrope,sans-serif;
-  color: #f6eeda;
+  color: var(--portfolio-ink);
 }
 #work .work-directory a:is(:hover, :focus-visible) {
-  color: var(--portfolio-brass);
+  color: var(--portfolio-accent);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 #work .work-stage-volume {
-  background: radial-gradient(ellipse at 50% 50%, #d4bc7e23, transparent 65%);
+  background: radial-gradient(ellipse at 50% 50%, #73573824, transparent 65%);
 }
 @media (min-width: 761px) {
   #work .work-stage-ready { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); }
@@ -225,4 +215,57 @@ html.js .footer-clock { min-height: 1.5em; }
   .about-negative { aspect-ratio: 1.22; }
   .about-negative img { object-position: 50% 12%; }
   .about-study { grid-template-columns: 1fr; }
+}
+
+#journey :is(.journey-heading .folio, .journey-tag, .journey-practice dt, #journey-heading em) {
+  color: var(--portfolio-accent);
+}
+#journey h3, #journey .journey-skills li { color: var(--portfolio-ink); }
+#journey .journal-entry, #journey .journey-skills li, #journey .journey-practice {
+  border-color: var(--portfolio-rule);
+}
+#stats {
+  --teaser-ink: var(--portfolio-ink);
+  --teaser-muted: var(--portfolio-muted);
+  --teaser-accent: var(--portfolio-accent);
+  --teaser-rule: var(--portfolio-rule);
+}
+#stats .github-teaser-primary, #work .work-link--primary, #connect .connect-email {
+  background: var(--portfolio-ink);
+  border-color: var(--portfolio-ink);
+  color: var(--menu-paper);
+}
+#stats .github-teaser-primary:is(:hover, :focus-visible),
+#work .work-link--primary:is(:hover, :focus-visible),
+#connect .connect-email:is(:hover, :focus-visible) {
+  background: #433725;
+  color: var(--menu-paper);
+}
+#work .work-description, #work .work-link:not(.work-link--primary) { color: var(--portfolio-ink); }
+#work .work-link:not(.work-link--primary) { border-color: var(--portfolio-rule); }
+#work .work-link:not(.work-link--primary):hover { background: var(--portfolio-surface); }
+#hire { --hire-rule: var(--portfolio-rule); }
+#connect .folio, #follow-heading em, #connect .connect-intro { color: var(--portfolio-accent); }
+#connect :is(#follow-heading, .connect-profiles a, .connect-profiles a:hover) { color: var(--portfolio-ink); }
+#connect, #footer { border-color: var(--portfolio-rule); }
+#footer {
+  --footer-ink: var(--portfolio-ink);
+  --footer-muted: var(--portfolio-muted);
+  --footer-accent: var(--portfolio-accent);
+  --footer-rule: var(--portfolio-rule);
+}
+#footer .footer-name { color: var(--portfolio-ink); }
+.project-modal, #mailPanel, #mailPanel .mail-panel-header {
+  background: var(--menu-paper);
+  color: var(--portfolio-ink);
+}
+#mailPanel { --mail-rule: var(--portfolio-rule); }
+#mailPanel :is(.mail-panel-field-name, input, textarea, #mailPanelStatus) { color: var(--portfolio-muted); }
+#mailPanel .mail-panel-send { background: var(--portfolio-ink); color: var(--menu-paper); }
+#mailPanel .mail-panel-close { border-color: var(--portfolio-rule); }
+@media (max-width: 760px) {
+  #journey .journey-scene, #work .work-stage { background-color: var(--page-paper); }
+}
+@media (max-width: 700px) {
+  #stats .github-teaser-stage { background: linear-gradient(var(--page-paper) 86%, transparent); }
 }

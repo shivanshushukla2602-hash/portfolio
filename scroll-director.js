@@ -2,7 +2,11 @@
   'use strict';
 
   const CONFIG = {
-    seamHeight: 48,
+    paperStops: {
+      charcoal: [238, 226, 198], paper: [250, 242, 224], journal: [225, 211, 179],
+      github: [246, 236, 213], work: [226, 207, 170], cream: [249, 238, 215],
+      connect: [225, 209, 180], footer: [238, 226, 198]
+    },
     readingLine: .5,
     headingDuration: 950,
     headingEasing: 'cubic-bezier(.17,.77,.21,1)'
@@ -10,7 +14,7 @@
 
   const root = document.documentElement;
   const sections = [...document.querySelectorAll('main > section[data-tone], footer[data-tone]')];
-  const seams = sections.map(section => section.querySelector(':scope > .scroll-seam'));
+  const paperColors = sections.map(section => CONFIG.paperStops[section.dataset.tone]);
   const clamp = value => Math.min(1, Math.max(0, value));
 
   function isPaused() {
@@ -49,22 +53,23 @@
     updateClock();
 
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-    const scenes = sections.map(section => {
-      const scene = document.createElement('div');
-      scene.className = 'scroll-atmosphere';
-      scene.setAttribute('aria-hidden', 'true');
-      section.prepend(scene);
-      return scene;
-    });
-
-    function lightVisibleScenes(y) {
+    function paintScrollColor(y) {
       if (motionPreference.matches) return;
-      bounds.forEach(({ top, height }, i) => {
+      const line = y + viewport * CONFIG.readingLine;
+      const next = colorAnchors.findIndex(anchor => anchor > line);
+      const from = Math.max(0, next < 0 ? colorAnchors.length - 1 : next - 1);
+      const to = next < 0 ? from : next;
+      const range = colorAnchors[to] - colorAnchors[from];
+      const amount = range > 0 ? clamp((line - colorAnchors[from]) / range) : 0;
+      const eased = amount * amount * (3 - 2 * amount);
+      const channels = paperColors[from].map((start, channel) =>
+        (start + (paperColors[to][channel] - start) * eased).toFixed(2));
+      root.style.setProperty('--page-paper', `rgb(${channels.join(' ')})`);
+
+      bounds.forEach(({ top, height }, index) => {
         if (top > y + viewport || top + height < y) return;
         const passage = clamp((y + viewport - top) / (viewport + height));
-        const style = scenes[i].style;
-        style.setProperty('--light-mix', passage.toFixed(4));
-        sections[i].style.setProperty('--scene-progress', passage.toFixed(4));
+        sections[index].style.setProperty('--scene-progress', passage.toFixed(4));
       });
     }
 
@@ -74,11 +79,7 @@
     let paused = isPaused();
     let previousY = 0;
     let previousTime = 0;
-    let viewport, travel, bounds;
-
-    seams.forEach((seam, index) => {
-      if (seam) seam.style.setProperty('--seam-from', getComputedStyle(sections[index - 1]).getPropertyValue('--scene-base').trim());
-    });
+    let viewport, travel, bounds, colorAnchors;
 
     function measure(y) {
       viewport = innerHeight;
@@ -87,9 +88,11 @@
         const { top, height } = section.getBoundingClientRect();
         return { top: top + y, height };
       });
-      const heights = sections.map((section, i) => seams[i] &&
-        Math.min(CONFIG.seamHeight, parseFloat(getComputedStyle(section).paddingTop)));
-      seams.forEach((seam, i) => seam?.style.setProperty('--seam-height', heights[i] + 'px'));
+      colorAnchors = bounds.map(({ top, height }, index) => {
+        if (index === 0) return viewport * CONFIG.readingLine;
+        if (index === bounds.length - 1) return travel + viewport * CONFIG.readingLine;
+        return Math.min(travel + viewport * CONFIG.readingLine, top + Math.min(height / 2, viewport * .55));
+      });
       dirty = false;
     }
 
@@ -98,7 +101,7 @@
       if (isPaused()) return;
       const y = window.scrollY;
       if (dirty) measure(y);
-      lightVisibleScenes(y);
+      paintScrollColor(y);
       const velocity = rebase ? 0 : (y - previousY) / Math.max(1, now - previousTime);
       const direction = Math.sign(velocity);
       const line = y + viewport * CONFIG.readingLine;
