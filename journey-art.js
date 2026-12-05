@@ -53,7 +53,7 @@
       ink.stroke();
       ink.restore();
     }
-    ink.strokeStyle = colors[2];
+    ink.strokeStyle = colors[0];
     ink.lineWidth = 10;
     ink.beginPath();
     ink.moveTo(187, 228 + (1 - progress) * 20);
