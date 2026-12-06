@@ -51,7 +51,8 @@
     const lift = smooth(clamp((elapsed - 172) / (duration - 172)));
     stage.style.setProperty('--letter-fold', (unfold * 180).toFixed(2) + 'deg');
     stage.style.setProperty('--letter-lid-layer', unfold >= .5 ? '0' : '3');
-    stage.style.setProperty('--letter-rise', (-lift * 44).toFixed(2) + '%');
+    // A restrained rise keeps the letter legible without covering the chapter title.
+    stage.style.setProperty('--letter-rise', (-lift * 27).toFixed(2) + '%');
 
     if (elapsed !== target) schedule();
     else last = null;
