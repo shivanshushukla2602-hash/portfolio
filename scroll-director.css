@@ -474,18 +474,39 @@ html.js .footer-clock { min-height: 1.5em; }
 
 #hire {
   background:
-    radial-gradient(circle at calc(82% + (var(--scene-progress, .5) - .5) * 14%) 20%, #171512 0 11%, transparent 29%),
-    radial-gradient(circle at 18% 76%, #b89b7648, transparent 32%),
-    linear-gradient(132deg, #f7f0e4 0%, #eee3d0 58%, #e3d1b6 100%);
+    radial-gradient(circle at 15% 78%, #b89b7640, transparent 32%),
+    linear-gradient(132deg, #fbf6eb 0%, #f0e5d3 58%, #e5d3b8 100%);
 }
-#hire .invite-layout { position: relative; }
+#hire .invite-layout {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(24px, 3.5vw, 48px);
+}
+#hire .invite-layout::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: clamp(260px, 34vw, 520px);
+  aspect-ratio: 1;
+  top: 9%;
+  right: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9e5a8 0 12%, #dbc09644 38%, transparent 71%);
+  filter: blur(1px);
+  opacity: .8;
+  animation: hire-glow-drift 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
 #hire-heading {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
   align-items: end;
-  gap: clamp(18px, 5vw, 90px);
+  gap: clamp(18px, 6vw, 110px);
   font-size: clamp(54px, 9.2vw, 136px);
+  letter-spacing: -.07em;
 }
+#hire-heading .invite-title-line:first-child { align-self: start; }
+#hire-heading .invite-title-line + .invite-title-line { align-self: end; }
 #hire .invite-title-line + .invite-title-line {
   margin-top: 0;
   padding-inline-end: 0;
@@ -498,7 +519,7 @@ html.js .footer-clock { min-height: 1.5em; }
   padding: clamp(23px, 3vw, 38px) clamp(18px, 2.5vw, 34px);
   border: 1px solid #1917142e;
   border-radius: 3px;
-  background: linear-gradient(110deg, #fffaf0a8, #e9dac180);
+  background: linear-gradient(110deg, #fffaf0c7, #e9dac180);
   box-shadow: 0 22px 55px #5a43231a;
 }
 #hire .chapter-lead { max-width: 50ch; }
@@ -516,8 +537,16 @@ html.js .footer-clock { min-height: 1.5em; }
   transform: translateY(-3px);
 }
 #hire::after { background: linear-gradient(118deg, transparent 42%, #fff7 51%, transparent 60%); }
+@keyframes hire-glow-drift {
+  from { transform: translate3d(-12px, 5px, 0) scale(.92); opacity: .55; }
+  to { transform: translate3d(10px, -12px, 0) scale(1.06); opacity: .9; }
+}
 @media (max-width: 680px) {
   #hire-heading { grid-template-columns: 1fr; gap: 0; }
   #hire .invite-title-line + .invite-title-line { text-align: right; }
   #hire .invite-details { padding-inline: 18px; }
+  #hire .invite-layout::before { right: -28%; top: 21%; width: 78vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hire .invite-layout::before { animation: none; }
 }
