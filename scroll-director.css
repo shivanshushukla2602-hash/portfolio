@@ -472,7 +472,52 @@ html.js .footer-clock { min-height: 1.5em; }
   #work, #connect, #footer, #journey, #stats { --scene-progress: .5 !important; }
 }
 
-#hire-heading em { color: var(--portfolio-accent); }
-#hire .solid-action { background: var(--portfolio-ink); color: var(--menu-paper); }
-#hire .solid-action:hover { background: #333; }
+#hire {
+  background:
+    radial-gradient(circle at calc(82% + (var(--scene-progress, .5) - .5) * 14%) 20%, #171512 0 11%, transparent 29%),
+    radial-gradient(circle at 18% 76%, #b89b7648, transparent 32%),
+    linear-gradient(132deg, #f7f0e4 0%, #eee3d0 58%, #e3d1b6 100%);
+}
+#hire .invite-layout { position: relative; }
+#hire-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: end;
+  gap: clamp(18px, 5vw, 90px);
+  font-size: clamp(54px, 9.2vw, 136px);
+}
+#hire .invite-title-line + .invite-title-line {
+  margin-top: 0;
+  padding-inline-end: 0;
+  text-align: right;
+}
+#hire-heading em { color: var(--portfolio-accent); text-shadow: 0 10px 24px #59462b22; }
+#hire .invite-details {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(23px, 3vw, 38px) clamp(18px, 2.5vw, 34px);
+  border: 1px solid #1917142e;
+  border-radius: 3px;
+  background: linear-gradient(110deg, #fffaf0a8, #e9dac180);
+  box-shadow: 0 22px 55px #5a43231a;
+}
+#hire .chapter-lead { max-width: 50ch; }
+#hire .solid-action {
+  min-height: 58px;
+  padding-inline: 24px 20px;
+  background: var(--portfolio-ink);
+  color: var(--menu-paper);
+  box-shadow: 0 10px 22px #1715122b;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+#hire .solid-action:hover {
+  background: #33302a;
+  box-shadow: 0 14px 28px #17151238;
+  transform: translateY(-3px);
+}
 #hire::after { background: linear-gradient(118deg, transparent 42%, #fff7 51%, transparent 60%); }
+@media (max-width: 680px) {
+  #hire-heading { grid-template-columns: 1fr; gap: 0; }
+  #hire .invite-title-line + .invite-title-line { text-align: right; }
+  #hire .invite-details { padding-inline: 18px; }
+}
