@@ -118,7 +118,8 @@
 }
 #connect .connect-letter > .connect-letter-title {
   width:100%;
-  font:400 clamp(38px,6.3vw,86px)/.95 Georgia,serif;
+  white-space:nowrap;
+  font:400 clamp(32px,5.1vw,72px)/.95 Georgia,serif;
   letter-spacing:-.076em;
   color:#292017;
   text-transform:none;
@@ -189,7 +190,7 @@
   .connect-envelope-lid { height:57%; }
   .connect-letter { padding:clamp(19px,5vw,28px) 12px 12px; }
   #connect .connect-letter > p { font-size:clamp(10px,2.9vw,14px); letter-spacing:.11em; }
-  #connect .connect-letter > .connect-letter-title { font-size:clamp(30px,8.2vw,48px); }
+  #connect .connect-letter > .connect-letter-title { font-size:clamp(27px,7.5vw,44px); }
 }
 @media (prefers-reduced-motion:reduce) {
   .connect-envelope-lid { z-index:0; transform:rotateX(180deg); }
