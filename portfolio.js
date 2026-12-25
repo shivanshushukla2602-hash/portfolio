@@ -31,8 +31,15 @@
  }
 
  // Masked lines and short staggered entrances, with readable static fallbacks.
- $('#hero-heading').classList.add('reveal-fade-up');
- $$('.text-section,.contact-heading,#hero-heading').forEach(heading=>{
+ // Keep the full name accessible while the first name unfolds letter by letter.
+ const firstName = $('.hero-first');
+ firstName.replaceChildren(...Array.from(firstName.textContent, (letter, index) => {
+  const glyph = document.createElement('span');
+  glyph.textContent = letter;
+  glyph.style.setProperty('--letter', index);
+  return glyph;
+ }));
+ $$('.text-section,.contact-heading').forEach(heading=>{
   const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
   let index=0;
@@ -73,29 +80,61 @@
  // One demand-driven scheduler for progress, hero field and counters.
  const hero=$('#hero'),canvas=$('#heroField'),ctx=canvas.getContext('2d');
  let raf=0,scrollY=window.scrollY,heroHeight=1,heroWidth=1,travel=1,heroInView=true;
- let pointerX=0,pointerY=0,fieldStart=performance.now(),resizeTimer=0,heroProgress=0,heroMotionTime=0;
+ let pointerX=0,pointerY=0,resizeTimer=0,heroProgress=0,heroMotionTime=0;
  const heroHover = matchMedia('(hover: hover) and (pointer: fine)');
  const ambient = { x: .5, y: .5, targetX: .5, targetY: .5, strength: 0, active: false };
  const activeCounters=new Set();
  const counters=$$('[data-count]').map(node=>({node,target:Number(node.dataset.count),start:0,done:false}));
  function requestFrame(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
+ // Contours run behind the headline and meet at the portrait's centre.
+ let fieldTime=0, lastField=0, centerY=0, captionY=0;
  function drawField(time){
-  if(!ctx)return;
-  const phase=reduced?0:Math.min(4800,time-fieldStart)*.00013+clamp(scrollY/heroHeight)*.7;
-  ctx.clearRect(0,0,heroWidth,heroHeight);
-  ctx.strokeStyle='rgba(238,226,198,.12)';ctx.lineWidth=.65;
-  // Discrete signal paths replace the borrowed wave motif.
-  for(let i=0;i<5;i++){
-   const x=heroWidth*(.57+i*.065),y=heroHeight*(.12+i*.04),reach=heroHeight*(.58+i*.035);
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,reach*.6);ctx.lineTo(x+heroWidth*.035,reach*.6+24);ctx.lineTo(x+heroWidth*.035,reach);ctx.stroke();
+  const w=heroWidth,h=heroHeight, cx=w/2;
+  const t=reduced?0:time*.00042;
+  const px=reduced?0:(ambient.x-.5)*ambient.strength;
+  const py=reduced?0:(ambient.y-.5)*ambient.strength;
+  const cy=centerY-heroProgress*36;
+  const span=Math.min(h*.255,w*.31);
+  ctx.clearRect(0,0,w,h);
+  ctx.save();
+  ctx.translate(cx,cy);
+  // Two fans of cubic curves change depth as the pointer or page moves.
+  const count=w<600?13:21;
+  for(const side of [-1,1]){
+   ctx.save();
+   const amplitude=side<0?Math.min(span,(captionY-centerY)*.79):span;
+   ctx.scale(side,side*amplitude/span);
+   const wave=Math.sin(t+side*.9);
+   const bend=wave*.11+py*side*.52+heroProgress*.38;
+   const gradient=ctx.createLinearGradient(0,0,cx,0);
+   gradient.addColorStop(0,'#67574500');
+   gradient.addColorStop(.38,'#67574566');
+   gradient.addColorStop(.72,'#89603c9c');
+   gradient.addColorStop(1,'#67574555');
+   ctx.strokeStyle=gradient;
+   for(let i=0;i<count;i++){
+    const f=i/(count-1),v=f-.5;
+    ctx.lineWidth=i===0||i===count-1?1.15:.74;
+    ctx.beginPath();
+    ctx.moveTo(-cx*.05,span*.32);
+    ctx.bezierCurveTo(cx*(.36+px*.18),span*(.12+v*.6),
+      cx*(.39+v*.32),-span*(1.6+bend+v*.5),
+      cx*1.06,-span*(.7+v*.74+wave*.1));
+    ctx.stroke();
+   }
+   ctx.restore();
   }
-  for(let i=0;i<22;i++){
-   const fx=(Math.sin(i*32.13)*.5+.5),fy=(Math.cos(i*17.37)*.5+.5);
-   const x=fx*heroWidth+Math.sin(phase+i)*4+pointerX*.5,y=fy*heroHeight+Math.cos(phase+i)*4+pointerY*.5;
-   ctx.fillStyle=`rgba(238,226,198,${.08+(i%4)*.035})`;ctx.fillRect(x,y,i%4===0?2:1,i%4===0?2:1);
-  }
+  ctx.restore();
+  // Fade out before the caption at every scroll and pointer position.
+  ctx.save();
+  const fade=ctx.createLinearGradient(0,captionY-44,0,captionY);
+  fade.addColorStop(0,'transparent');
+  fade.addColorStop(1,'black');
+  ctx.globalCompositeOperation='destination-out';
+  ctx.fillStyle=fade;
+  ctx.fillRect(0,captionY-44,w,h);
+  ctx.restore();
  }
-
  function drawHoverLight(time, dt) {
   const blocked = reduced || root.classList.contains('is-booting') ||
     root.classList.contains('mail-panel-open') || Boolean($('dialog[open]'));
@@ -141,8 +180,9 @@
  }
  function render(time){
   raf=0;$('#scrollProgress').style.transform=`scaleX(${clamp(scrollY/travel)})`;
-  const runningField=!reduced&&heroInView&&!modal.open&&!root.classList.contains('webgl-motion-ready')&&time-fieldStart<4800;
-  let heroMoving=false, hoverMoving=false;
+  const runningField=ctx && !reduced && heroInView && !modal.open &&
+   !root.matches('.webgl-motion-ready,.is-booting,.mail-panel-open') && !$('dialog[open]');
+  let heroMoving=false;
   if(heroInView){
    const heroTarget=reduced?0:clamp(scrollY/(heroHeight*.78));
    const heroDt=Math.min(40,heroMotionTime?time-heroMotionTime:16.67);heroMotionTime=time;
@@ -153,9 +193,11 @@
    hero.style.setProperty('--hero-y',reduced?'0px':`${pointerY.toFixed(2)}px`);
    hero.style.setProperty('--hero-tilt-x',reduced?'0deg':`${(-pointerY).toFixed(2)}deg`);
    hero.style.setProperty('--hero-tilt-y',reduced?'0deg':`${(pointerX * 1.5).toFixed(2)}deg`);
-   if (!root.classList.contains('webgl-motion-ready')) {
-    drawField(time);
-    hoverMoving = drawHoverLight(time, heroDt);
+   if (ctx && !root.classList.contains('webgl-motion-ready') && (!runningField || heroMoving || time-lastField>=30)) {
+    if(runningField)fieldTime+=Math.min(50,time-lastField);
+    lastField=time;
+    drawField(fieldTime);
+    drawHoverLight(time, heroDt);
    }
   }
   activeCounters.forEach(item=>{
@@ -164,7 +206,7 @@
    item.node.textContent=String(Math.round(item.target*(1-Math.pow(1-p,3))));
    if(p===1){item.done=true;activeCounters.delete(item);}
   });
-  if(runningField||activeCounters.size||heroMoving||hoverMoving)requestFrame();
+  if(runningField||activeCounters.size||heroMoving)requestFrame();
  }
  if('IntersectionObserver' in window){
   const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -178,9 +220,13 @@
  }
  function measure(){
   scrollY=window.scrollY;heroHeight=hero.offsetHeight;heroWidth=hero.clientWidth;travel=Math.max(1,root.scrollHeight-innerHeight);
+  const copy=$('.hero-copy',hero);
+  centerY=copy.getBoundingClientRect().top-hero.getBoundingClientRect().top+copy.offsetHeight/2;
+  captionY=centerY-copy.offsetHeight/2+$('.hero-caption-row',hero).offsetTop;
   if(ctx){const ratio=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(heroWidth*ratio);canvas.height=Math.round(heroHeight*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);}
   requestFrame();
  }
+ document.addEventListener('close',requestFrame,true);
  window.addEventListener('scroll',()=>{scrollY=window.scrollY;requestFrame();},{passive:true});
  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,90);},{passive:true});
  hero.addEventListener('pointermove', event => {
@@ -342,20 +388,60 @@
   reduced=motion.matches;root.classList.toggle('motion-reduced',reduced);
   window.dispatchEvent(new CustomEvent('portfolio:motion-change',{detail:{reduced}}));
   if(reduced){reveals.forEach(el=>el.classList.add('is-visible'));counters.forEach(c=>{c.node.textContent=String(c.target);c.done=true;});activeCounters.clear();pointerX=pointerY=0;}
-  else fieldStart=performance.now();requestFrame();
+  requestFrame();
  }
  motion.addEventListener('change',applyMotion);
  // Loading tracks the critical image and fonts, with a short presentation and a hard escape hatch.
  function startPortfolioIntro(){
   const loader=$('#portfolioLoader');
+  if(performance.getEntriesByType('navigation')[0]?.type === 'reload') window.scrollTo({top:0,left:0,behavior:'instant'});
   if(reduced || (location.hash && location.hash !== '#hero') || window.scrollY > 0) return;
   root.classList.add('is-booting');
   loader.hidden=false;
-  const began=performance.now();let done=false,completing=false,completed=0;
+  const began=performance.now();let done=false;
   loader.setAttribute('aria-hidden','false');
   const blocked=$$('.site-nav,main,.site-footer,.skip-link');
   blocked.forEach(el=>{if(!el.inert){el.inert=true;el.setAttribute('data-boot-inert','');}});
-  function progress(value){loader.style.setProperty('--load-progress',String(value));$('#loaderNumber').textContent=String(Math.round(value*100)).padStart(2,'0');}
+  const title=$('.loader-title',loader);
+  const surnameStart=title.textContent.lastIndexOf(' ')+1;
+  title.replaceChildren(...Array.from(title.textContent,(letter,index)=>{
+   const glyph=document.createElement('span');
+   glyph.textContent=letter;
+   if(index>=surnameStart)glyph.className='loader-surname';
+   glyph.style.setProperty('--order',index);
+   return glyph;
+  }));
+  const wave=$('.loader-wave',loader);
+  for(let i=0;i<65;i++){
+   const bar=document.createElement('i');
+   const envelope=Math.exp(-(((i-32)/10)**2));
+   bar.style.setProperty('--height', (10+envelope*90)+'%');
+   bar.style.setProperty('--offset', (-i*32)+'ms');
+   wave.append(bar);
+  }
+  function dock(){
+   if(done)return;
+   const mark=$('.loader-symbol',loader).getBoundingClientRect();
+   const brand=$('.site-nav .brand-mark').getBoundingClientRect();
+   const x=brand.left+brand.width/2, y=brand.top+brand.height/2;
+   const radius=brand.width/2;
+   loader.style.setProperty('--dock-radius',brand.width*17/64+'px');
+   const insets=[y-radius,innerWidth-x-radius,innerHeight-y-radius,x-radius];
+   loader.style.setProperty('--dock-inset',insets.map(n=>n+'px').join(' '));
+   // The mark returns to the centre before the whole screen docks.
+   loader.style.setProperty('--dock-x',(x-loader.clientWidth/2)+'px');
+   loader.style.setProperty('--dock-y',(y-mark.top-mark.height/2)+'px');
+   loader.style.setProperty('--dock-scale',brand.width*36/64/mark.width);
+   loader.classList.add('is-leaving');
+   setTimeout(()=>{
+    if(done)return;
+    root.classList.add('is-intro-revealing');
+    revealViewport();
+   },600);
+   loader.addEventListener('animationend',event=>{
+    if(event.target===loader && event.animationName==='intro-dock')release();
+   });
+  }
   function release(){
    if(done)return;done=true;clearTimeout(deadline);
    root.classList.remove('is-booting','is-intro-revealing');loader.hidden=true;loader.setAttribute('aria-hidden','true');
@@ -363,29 +449,17 @@
    if(loader.contains(document.activeElement))$('.site-nav .brand-wordmark').focus({preventScroll:true});
    window.dispatchEvent(new Event('portfolio:ready'));measure();
   }
-  function finish(skip=false){
-   if(done)return;
-   if(skip||reduced){release();return;}
-   if(completing)return;completing=true;
-   const delay=Math.max(0,1120-(performance.now()-began));
-   setTimeout(()=>{
-    if(done)return;
-    progress(1);
-    $('#loaderStatus').textContent='Portfolio ready.';
-    root.classList.add('is-intro-revealing');
-    loader.classList.add('is-leaving');
-    revealViewport();
-    setTimeout(release,700);
-   },delay);
-  }
-  const deadline=setTimeout(()=>finish(true),3000);
-  $('#skipLoader').addEventListener('click',()=>finish(true));
+  const deadline=setTimeout(release,3500);
+  $('#skipLoader').addEventListener('click',release,{once:true});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!done)release();});
   motion.addEventListener('change',event=>{if(event.matches)release();});
   window.addEventListener('pagehide',release,{once:true});
   const heroImage=$('.hero-portrait');
   const critical=[document.fonts?document.fonts.ready:Promise.resolve(),heroImage?.decode?heroImage.decode():Promise.resolve()];
-  critical.forEach(asset=>Promise.resolve(asset).catch(()=>{}).finally(()=>{if(done)return;progress(++completed/(critical.length+1));if(completed===critical.length)finish();}));
+  Promise.allSettled(critical).then(()=>{
+   if(!done)setTimeout(dock,Math.max(0,1530-(performance.now()-began)));
+  });
+
  }
  $('#currentYear').textContent=String(new Date().getFullYear());
  root.classList.add('motion-ready');applyMotion();measure();startPortfolioIntro();

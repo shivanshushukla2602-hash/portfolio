@@ -161,110 +161,148 @@
   to { transform: none; }
 }
 
-.invitation {
-  --ink: #211e19;
-  --muted: #5a5042;
-  --hire-rule: #362c204d;
-  background: #eee2c8;
-  padding-block: clamp(45px, 6vw, 90px);
+/* A folded paper plane follows the invitation into view. */
+#hire {
   overflow: clip;
+  padding-block: clamp(56px, 7vw, 112px);
+  scroll-margin-top: 88px;
+  border-bottom: 1px solid var(--portfolio-rule);
 }
-.invitation::before, .invitation::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.invitation::before {
-  background:
-    linear-gradient(153deg, transparent 45%, #6d543521 45.2%, #fff8e93b 46%, transparent 64%),
-    linear-gradient(113deg, #f9f0dd, #e8d9bb 64%, #f0e4ca);
-}
-.invitation::after {
-  background: linear-gradient(118deg, transparent 42%, #fff9ef9c 51%, transparent 60%);
-  transform: translateX(calc((var(--pass, .5) - .5) * 95%));
-}
-.invite-layout { border-top: 1px solid var(--hire-rule); padding-top: 18px; }
-#hire .folio { margin: 0 0 clamp(24px, 4vw, 54px); }
-#hire-heading {
-  margin: 0;
-  max-width: none;
-  font: 700 clamp(44px, 10.4vw, 150px)/.88 Manrope, sans-serif;
-  letter-spacing: -.085em;
-}
-.invite-title-line {
-  display: block;
-  perspective: 950px;
-}
-.invite-title-line + .invite-title-line {
-  margin-top: .045em;
-  padding-inline-end: clamp(0px, 7vw, 100px);
-  text-align: right;
-}
-.invite-title-line > * { display: inline-block; transform-origin: 50% 100%; }
-#hire-heading em {
-  color: #513c2b;
-  font: italic 600 1.03em/.95 Fraunces, Georgia, serif;
-  letter-spacing: -.073em;
-  padding-inline-end: .07em;
-}
-.hire-contact-anchor { position: absolute; top: 0; scroll-margin-top: 70px; }
-.invite-details {
+.hire-contact-anchor { position: absolute; top: 0; scroll-margin-top: 88px; }
+.invite-layout {
+  max-width: 1200px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px clamp(26px, 8vw, 124px);
-  border-top: 1px solid var(--hire-rule);
-  margin-top: clamp(28px, 5vw, 70px);
-  padding-top: clamp(18px, 2.6vw, 35px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-areas: "label art" "heading art" "details art";
+  align-content: center;
+  column-gap: 3%;
 }
-#hire .chapter-lead {
+#hire .folio {
+  grid-area: label;
+  align-self: end;
+  margin: 0 0 clamp(22px, 2.4vw, 38px);
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: .14em;
+}
+#hire-heading {
+  grid-area: heading;
   margin: 0;
-  max-width: 57ch;
-  color: var(--muted);
-  font-size: clamp(15px, 1.45vw, 21px);
+  font: 520 clamp(58px, 9vw, 131px)/1.04 Manrope,sans-serif;
+  letter-spacing: -.078em;
+}
+.invite-title-line { display: block; }
+.invite-title-line > * { display: inline-block; }
+#hire-heading em {
+  font: italic 550 1.04em/1.02 Fraunces, Georgia, serif;
+  color: var(--portfolio-accent);
+  letter-spacing: -.065em;
+}
+.invite-flight {
+  grid-area: art;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.invite-folds {
+  filter: drop-shadow(0 22px 15px #19171421);
+  transform-origin: 265px 190px;
+}
+.invite-signal { opacity: 0; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  html.js .invite-flight:not(.has-arrived) { opacity: 0; }
+  .invite-plane {
+    transform-origin: 265px 190px;
+    transform: translate(calc((var(--pass,.5) - .5) * 74px), calc((.5 - var(--pass,.5)) * 88px))
+      rotate(calc((var(--pass,.5) - .5) * 15deg));
+  }
+  .invite-glide { transform-origin: 265px 190px; }
+  .invite-flight.has-arrived .invite-glide {
+    animation: plane-arrive 1.15s cubic-bezier(.17,.74,.22,1) both;
+  }
+  .invite-flight.has-arrived .invite-route { animation: route-arrive .9s ease-out both; }
+  .invite-flight.has-arrived .invite-folds { animation: plane-drift 6s ease-in-out infinite; }
+  .invite-flight.has-arrived .invite-signal { animation: route-dash 4.2s ease-in-out infinite; }
+  #hire:not(.motion-in-view) :is(.invite-folds,.invite-signal),
+  html:is(.motion-paused,.mail-panel-open,:has(dialog[open])) #hire :is(.invite-folds,.invite-signal) {
+    animation-play-state: paused;
+  }
+  .invite-flight { transition: translate .55s cubic-bezier(.2,.8,.2,1), rotate .6s ease-out; }
+  #hire:has(.solid-action:is(:hover,:focus-visible)) .invite-flight { translate: 12px -12px; rotate: -4deg; }
+  @keyframes plane-arrive {
+    from { opacity: 0; transform: translate(-85px,65px) rotate(12deg) scale(.8); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes route-arrive { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(-10%); } }
+  @keyframes route-dash {
+    0% { opacity: 0; stroke-dashoffset: .065; }
+    12%, 60% { opacity: 1; }
+    77%,100% { opacity: 0; stroke-dashoffset: -1; }
+  }
+  @keyframes plane-drift {
+    0%,100% { transform: translateY(3px) rotate(-1deg); }
+    50% { transform: translateY(-9px) rotate(1.5deg); }
+  }
+}
+.invite-details { grid-area: details; margin-top: clamp(20px, 2.4vw, 36px); }
+#hire .chapter-lead {
+  max-width: 43ch;
+  font: 480 clamp(16px, 1.35vw, 20px)/1.58 Manrope,sans-serif;
   letter-spacing: -.018em;
+  text-wrap: pretty;
+  color: var(--portfolio-muted);
 }
 #hire .solid-action {
+  margin-top: clamp(22px, 2.5vw, 36px);
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  font: 650 14px/1.4 Manrope,sans-serif;
+  cursor: pointer;
+}
+#hire .solid-action {
+  background: var(--portfolio-ink);
+  color: #fffaf1;
+  padding: 0 21px;
   gap: 20px;
-  min-height: 52px;
-  padding: 12px 18px 12px 22px;
-  background: #221e18;
-  color: #f4ead3;
-  border-radius: 4px;
-  font: 700 14px/1.4 Manrope, sans-serif;
+  border-radius: 40px;
 }
-#hire .solid-action span { font-size: 17px; }
-#hire .solid-action:hover { background: #493728; }
-#hire .solid-action:focus-visible { outline-color: var(--ink); }
-@media (max-width: 680px) {
-  #hire-heading { font-size: clamp(38px, 13vw, 83px); }
-  .invite-title-line + .invite-title-line { padding-inline-end: 0; }
-  .invite-details { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .invite-layout.has-arrived .invite-title-line > * {
-    animation: invite-type-fold .85s cubic-bezier(.17,.76,.22,1) both;
+#hire .solid-action span { font-size: 20px; }
+#hire .solid-action:is(:hover,:focus-visible) { background: #39332b; }
+#hire .solid-action:focus-visible { outline-color: var(--portfolio-accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .invite-layout.has-arrived .invite-title-line > * { animation: invite-reveal .85s cubic-bezier(.2,.75,.2,1) both; }
+  .invite-layout.has-arrived .invite-title-line em { animation-delay: .1s; }
+  .invite-layout.has-arrived .invite-details { animation: invite-rise .65s ease-out .2s both; }
+  #hire .solid-action { transition: background .25s; }
+  #hire .solid-action span { transition: transform .3s; }
+  #hire .solid-action:is(:hover,:focus-visible) span { transform: translate(3px,-3px); }
+  @keyframes invite-reveal {
+    from { clip-path: inset(0 0 100%); transform: translateY(.22em); }
+    to { clip-path: inset(-10% -10% -30%); transform: none; }
   }
-  .invite-layout.has-arrived .invite-title-line em { animation-delay: .12s; }
-  .invite-layout.has-arrived .invite-details {
-    animation: invite-detail-rise .72s cubic-bezier(.17,.76,.22,1) .15s both;
+  @keyframes invite-rise { from { opacity: .4; transform: translateY(12px); } }
+}
+@media (max-width: 760px) {
+  .invite-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "label" "heading" "art" "details";
+    grid-template-rows: auto;
+    justify-items: center;
+    text-align: center;
   }
-  #hire .solid-action span { transition: transform .24s ease; }
-  #hire .solid-action:is(:hover, :focus-visible) span { transform: translate(3px, -2px); }
+  #hire-heading { font-size: min(16vw, 92px); }
+  #hire { scroll-margin-top: 76px; }
+  .invite-flight { width: min(67vw, 270px); margin-top: 12px; }
+  .invite-details { margin-top: 12px; }
 }
-@keyframes invite-type-fold {
-  from { opacity: .35; transform: translateY(.24em) rotateX(-56deg); }
-  to { opacity: 1; transform: none; }
+@media (max-width: 365px) {
+  #hire .solid-action { padding-inline: 14px; gap: 10px; }
+  #hire .solid-action { font-size: 13px; }
 }
-@keyframes invite-detail-rise {
-  from { opacity: .45; transform: translateY(15px); }
-  to { opacity: 1; transform: none; }
-}
+
 .site-footer {
   position: relative;
   isolation: isolate;

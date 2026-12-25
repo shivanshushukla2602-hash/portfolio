@@ -5,7 +5,7 @@
   const active = new Set();
   const arrivals = [
     '.chapter-title', '.chapter .folio', '.intro-copy',
-    '.portrait-mount'
+    '.about-print', '.about-story-copy'
   ];
   const entrance = new IntersectionObserver(entries => {
     for (const {isIntersecting, target} of entries) {
@@ -26,7 +26,10 @@
     }
   }, {threshold: .42});
   if (footerInner) sectionEntrance.observe(footerInner);
-  if (invitation) sectionEntrance.observe(invitation);
+  if (invitation) {
+    entrance.observe(invitation);
+    entrance.observe(invitation.querySelector('.invite-flight'));
+  }
 
   for (const chapter of chapters) {
     if (chapter.id === 'hire') continue;

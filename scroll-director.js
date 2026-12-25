@@ -36,7 +36,7 @@
     }, { rootMargin: '0px 0px -5%' });
     document.querySelectorAll('.scroll-heading').forEach(heading => headings.observe(heading));
 
-    const clock = document.querySelector('.footer-clock');
+    const clocks = document.querySelectorAll('.footer-clock, .about-clock');
     const timeFormat = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
     });
@@ -45,8 +45,11 @@
       clearTimeout(clockTimer);
       if (document.hidden) return;
       const now = new Date();
-      clock.dateTime = now.toISOString();
-      clock.textContent = timeFormat.format(now) + ' IST';
+      const localTime = timeFormat.format(now) + ' IST';
+      clocks.forEach(clock => {
+        clock.dateTime = now.toISOString();
+        clock.textContent = localTime;
+      });
       clockTimer = setTimeout(updateClock, 60000 - now.getTime() % 60000);
     }
     document.addEventListener('visibilitychange', updateClock);

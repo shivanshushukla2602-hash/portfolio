@@ -3,6 +3,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+  // Refresh starts at the hero. Keep normal deep links and history navigation.
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    const restoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    const resetScroll = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+      resetScroll();
+      history.scrollRestoration = restoration;
+    }), { once: true });
+  }
+</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Shivanshu Shukla | Frontend Developer &amp; CS Student</title>
 <meta content="Shivanshu Shukla — computer science student at PW IOI, Bengaluru. Personal platforms, semester projects, and a buildathon idea. Always learning, always building." name="description"/>
@@ -27,37 +40,46 @@
 <link as="font" crossorigin="" href="./assets/fonts/manrope-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="image" href="./assets/images/shivanshu-hero-no-wristband.png" rel="preload"/>
 
-<link href="./styles.css?v=wordmark-12" rel="stylesheet"/>
+<link href="./styles.css?v=intro-16" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shivanshu Shukla", "givenName": "Shivanshu", "familyName": "Shukla", "url": "https://shiv-and-shu-portfolio.vercel.app/", "jobTitle": "Computer science student and frontend developer", "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}, "sameAs": ["https://github.com/shivanshushukla2602-hash", "https://www.linkedin.com/in/shivanshu-shukla-09a373377/"]}</script>
-<script defer="" src="./portfolio.js?v=trails-27"></script>
-<script defer="" src="./motion-scene.js?v=footer-37"></script>
+<script defer="" src="./portfolio.js?v=intro-36"></script>
+<script defer="" src="./motion-scene.js?v=flight-39"></script>
 <link rel="stylesheet" href="./refinements.css?v=explorer-7"/>
 <script defer src="./refinements.js?v=chapters-11"></script>
-<link rel="stylesheet" href="./chapters.css?v=footer-46"/>
-<link rel="stylesheet" href="./scroll-motion.css?v=about-28"/>
-<link rel="stylesheet" href="./journey.css?v=14"/>
-<script defer src="./journey.js?v=5"></script>
-<script defer src="./journey-art.js?v=6"></script>
+<link rel="stylesheet" href="./chapters.css?v=hire-49"/>
+<link rel="stylesheet" href="./scroll-motion.css?v=intro-29"/>
+<link rel="stylesheet" href="./journey.css?v=19"/>
+<script defer src="./journey.js?v=8"></script>
+<script defer src="./journey-art.js?v=14"></script>
 <link rel="stylesheet" href="./github-teaser.css?v=13"/>
 <script defer src="./github-teaser.js?v=13"></script>
 <link rel="stylesheet" href="./work-showcase.css?v=7"/>
-<script defer src="./work-showcase.js?v=4"></script>
-<link rel="stylesheet" href="./connect.css?v=16"/>
-<script defer src="./connect.js?v=7"></script>
+<script defer src="./work-showcase.js?v=6"></script>
+<link rel="stylesheet" href="./connect.css?v=22"/>
+<script defer src="./connect.js?v=15"></script>
 <script defer src="./connect-motion.js?v=11"></script>
-<link rel="stylesheet" href="./scroll-director.css?v=20"/>
-<script defer src="./scroll-director.js?v=8"></script>
+<link rel="stylesheet" href="./scroll-director.css?v=38"/>
+<script defer src="./scroll-director.js?v=11"></script>
 </head>
 <body>
 <div id="portfolioLoader" class="portfolio-loader" hidden aria-label="Portfolio introduction" aria-hidden="true">
-<div class="loader-plates" aria-hidden="true"><i></i><i></i></div>
-<div class="loader-top"><span>SHIVANSHU SHUKLA / PORTFOLIO</span><button type="button" id="skipLoader">Skip intro <span aria-hidden="true">↗</span></button></div>
-<div class="loader-center"><div class="loader-identity"><p class="loader-kicker"><i aria-hidden="true"></i>FROM CURIOSITY TO CREATION.</p><p class="loader-name"><span><b>Shivanshu</b></span><span><b>Shukla.</b></span></p><p class="loader-description">Ideas, experiments, and the craft in between.</p></div><div class="loader-sculpture" aria-hidden="true"><svg viewBox="0 0 240 240"><path class="loader-guide" d="M20 20H220V220H20Z M0 120H240 M120 0V240"/><g class="loader-fold-assembly"><path class="loader-facet" d="M48 52H133L181 100H96Z" fill="#f3eddf"/><path class="loader-facet" d="M96 100H181L133 137H48Z" fill="#ae9b78"/><path class="loader-facet" d="M48 137H133L181 185H96Z" fill="#eee2c6"/></g></svg><span class="loader-coordinate">FORM / THOUGHT / CRAFT</span></div></div>
-<div class="loader-bottom"><div class="loader-meter"><div class="loader-meter-label"><span>PREPARING THE PORTFOLIO</span><span class="loader-number" id="loaderNumber" aria-hidden="true">00</span></div><div class="loader-meter-track" aria-hidden="true"><i></i></div></div><p>Learning by doing.<br/><em>Building with intent.</em></p></div><span class="sr-only" role="status" id="loaderStatus">Loading portfolio.</span>
+  <button type="button" id="skipLoader">Skip intro <span aria-hidden="true">↗</span></button>
+  <div class="loader-lockup" aria-hidden="true">
+    <div class="loader-signature">
+      <svg class="loader-symbol" viewBox="14 14 36 36">
+        <path d="M16 17H37L48 28H27Z" fill="#f3eddf"/>
+        <path d="M27 28H48L37 36H16Z" fill="#ae9b78"/>
+        <path d="M16 36H37L48 47H27Z" fill="#eee2c6"/>
+      </svg>
+      <div class="loader-title">Shivanshu Shukla</div>
+    </div>
+    <div class="loader-wave"></div>
+  </div>
+  <span class="sr-only" role="status">Loading Shivanshu Shukla’s portfolio.</span>
 </div>
 
 <a class="skip-link" href="#main-content">Skip to content</a><div class="grain-overlay" aria-hidden="true"></div><div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
-<header class="site-nav"><div class="header-shell"><a class="brand-wordmark" href="#hero"><span>Shivanshu</span> <span class="brand-surname">Shukla</span></a><div class="header-actions"><a class="hire-pill" href="#hire">Hire me <span aria-hidden="true">↗</span></a><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button></div></div></header>
+<header class="site-nav"><div class="header-shell"><a class="brand-wordmark" href="#hero"><img class="brand-mark" src="./assets/brand/shivanshu-fold-mark.svg?v=brand-3" width="40" height="40" alt=""/><span>Shivanshu</span> <span class="brand-surname">Shukla</span></a><div class="header-actions"><a class="hire-pill" href="#hire">Hire me <span aria-hidden="true">↗</span></a><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button></div></div></header>
 <noscript><nav class="no-script-nav" aria-label="Section navigation"><a href="#about">About</a><a href="#stats">Stats</a><a href="#work">Projects</a><a href="#journey">Learning and toolkit</a><a href="#hire">Contact</a></nav></noscript>
 <dialog id="siteMenu" class="explorer-menu" aria-label="Explore the portfolio"><div class="explorer-top"><span class="explorer-eyebrow">SHIVANSHU SHUKLA</span><button id="menuClose" class="explorer-close" type="button">Close <span>×</span></button></div><div class="explorer-layout"><div class="explorer-art"><div class="explorer-sculpture" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>Curiosity is<br/>a <em>direction.</em></p><span class="explorer-eyebrow">PICK YOUR NEXT CHAPTER</span></div><nav class="explorer-links" aria-label="Portfolio chapters">
   <a href="#about"><span>About me</span><small>Who I am and why I build</small></a>
@@ -67,29 +89,53 @@
   <a href="#hire"><span>Work together</span><small>Internships and collaboration</small></a>
 </nav></div><div class="explorer-bottom"><span>Bengaluru, India</span><a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener">LinkedIn</a></div></dialog>
 <main id="main-content" tabindex="-1">
-<section id="hero" class="hero" aria-labelledby="hero-heading" data-tone="charcoal"><canvas id="heroField" aria-hidden="true"></canvas><div class="hero-visual" aria-hidden="true"><div class="hero-atmosphere"><span></span><span></span><span></span></div><svg class="hero-traces" viewBox="0 0 800 700" fill="none"><path class="hero-trace-line" pathLength="1" d="M40 570H220L290 500V360L390 260H680M120 620H300L370 550H700M510 95H680V190"/><path class="hero-trace-ticks" d="M220 557V583M287 487L303 503M377 248L393 264M667 82L693 108M507 82V108"/><path class="hero-trace-node" d="M284 360L290 354L296 360L290 366ZM384 260L390 254L396 260L390 266ZM674 190L680 184L686 190L680 196Z"/></svg></div><div class="hero-inner"><div class="hero-copy"><h1 id="hero-heading">SHIVANSHU</h1><div class="hero-portrait-plane" aria-hidden="true"><div class="portrait-hover-scene"><canvas class="portrait-light-trails"></canvas><img class="hero-portrait" src="./assets/images/shivanshu-hero-no-wristband.png" width="1078" height="1459" alt="" fetchpriority="high" decoding="async"/></div></div><div class="hero-caption-row"><p class="hero-intro">A curious mind.<br/><em>A builder by practice.</em></p><div class="hero-caption-end"><a href="#work" class="text-link hero-work-link">Explore my work <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-flow-art" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><defs><linearGradient id="heroFlowInk" x1="25" y1="240" x2="330" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#eee2c6" stop-opacity="0"/><stop offset=".38" stop-color="#c3c3c3" stop-opacity=".35"/><stop offset=".65" stop-color="#f2f2f2" stop-opacity=".7"/><stop offset="1" stop-color="#eee2c6" stop-opacity="0"/></linearGradient></defs><g class="hero-flow-lines"><path class="hero-flow-strand" style="--strand:0" pathLength="1" d="M15 205C65 260 100 55 177 110S258 245 345 55"/><path class="hero-flow-strand" style="--strand:1" pathLength="1" d="M18 208C67 256 104 60 179 113S260 240 343 59"/><path class="hero-flow-strand" style="--strand:2" pathLength="1" d="M21 211C69 252 108 65 181 116S262 235 341 63"/><path class="hero-flow-strand" style="--strand:3" pathLength="1" d="M24 214C71 248 112 70 183 119S264 230 339 67"/><path class="hero-flow-strand" style="--strand:4" pathLength="1" d="M27 217C73 244 116 75 185 122S266 225 337 71"/><path class="hero-flow-strand" style="--strand:5" pathLength="1" d="M30 220C75 240 120 80 187 125S268 220 335 75"/><path class="hero-flow-strand" style="--strand:6" pathLength="1" d="M33 223C77 236 124 85 189 128S270 215 333 79"/><path class="hero-flow-strand" style="--strand:7" pathLength="1" d="M36 226C79 232 128 90 191 131S272 210 331 83"/><path class="hero-flow-strand" style="--strand:8" pathLength="1" d="M39 229C81 228 132 95 193 134S274 205 329 87"/><path class="hero-flow-strand" style="--strand:9" pathLength="1" d="M42 232C83 224 136 100 195 137S276 200 327 91"/><path class="hero-flow-strand" style="--strand:10" pathLength="1" d="M45 235C85 220 140 105 197 140S278 195 325 95"/><path class="hero-flow-strand" style="--strand:11" pathLength="1" d="M48 238C87 216 144 110 199 143S280 190 323 99"/></g><g class="hero-flow-dust"><circle style="--dust:0" cx="35" cy="40" r="1.4"/><circle style="--dust:1" cx="82" cy="101" r="0.8"/><circle style="--dust:2" cx="129" cy="162" r="0.8"/><circle style="--dust:3" cx="176" cy="223" r="1.4"/><circle style="--dust:4" cx="223" cy="79" r="0.8"/><circle style="--dust:5" cx="270" cy="140" r="0.8"/><circle style="--dust:6" cx="317" cy="201" r="1.4"/><circle style="--dust:7" cx="79" cy="57" r="0.8"/><circle style="--dust:8" cx="126" cy="118" r="0.8"/><circle style="--dust:9" cx="173" cy="179" r="1.4"/><circle style="--dust:10" cx="220" cy="240" r="0.8"/><circle style="--dust:11" cx="267" cy="96" r="0.8"/></g></svg></div><div class="hero-bottom"><div class="hero-context"><span class="hero-meta-label">BASED IN</span><p>Bengaluru, India<br/>CS at PW IOI</p></div><a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div></div></section>
+<section id="hero" class="hero" aria-labelledby="hero-heading" data-tone="charcoal"><canvas id="heroField" aria-hidden="true"></canvas><div class="hero-visual" aria-hidden="true"><div class="hero-atmosphere"><span></span><span></span><span></span></div><svg class="hero-traces" viewBox="0 0 800 700" fill="none"><path class="hero-trace-line" pathLength="1" d="M40 570H220L290 500V360L390 260H680M120 620H300L370 550H700M510 95H680V190"/><path class="hero-trace-ticks" d="M220 557V583M287 487L303 503M377 248L393 264M667 82L693 108M507 82V108"/><path class="hero-trace-node" d="M284 360L290 354L296 360L290 366ZM384 260L390 254L396 260L390 266ZM674 190L680 184L686 190L680 196Z"/></svg></div><div class="hero-inner"><div class="hero-copy">
+      <a class="hero-specialty" href="#journey" aria-label="Explore my journey in UI, backend, database and full-stack development">
+        <span class="hero-skills" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 9v11"/></svg>UI Developer</span>
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1M7 17.5h1"/></svg>Backend Developer</span>
+          <span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Database Developer</span>
+          <span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg>Full-Stack Developer</span>
+        </span>
+      </a>
+      <h1 id="hero-heading" aria-label="Shivanshu Shukla"><span class="hero-first">SHIVANSHU</span></h1>
+      <div class="hero-portrait-plane" aria-hidden="true"><div class="portrait-hover-scene"><canvas class="portrait-light-trails"></canvas><img class="hero-portrait" src="./assets/images/shivanshu-hero-no-wristband.png" width="1078" height="1459" alt="" fetchpriority="high" decoding="async"/></div></div><div class="hero-caption-row"><p class="hero-intro">A curious mind.<br/><em>A builder by practice.</em></p><div class="hero-caption-end"><a href="#work" class="hero-work-link">Explore my work <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-flow-art" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><defs><linearGradient id="heroFlowInk" x1="25" y1="240" x2="330" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#eee2c6" stop-opacity="0"/><stop offset=".38" stop-color="#c3c3c3" stop-opacity=".35"/><stop offset=".65" stop-color="#f2f2f2" stop-opacity=".7"/><stop offset="1" stop-color="#eee2c6" stop-opacity="0"/></linearGradient></defs><g class="hero-flow-lines"><path class="hero-flow-strand" style="--strand:0" pathLength="1" d="M15 205C65 260 100 55 177 110S258 245 345 55"/><path class="hero-flow-strand" style="--strand:1" pathLength="1" d="M18 208C67 256 104 60 179 113S260 240 343 59"/><path class="hero-flow-strand" style="--strand:2" pathLength="1" d="M21 211C69 252 108 65 181 116S262 235 341 63"/><path class="hero-flow-strand" style="--strand:3" pathLength="1" d="M24 214C71 248 112 70 183 119S264 230 339 67"/><path class="hero-flow-strand" style="--strand:4" pathLength="1" d="M27 217C73 244 116 75 185 122S266 225 337 71"/><path class="hero-flow-strand" style="--strand:5" pathLength="1" d="M30 220C75 240 120 80 187 125S268 220 335 75"/><path class="hero-flow-strand" style="--strand:6" pathLength="1" d="M33 223C77 236 124 85 189 128S270 215 333 79"/><path class="hero-flow-strand" style="--strand:7" pathLength="1" d="M36 226C79 232 128 90 191 131S272 210 331 83"/><path class="hero-flow-strand" style="--strand:8" pathLength="1" d="M39 229C81 228 132 95 193 134S274 205 329 87"/><path class="hero-flow-strand" style="--strand:9" pathLength="1" d="M42 232C83 224 136 100 195 137S276 200 327 91"/><path class="hero-flow-strand" style="--strand:10" pathLength="1" d="M45 235C85 220 140 105 197 140S278 195 325 95"/><path class="hero-flow-strand" style="--strand:11" pathLength="1" d="M48 238C87 216 144 110 199 143S280 190 323 99"/></g><g class="hero-flow-dust"><circle style="--dust:0" cx="35" cy="40" r="1.4"/><circle style="--dust:1" cx="82" cy="101" r="0.8"/><circle style="--dust:2" cx="129" cy="162" r="0.8"/><circle style="--dust:3" cx="176" cy="223" r="1.4"/><circle style="--dust:4" cx="223" cy="79" r="0.8"/><circle style="--dust:5" cx="270" cy="140" r="0.8"/><circle style="--dust:6" cx="317" cy="201" r="1.4"/><circle style="--dust:7" cx="79" cy="57" r="0.8"/><circle style="--dust:8" cx="126" cy="118" r="0.8"/><circle style="--dust:9" cx="173" cy="179" r="1.4"/><circle style="--dust:10" cx="220" cy="240" r="0.8"/><circle style="--dust:11" cx="267" cy="96" r="0.8"/></g></svg></div><div class="hero-bottom">
+      <p class="hero-place">Bengaluru, India <span>CS at PW IOI</span></p>
+      <a href="#about" class="scroll-cue">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="chapter paper introduction" id="about" aria-labelledby="about-heading" data-tone="paper">
   <div class="chapter-inner about-spread">
     <header class="about-head">
       <p class="folio">About me</p>
-      <h2 class="chapter-title" id="about-heading">I build to <em>understand.</em></h2>
+      <h2 class="chapter-title" id="about-heading">I build to <em>understand.<svg aria-hidden="true" viewBox="0 0 340 18" preserveAspectRatio="none"><path pathLength="1" d="M3 15Q136 -4 336 8Q249 7 207 14"/></svg></em></h2>
     </header>
     <figure class="about-print">
       <div class="about-negative">
-        <img loading="lazy" decoding="async" src="./assets/images/shivanshu-about-no-strap.jpg" width="1086" height="1448" alt="Shivanshu Shukla standing with his hands folded"/>
+        <img loading="lazy" decoding="async" src="./assets/images/shivanshu-about-no-strap.jpg" width="1086" height="1448" alt="Portrait of Shivanshu Shukla"/>
       </div>
-      <figcaption><strong>Shivanshu Shukla</strong><span>Bengaluru, India</span></figcaption>
+      <figcaption>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Bengaluru, India</span>
+        <time class="about-clock"></time>
+      </figcaption>
     </figure>
     <div class="about-story-copy">
-      <p class="about-lead">I’m Shivanshu, a developer who turns rough ideas into interfaces people can use.</p>
-      <p>I like working out the small details: how a page moves, where someone looks next, and how easily they can find what they came for.</p>
-      <a class="about-work-link" href="#work">Explore my projects <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="about-study">
-      <h3>Current focus</h3>
-      <p>I’m learning React and building Java services so I can take a project from its first sketch to a working product.</p>
-      <a href="#journey">Follow my learning journey <span aria-hidden="true">↘</span></a>
+      <p class="about-lead">I’m Shivanshu Shukla, a frontend developer and CS student at PW IOI.</p>
+      <p>I turn rough ideas into working interfaces. I like figuring out where your eye goes next and how a little motion can guide you there.</p>
+      <div class="about-actions">
+        <a class="about-work-link" href="#work">View projects <span aria-hidden="true">↗</span></a>
+        <a class="about-contact" href="#hire">Get in touch <span aria-hidden="true">↘</span></a>
+      </div>
+      <a class="about-study" href="#journey">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>
+        </svg>
+        <span><strong>Current focus</strong>Learning React and building Java services</span>
+        <span class="about-next" aria-hidden="true">↓</span>
+        <span class="sr-only">View my learning journey</span>
+      </a>
     </div>
   </div>
 </section>
@@ -102,44 +148,45 @@
       <h2 class="story-title scroll-heading" id="journey-heading">It began with <em>a blank screen.</em></h2>
     </header>
     <div class="journey-experience">
-      <div class="journey-scene" aria-hidden="true">
-        <div class="journey-art">
-          <canvas class="journey-visual journey-visual--foundations"></canvas>
-          <canvas class="journey-visual journey-visual--web"></canvas>
-          <canvas class="journey-visual journey-visual--data"></canvas>
-          <canvas class="journey-visual journey-visual--python"></canvas>
-          <canvas class="journey-visual journey-visual--spring"></canvas>
-        </div>
+      <div class="journey-scene">
+        <svg class="journey-art" viewBox="0 0 440 360" aria-hidden="true"></svg>
+        <nav class="journey-index" aria-label="Learning chapters">
+          <a href="#study-foundations" aria-label="Chapter 1, Foundations"></a>
+          <a href="#study-web" aria-label="Chapter 2, Web development"></a>
+          <a href="#study-data" aria-label="Chapter 3, Data"></a>
+          <a href="#study-python" aria-label="Chapter 4, Python"></a>
+          <a href="#study-spring" aria-label="Chapter 5, Spring"></a>
+        </nav>
       </div>
       <ol class="journal-track">
-        <li class="journal-entry">
+        <li class="journal-entry" id="study-foundations">
           <span class="journey-tag">Programming fundamentals</span>
           <h3>Breaking down a problem</h3>
-          <p>Learning C, C++, and Java taught me to break a problem into steps. Data structures and algorithms helped me think about which steps to take and how to organise the data.</p>
+          <p>I started by breaking problems into small steps in C, C++, and Java. Then I learned how choosing the right data structure could simplify the whole solution.</p>
           <ul class="journey-skills" aria-label="Skills"><li>C</li><li>C++</li><li>Java</li><li>DSA</li></ul>
           <dl class="journey-practice"><div><dt>Coding practice</dt><dd>LeetCode, Codeforces, GeeksforGeeks, and HackerRank.</dd></div></dl>
         </li>
-        <li class="journal-entry">
+        <li class="journal-entry" id="study-web">
           <span class="journey-tag">Web development</span>
           <h3>Building for the browser</h3>
           <p>I learned to structure a page with HTML and make it work across screen sizes with CSS and Bootstrap. JavaScript let me add interactions to those layouts.</p>
           <ul class="journey-skills" aria-label="Skills"><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>JavaScript</li></ul>
           <dl class="journey-practice"><div><dt>In my projects</dt><dd>React for interfaces, and Pyodide and WebAssembly for running Python in the browser.</dd></div></dl>
         </li>
-        <li class="journal-entry">
+        <li class="journal-entry" id="study-data">
           <span class="journey-tag">Working with data</span>
           <h3>Connecting Java to data</h3>
           <p>I learned to write queries in MySQL and run them from Java with JDBC. Hibernate showed me how Java objects map to the tables where their data is stored.</p>
           <ul class="journey-skills" aria-label="Skills"><li>MySQL</li><li>JDBC</li><li>Hibernate</li></ul>
           <dl class="journey-practice"><div><dt>On the workbench</dt><dd>Relational queries and object-relational mapping (ORM).</dd></div></dl>
         </li>
-        <li class="journal-entry">
+        <li class="journal-entry" id="study-python">
           <span class="journey-tag">Currently learning</span>
           <h3 id="journey-current">Practising Python</h3>
           <p>I’m writing small Python programs and revisiting familiar problems to get comfortable with the language.</p>
           <ul class="journey-skills" aria-label="Currently learning"><li>Python</li></ul>
         </li>
-        <li class="journal-entry">
+        <li class="journal-entry" id="study-spring">
           <span class="journey-tag">Currently learning</span>
           <h3 id="journey-spring">Building on Java</h3>
           <p>I’m learning how Spring wires together a Java application and how Spring Boot helps me configure and run it.</p>
@@ -301,9 +348,41 @@
       <span class="invite-title-line"><span>Let’s build</span></span>
       <span class="invite-title-line"><em>together.</em></span>
     </h2>
+    <svg class="invite-flight" viewBox="0 0 500 460" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="wing-light" x1="0" y1="0" x2="1" y2=".7">
+          <stop stop-color="var(--menu-paper)"/><stop offset="1" stop-color="var(--portfolio-accent)"/>
+        </linearGradient>
+        <linearGradient id="wing-dark" x1=".1" y1="1" x2=".85" y2="0">
+          <stop stop-color="var(--portfolio-ink)"/><stop offset="1" stop-color="var(--portfolio-accent)"/>
+        </linearGradient>
+        <linearGradient id="wing-fold" x1="0" y1="1" x2=".8" y2="0">
+          <stop stop-color="var(--portfolio-accent)"/><stop offset=".55" stop-color="var(--portfolio-ink)"/>
+        </linearGradient>
+        <path id="flight-route" pathLength="1" d="M12 305C35 409 187 447 171 362C155 278 52 351 122 393C183 429 169 305 200 250"/>
+      </defs>
+      <g class="invite-route" stroke="var(--portfolio-accent)" stroke-linecap="round">
+        <use href="#flight-route" stroke-width="1.4" stroke-dasharray=".006 .009"/>
+        <use class="invite-signal" href="#flight-route" stroke-width="3.5" stroke-dasharray=".065 .935"/>
+        <circle cx="12" cy="305" r="5" fill="var(--page-paper)"/>
+      </g>
+      <g class="invite-plane">
+        <g class="invite-glide">
+          <g class="invite-folds" id="paper-plane-art" stroke-linejoin="round" stroke-width="1">
+            <path d="M75 165L440 51L211 208Z" fill="url(#wing-light)" stroke="var(--portfolio-accent)"/>
+            <path d="M211 208L440 51L218 305Z" fill="url(#wing-fold)" stroke="var(--portfolio-ink)"/>
+            <path d="M218 305L246 226L440 51Z" fill="var(--portfolio-ink)" stroke="var(--portfolio-ink)"/>
+            <path d="M218 305L246 226L304 260Z" fill="var(--portfolio-accent)" stroke="var(--portfolio-muted)"/>
+            <path d="M246 226L440 51L377 306Z" fill="url(#wing-dark)" stroke="var(--portfolio-ink)"/>
+            <path d="M76 165L211 208L440 51L246 226L219 304" stroke="var(--menu-paper)" stroke-opacity=".65"/>
+            <path d="M246 226L377 306" stroke="var(--menu-paper)" stroke-opacity=".38"/>
+          </g>
+        </g>
+      </g>
+    </svg>
     <div class="invite-details">
-      <p class="chapter-lead">I’m looking for an internship or collaboration where I can build web interfaces and work on Java services. If you have a role, a project, or a question in mind, I’d like to hear from you.</p>
-      <a class="solid-action" id="contactForm" data-open-mail href="mailto:shivanshushukla2602@gmail.com">Tell me what you have in mind <span aria-hidden="true">↗</span></a>
+      <p class="chapter-lead">I’m looking for a frontend internship or a project where I can build web interfaces and Java services.</p>
+      <a class="solid-action" id="contactForm" data-open-mail href="#connect">Start a conversation <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -359,7 +438,7 @@
       <nav class="footer-contact" aria-labelledby="footer-contact">
         <h2 id="footer-contact">Contact</h2>
         <ul>
-          <li><a class="footer-email" data-open-mail href="mailto:shivanshushukla2602@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+          <li><a class="footer-email" data-open-mail href="#connect">Email <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/shivanshushukla2602-hash" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://www.linkedin.com/in/shivanshu-shukla-09a373377/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
         </ul>
@@ -375,28 +454,66 @@
 <dialog id="projectModal" class="project-modal" aria-labelledby="previewTitle"><div class="preview-shell"><header class="preview-header"><h2 id="previewTitle">Project preview</h2><div class="preview-devices" role="group" aria-label="Preview width"><button type="button" data-width="100%" aria-pressed="true">Desktop</button><button type="button" data-width="768px" aria-pressed="false">Tablet</button><button type="button" data-width="390px" aria-pressed="false">Mobile</button></div><a id="previewExternal" href="clones/sevarecover/index.html?theme=light" target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab">↗</a><button id="closePreview" type="button" aria-label="Close preview">×</button></header><p class="preview-note">Demo data · Live analysis uses the project’s backend.</p><div class="preview-body"><iframe id="previewFrame" title="SevaRecover interactive preview" src="about:blank"></iframe></div></div></dialog>
 <dialog class="mail-panel" id="mailPanel" aria-labelledby="mail-panel-title">
   <header class="mail-panel-header">
-    <h2 id="mail-panel-title">New message</h2>
+    <div class="mail-heading">
+      <svg class="mail-mark" viewBox="60 36 395 289" fill="none" aria-hidden="true"><use href="#paper-plane-art"/></svg>
+      <h2 id="mail-panel-title">New message</h2>
+    </div>
     <div class="mail-panel-controls">
-      <button class="mail-panel-send" id="mailPanelSend" type="submit" form="mailPanelForm">Send</button>
+      <button class="mail-panel-send" id="mailPanelSend" type="submit" form="mailPanelForm">Verify email</button>
       <form method="dialog"><button class="mail-panel-close" aria-label="Close email composer">×</button></form>
     </div>
   </header>
   <form class="mail-panel-form" id="mailPanelForm" method="post" action="/api/contact">
+    <div class="mail-feedback">
+      <p id="mailPanelStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mail-verification" hidden>
+      <label for="mailCode">Email verification code</label>
+      <p id="mailCodeHelp"></p>
+      <div>
+        <input id="mailCode" type="text" maxlength="10" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" aria-describedby="mailCodeHelp" pattern="[0-9a-fA-F]{10}" placeholder="10 characters" disabled/>
+        <button type="button" id="mailResend">Resend code</button>
+      </div>
+    </div>
+    <label class="mail-panel-field">
+      <span class="mail-panel-field-name">From</span>
+      <input name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required autofocus/>
+    </label>
     <div class="mail-panel-field">
       <span class="mail-panel-field-name">To</span>
       <span class="mail-panel-recipient">shivanshushukla2602@gmail.com</span>
     </div>
     <label class="mail-panel-field">
-      <span class="mail-panel-field-name">Reply to</span>
-      <input name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required autofocus/>
-    </label>
-    <label class="mail-panel-field">
       <span class="mail-panel-field-name">Subject</span>
       <input name="subject" maxlength="120" placeholder="Optional"/>
     </label>
     <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"/></label></div>
+    <p class="mail-verify-hint">Write your message, then select Verify email. You’ll enter a code here before sending.</p>
+    <p class="mail-verified" role="status" hidden>✓ Email verified. Select Send to deliver this message.</p>
     <label class="mail-panel-body"><span class="sr-only">Message</span><textarea name="message" placeholder="Write your message…" maxlength="3000" required></textarea></label>
-    <p id="mailPanelStatus" role="status" aria-live="polite"></p>
   </form>
+  <div class="mail-flight" hidden>
+    <div class="mail-world" aria-hidden="true">
+      <canvas width="640" height="640"></canvas>
+      <svg class="mail-aircraft" viewBox="60 36 395 289" fill="none">
+        <g class="mail-facets" stroke-width="1.25" stroke-linejoin="round">
+          <polygon/><polygon/><polygon/><polygon/><polygon/><polygon/><polygon/>
+        </g>
+        <g class="mail-ink">
+          <rect x="90" y="66" width="335" height="225" rx="3" stroke="#b7a382" stroke-dasharray="5 4"/>
+          <text x="108" y="103" font-size="14" letter-spacing="2">TO SHIVANSHU</text>
+          <path d="M108 121H406" stroke="#cfbfa3"/>
+          <g transform="translate(354 80) rotate(5)">
+            <rect width="48" height="28" stroke="currentColor"/>
+            <text x="9" y="19" font-size="14">BLR</text>
+          </g>
+          <foreignObject x="108" y="143" width="296" height="122"><p class="mail-note"></p></foreignObject>
+        </g>
+      </svg>
+    </div>
+    <p class="mail-flight-status" role="status"></p>
+    <p class="mail-flight-city">Bengaluru, India</p>
+    <button type="button" class="mail-done" hidden>Done</button>
+  </div>
 </dialog>
 </body></html>

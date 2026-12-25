@@ -93,36 +93,9 @@
   }
   .motion-arrival:focus-within { animation:none !important; opacity:1; translate:none; }
 
-  .loader-plates { position:absolute; inset:0; pointer-events:none; }
-  .loader-plates i {
-    position:absolute;
-    inset:0;
-    background:linear-gradient(126deg,#0e0d0b 14%,#403727 58%,#181510 78%);
-    animation:plate-highlight 1.55s ease-out both;
-  }
-  .loader-plates i:first-child { clip-path:polygon(0 0,100% 0,100% 27%,0 76%); }
-  .loader-plates i+ i { clip-path:polygon(0 76%,100% 27%,100% 100%,0 100%); animation-direction:reverse; }
-  @keyframes plate-highlight { from { opacity:.28; scale:1.18; } to { opacity:.71; scale:1; } }
-  .loader-top,.loader-bottom { position:relative; }
-  .portfolio-loader .loader-fold-assembly {
-    animation:sculpture-unfold 1.12s cubic-bezier(.19,.77,.23,1) both;
-    transform-box:view-box;
-  }
-  @keyframes sculpture-unfold {
-    from { transform:perspective(450px) rotateX(55deg) rotateY(-135deg) scale(.45); }
-    to { transform:perspective(450px) rotateX(0deg) rotateY(0deg) scale(1); }
-  }
-  .portfolio-loader.is-leaving { animation:lift-curtain 680ms cubic-bezier(.72,0,.22,1) both; }
-  @keyframes lift-curtain {
-    from { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
-    to { clip-path:polygon(0 0,100% 0,100% 0,0 0); }
-  }
-  .portfolio-loader.is-leaving .loader-plates { animation:plates-part 680ms cubic-bezier(.72,0,.22,1) both; }
-  @keyframes plates-part { to { transform:translateY(-30%) skewY(8deg); opacity:.24; } }
-
-    html.is-intro-revealing #hero .hero-role,
+  html.is-intro-revealing #hero .hero-specialty,
   html.is-intro-revealing #hero .hero-caption-row {
-    animation:hero-arrival .69s cubic-bezier(.18,.78,.23,1) both;
+    animation:hero-arrival .5s cubic-bezier(.18,.78,.23,1) both;
   }
   @keyframes hero-arrival { from { opacity:.24; translate:0 26px; } to { opacity:1; translate:0; } }
 }
