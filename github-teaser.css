@@ -150,3 +150,23 @@
   .github-teaser-stage { position:relative; top:auto; }
   .github-teaser-beats li { min-height:0; }
 }
+
+.github-world { height:100%; display:flex; flex-direction:column; justify-content:center; }
+.github-world svg { width:100%; overflow:visible; }
+.github-world image { opacity:.55; }
+
+.world-route { fill:none; stroke:url(#github-path-gradient); stroke-width:1.5; stroke-dasharray:1; stroke-dashoffset:1; }
+.world-started .world-route { animation:world-draw 1s cubic-bezier(0,0,.58,1) var(--delay) both; }
+.world-node { fill:#67472b; }
+.world-pulse { fill:#8b623a; transform-box:fill-box; transform-origin:center; animation:world-pulse 1.5s linear infinite; }
+.world-caption { display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--teaser-rule); padding-top:20px; margin-top:28px; color:var(--teaser-muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+.github-world image { opacity:1; mask-image:linear-gradient(to bottom,transparent,white 10%,white 90%,transparent); }
+.github-teaser-stage:not(.world-visible) .world-pulse,
+.world-paused .world-pulse { animation-play-state:paused; }
+@keyframes world-draw { to { stroke-dashoffset:0; } }
+@keyframes world-pulse { from { transform:scale(1); opacity:.5; } to { transform:scale(4); opacity:0; } }
+@media(prefers-reduced-motion:reduce) {
+  .world-started .world-route,.world-pulse { animation:none; }
+  .world-route { stroke-dashoffset:0; }
+  .world-pulse { display:none; }
+}
